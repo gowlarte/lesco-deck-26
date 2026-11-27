@@ -1,0 +1,154 @@
+/* ---------------------------------------------------------------------------
+   O estilo da ficha de obra.
+
+   Só o que o layout `obra` precisa. Tudo o mais — moldura, véu, tipografia,
+   transições — já vem de engine/layouts.css e theme/tokens.css, e nada aqui
+   mexe em classe de fora.
+   --------------------------------------------------------------------------- */
+
+.l-obra { padding: 0; background: var(--ink-900); }
+
+.l-obra > .frame { position: absolute; inset: 0; }
+
+/* ---- Foto em pé ------------------------------------------------------------
+   A peça aparece inteira, no meio, sobre uma cópia dela mesma desfocada. Sem
+   corte e sem ampliação: uma foto de celular de 900 × 1600 entra com 608 px
+   de largura e 1080 de altura, que é MENOS do que o original tem — então o
+   que se vê é nitidez, não interpolação.
+
+   O desfoque come as bordas do fundo: por isso a cópia entra 12% maior, se
+   não aparece uma moldura clara em volta. */
+
+.frame--pe img:not(.frame__fundo),
+.frame--pe video {
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+.frame__fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+  filter: blur(54px) saturate(0.7) brightness(0.42);
+}
+
+/* ---- O véu ----------------------------------------------------------------
+   Sobe mais alto que o do layout `photo`: a ficha tem quatro níveis de texto
+   contra dois, e o pé da foto precisa escurecer antes para o rótulo menor
+   continuar legível em projetor desbotado. */
+
+.l-obra__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(12, 11, 10, 0.86) 0%,
+    rgba(12, 11, 10, 0.52) 26%,
+    rgba(12, 11, 10, 0.10) 50%,
+    rgba(12, 11, 10, 0) 70%
+  );
+}
+
+/* Na peça sem ficha o véu quase não existe: ele está ali só para o nome no
+   alto não sumir num céu claro. */
+.l-obra--discreta .l-obra__scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 11, 10, 0.55) 0%,
+    rgba(12, 11, 10, 0.18) 12%,
+    rgba(12, 11, 10, 0) 26%
+  );
+}
+
+/* ---- A legenda ------------------------------------------------------------- */
+
+.l-obra__caption {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 88px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.l-obra__caption .title   { color: var(--on-dark-strong); }
+.l-obra__caption .eyebrow { color: var(--on-dark-body); }
+.l-obra__caption .eyebrow::before { background: var(--accent-soft); }
+
+/* A marca das peças 2 e 3: no alto, pequena, fora do caminho do assunto. */
+.l-obra__marca {
+  position: absolute;
+  left: var(--pad-x);
+  top: 64px;
+  z-index: 2;
+  font-family: var(--font-text);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--on-dark-body);
+}
+
+/* ---- A ficha ---------------------------------------------------------------
+   Os campos lado a lado, separados por um filete vertical em vez de ponto ou
+   barra — o mesmo recurso das fichas técnicas, que aguenta valor longo
+   ("Brise 25×50 e 50×50 · deck 150×22") sem virar sopa de pontuação. */
+
+.obra__ficha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px 44px;
+  margin-top: 12px;
+  padding-top: 26px;
+  border-top: 1px solid var(--on-dark-hair);
+}
+
+.obra__campo {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.obra__campo + .obra__campo { position: relative; }
+
+.obra__campo + .obra__campo::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  background: var(--on-dark-hair);
+}
+
+.obra__rotulo {
+  font-family: var(--font-text);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+  white-space: nowrap;
+}
+
+.obra__valor {
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  color: var(--on-dark-strong);
+}
+
+/* Valor ainda não fechado: marcado de propósito, para ficar evidente na tela
+   o que falta preencher no editor. */
+.obra__valor.is-pending {
+  color: var(--accent-soft);
+  border-bottom: 1px dashed var(--accent-soft);
+  padding-bottom: 2px;
+}

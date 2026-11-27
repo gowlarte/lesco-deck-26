@@ -26,6 +26,11 @@ funciona igual — nada no projeto usa `fetch` nem módulos, justamente para iss
 Se em algum navegador as fontes da marca não carregarem por `file://`, use o
 servidor: é o único caso em que ele faz diferença.
 
+**Para mexer no portfólio de obras:** duplo clique em
+`ABRIR EDITOR DO PORTFOLIO.cmd`. É outro programa, em outra porta, e serve só
+para acrescentar, trocar e remover obra — ver *O portfólio de obras*, mais
+abaixo. Apresentar não precisa dele.
+
 ---
 
 ## Assistir de outro aparelho
@@ -733,6 +738,108 @@ slide.
 
 ---
 
+## O portfólio de obras (`portfolio-de-obras`)
+
+As obras entregues, organizadas por produto, para mostrar a variedade de
+material. Três peças por obra — foto ou vídeo — e cinco informações: nome,
+cidade, estado, produto usado e cor. Nada além disso aparece na tela.
+
+Esta apresentação é diferente das outras em duas coisas. Primeiro, o conteúdo
+não está no `deck.js`: ele está em `projetos.js`, ao lado, e o `deck.js` só
+monta os slides a partir dali. Segundo, existe um **editor** para mexer nesse
+arquivo sem abrir o código.
+
+### O editor
+
+```
+ABRIR EDITOR DO PORTFOLIO.cmd          → http://localhost:4322
+node tools/editor-portfolio.js         → o mesmo, pelo terminal
+```
+
+O editor é um servidor local, separado do `tools/serve.js`. Ele existe porque
+acrescentar uma obra precisa de três coisas que uma página sozinha não faz: ler
+a pasta do Drive, converter a foto com o ffmpeg e gravar `projetos.js`. Só
+atende 127.0.0.1 e só escreve dentro de `decks/portfolio-de-obras/`.
+
+Na Vercel ele não existe: lá o portfólio é só de apresentar.
+
+Na tela dá para:
+
+| O quê | Como |
+|---|---|
+| Trocar nome, cidade, estado, perfil e cor | Digitar no campo; salva tudo de uma vez |
+| Tirar uma obra de "Não categorizado" | Escolher no campo **Produto** — ela muda de capítulo na hora |
+| Reordenar dentro do capítulo | Setas ↑ ↓ no pé do cartão |
+| Trocar uma peça | Passar o mouse na miniatura → **trocar** |
+| Acrescentar obra | **Nova obra** → escolher a pasta no Drive → marcar até três peças |
+| Remover obra | **remover obra** — apaga as peças convertidas, não toca no Drive |
+
+**Duas coisas acontecem na hora, sem esperar o Salvar:** importar uma peça (é o
+ffmpeg convertendo um arquivo) e remover uma peça (é o arquivo convertido sendo
+apagado). O resto só vale quando você aperta **Salvar**, que é quando
+`projetos.js` é reescrito. Antes de gravar, o editor guarda a versão anterior
+em `projetos.js.anterior`, que fica fora do Git.
+
+### O que o nome da pasta resolve sozinho
+
+Ao acrescentar uma obra, o editor lê o nome da pasta e preenche o que der:
+
+```
+ARTESANO - PR - LONDRINA - 50X25 RED CEDAR E 40X45 TASMANIA OAK - BRISE
+    nome      Artesano
+    estado    PR
+    cidade    Londrina
+    perfil    50×25 e 40×45
+    cor       Red Cedar e Tasmania Oak
+    produto   Brise
+```
+
+**O produto só é preenchido quando o caminho diz a palavra** — brise, forro,
+deck, revestimento ou muxarabi. Perfil e cor não bastam: uma pasta que diz só
+"150X50 - RED CEDAR" entra em **Não categorizado** e espera você escolher. É
+regra de propósito: deduzir o produto pela foto erra, e errar aqui bagunça o
+capítulo inteiro.
+
+O campo `sugestao` em `projetos.js` é o que a foto aparentava ser, anotado na
+triagem. Ele vira um botão no editor ("parece brise — usar") e não posiciona
+nada sozinho.
+
+### As peças
+
+No máximo três por obra, e o vídeo conta como uma delas. Elas viram, na
+importação:
+
+```
+img/<obra>/01.webp      WebP de 2560 px no maior lado
+video/<obra>/03.mp4     H.264 de 1920 px, com faststart
+img/<obra>/03.webp      o poster do vídeo, que é o que sai no PDF
+```
+
+O original fica onde está, no Drive, em resolução cheia. É a mesma regra das
+outras apresentações.
+
+### Foto em pé
+
+Metade do acervo de obra é foto de celular, em pé. Cortada para preencher uma
+tela 16:9 ela perde dois terços da altura **e** é ampliada duas vezes. Então a
+peça em pé aparece **inteira**, no meio, sobre uma cópia dela mesma desfocada e
+escurecida: nada é cortado, nada é ampliado, e o quadro continua cheio.
+
+Quem decide isso é o `w` e o `h` de cada peça, escritos na importação. Peça sem
+eles entra como deitada — que é o comportamento de todas as outras
+apresentações.
+
+### O layout `obra`
+
+Um layout a mais, só deste deck, em `obra.js`. A ficha aparece **uma vez por
+obra**, na primeira peça; nas outras duas fica só o nome, pequeno, no alto. O
+portfólio é para olhar, e repetir a mesma ficha três vezes rouba a foto.
+
+Valor escrito como `'a confirmar'` aparece marcado na tela, como nas fichas
+técnicas — é o lembrete do que falta preencher.
+
+---
+
 ## Criar uma apresentação nova
 
 1. Copie a pasta `decks/instalacao-de-estruturas/` com outro nome.
@@ -821,11 +928,22 @@ decks/
     dados.js                   >>> os números ficam aqui, em centavos <<<
     graficos.js                os onze layouts de gráfico e decisão
     graficos.css               o estilo deles
+  portfolio-de-obras/          as obras entregues, por produto
+    index.html                 a moldura
+    deck.js                    o montador — não tem conteúdo
+    projetos.js                >>> as obras ficam aqui <<<
+    obra.js                    o layout da ficha de obra
+    obra.css                   o estilo dele
+    img/<obra>/                as peças convertidas
+    video/<obra>/              os vídeos convertidos
 
 export/                        PDFs de revisão gerados
 tools/serve.js                 servidor local, sem dependências
 tools/export-pdf.js            gera o PDF de revisão
 tools/mapa-brasil.js           regera o mapa a partir de um GeoJSON
+tools/editor-portfolio.js      o editor do portfólio (servidor + página)
+tools/portfolio-midia.js       conversão de foto e vídeo, com ffmpeg
+tools/portfolio-dados.js       ler e escrever projetos.js
 _ds/                           design system Lesco, como referência
 _source/                       material de origem (PDF, fotos brutas, arquivo original)
 ```

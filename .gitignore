@@ -25,3 +25,8 @@ export/
 
 # Permissoes locais do Claude Code — especificas desta maquina.
 .claude/settings.local.json
+
+# Copia de seguranca que o editor do portfolio grava antes de salvar.
+# E a versao anterior de projetos.js, para o caso de um salvamento errado —
+# o historico de verdade e o do Git.
+*.anterior

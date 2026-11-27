@@ -22,5 +22,6 @@ window.DECKS = [
   'obras-decathlon',
   'showroom-e-posicionamento',
   { id: 'numeros-comerciais-china', antes: ['dados.js'] },
-  { id: 'investimentos-e-direcao', antes: ['dados.js'] }
+  { id: 'investimentos-e-direcao', antes: ['dados.js'] },
+  { id: 'portfolio-de-obras', antes: ['projetos.js'] }
 ];
