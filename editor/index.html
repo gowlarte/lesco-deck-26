@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor do portfólio · Lesco</title>
+
+<!--
+  A moldura do editor. O conteúdo todo é montado por editor.js a partir de
+  /api/portfolio.
+
+  ESTA PÁGINA RODA EM DOIS LUGARES, e é a mesma nos dois:
+
+    na sua máquina   servida por tools/editor-portfolio.js, lendo a pasta do
+                     Drive e convertendo com o ffmpeg
+    na Vercel        em /editor/, recebendo foto por upload e gravando com um
+                     commit no GitHub
+
+  Ela não sabe em qual dos dois está até perguntar: a primeira coisa que o
+  editor.js faz é chamar /api/capacidades e ajustar a tela ao que aquele
+  lugar sabe fazer. Por isso os caminhos aqui são absolutos a partir da raiz
+  do projeto — valem igual nos dois.
+-->
+
+<link rel="icon" href="/shared/brand/symbol.png">
+<link rel="stylesheet" href="/theme/fonts.css">
+<link rel="stylesheet" href="/theme/tokens.css">
+<link rel="stylesheet" href="/editor/editor.css">
+</head>
+
+<body>
+
+<!-- ---------------------------------------------------------------------
+     A entrada, quando o editor está publicado. Na sua máquina ela não
+     aparece: lá o editor só atende 127.0.0.1, e quem está no teclado já é
+     quem tem a chave da máquina.
+
+     O nome não é login: é só o que vai na mensagem do commit, para o
+     histórico do Git dizer quem mudou o quê.
+     --------------------------------------------------------------------- -->
+<div class="portao" data-portao hidden>
+  <form class="portao__caixa" data-portao-form>
+    <img class="portao__logo" src="/shared/brand/logo-dark.png" alt="Lesco">
+    <h1>Editor do portfólio</h1>
+    <p>Para salvar é preciso a senha. Olhar não precisa.</p>
+
+    <label class="campo">
+      <span class="campo__rotulo">Seu nome</span>
+      <input type="text" data-portao-nome autocomplete="name" placeholder="para constar no histórico">
+    </label>
+
+    <label class="campo">
+      <span class="campo__rotulo">Senha</span>
+      <input type="password" data-portao-senha autocomplete="current-password" required>
+    </label>
+
+    <p class="portao__erro" data-portao-erro hidden></p>
+
+    <div class="portao__acoes">
+      <button type="button" class="btn" data-portao-pular>Só olhar</button>
+      <button type="submit" class="btn btn--forte">Entrar</button>
+    </div>
+  </form>
+</div>
+
+<header class="topo">
+  <div class="topo__marca">
+    <img src="/shared/brand/logo-dark.png" alt="Lesco">
+    <div>
+      <div class="topo__eyebrow">Editor</div>
+      <h1 class="topo__titulo">Portfólio de obras</h1>
+    </div>
+  </div>
+
+  <div class="topo__resumo" data-resumo>carregando…</div>
+
+  <div class="topo__acoes">
+    <input class="busca" type="search" placeholder="Buscar obra, cidade, cor…" data-busca>
+    <button class="btn" data-nova>Nova obra</button>
+    <a class="btn" href="/decks/portfolio-de-obras/index.html" target="_blank" rel="noopener">Ver a apresentação</a>
+    <button class="btn btn--forte" data-salvar disabled>Salvar</button>
+  </div>
+</header>
+
+<div class="aviso" data-aviso hidden></div>
+
+<main class="lista" data-lista>
+  <p class="vazio">Carregando as obras…</p>
+</main>
+
+<!-- ---------------------------------------------------------------------
+     Escolher mídia: navegador de pastas à esquerda, grade de fotos e
+     vídeos à direita. Serve tanto para obra nova quanto para trocar uma
+     peça de obra que já existe.
+     --------------------------------------------------------------------- -->
+<dialog class="escolher" data-escolher>
+  <form method="dialog" class="escolher__fechar"><button value="cancelar" aria-label="Fechar">&times;</button></form>
+
+  <div class="escolher__cabeca">
+    <h2 data-escolher-titulo>Escolher as peças</h2>
+    <!-- A barra de caminho é do modo "máquina": publicado não há pasta. -->
+    <div class="escolher__caminho" data-barra-caminho>
+      <input type="text" data-caminho placeholder="Cole aqui um caminho de pasta">
+      <button class="btn" data-ir>Ir</button>
+    </div>
+  </div>
+
+  <!-- Modo "máquina": navegar na pasta do Drive. -->
+  <div class="escolher__corpo" data-corpo-navegar>
+    <nav class="pastas" data-pastas></nav>
+    <div class="grade" data-grade>
+      <p class="vazio">Escolha uma pasta à esquerda.</p>
+    </div>
+  </div>
+
+  <!-- Modo "web": o Drive não está aqui, então a peça vem do computador de
+       quem edita. A foto é convertida para WebP pelo próprio navegador
+       antes de subir — é o que a faz caber no limite da Vercel. -->
+  <div class="escolher__corpo escolher__corpo--enviar" data-corpo-enviar hidden>
+    <label class="solta" data-solta>
+      <input type="file" accept="image/*,video/*" multiple data-arquivos hidden>
+      <strong>Escolher do computador</strong>
+      <span>ou arraste as fotos para cá</span>
+      <small data-solta-aviso></small>
+    </label>
+    <div class="grade grade--enviadas" data-enviadas></div>
+  </div>
+
+  <footer class="escolher__pe">
+    <div class="escolher__conta" data-conta></div>
+    <button class="btn" data-cancelar>Cancelar</button>
+    <button class="btn btn--forte" data-confirmar disabled>Usar as escolhidas</button>
+  </footer>
+</dialog>
+
+<div class="trabalhando" data-trabalhando hidden>
+  <div class="trabalhando__caixa">
+    <div class="trabalhando__texto" data-trabalhando-texto>Convertendo…</div>
+    <div class="trabalhando__trilho"><div class="trabalhando__barra" data-trabalhando-barra></div></div>
+  </div>
+</div>
+
+<script src="/editor/editor.js"></script>
+
+</body>
+</html>

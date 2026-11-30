@@ -806,6 +806,84 @@ apagado). O resto só vale quando você aperta **Salvar**, que é quando
 `projetos.js` é reescrito. Antes de gravar, o editor guarda a versão anterior
 em `projetos.js.anterior`, que fica fora do Git.
 
+### Publicado na Vercel, para a equipe editar
+
+A mesma tela também roda publicada, em `/editor/`, e ali ela não precisa de
+você: quem tem a senha acrescenta, troca e remove obra sozinho. É o mesmo
+arquivo `editor/index.html` nos dois lugares — a tela pergunta em
+`/api/capacidades` onde está e se ajusta.
+
+| | na sua máquina | publicado |
+|---|---|---|
+| de onde vem a peça | pasta do Drive | upload do computador de quem edita |
+| quem converte a foto | ffmpeg | o próprio navegador, por canvas |
+| quando converte | na hora, no disco | ao salvar, tudo junto |
+| onde grava | `projetos.js` no disco | um commit no GitHub |
+| senha | não | sim, para salvar |
+
+Salvar publicado é **um commit** com tudo o que mudou — as fotos novas e o
+`projetos.js` — e todo push redeploya, então salvar publica. Leva cerca de um
+minuto até estar no ar.
+
+#### O que configurar na Vercel
+
+Três variáveis de ambiente no projeto (Settings → Environment Variables):
+
+| Variável | O que é |
+|---|---|
+| `PORTFOLIO_SENHA` | a senha do editor. Escolha uma longa — não há limite de tentativas |
+| `GITHUB_TOKEN` | um **fine-grained token** com **Contents: read and write**, e só neste repositório |
+| `GITHUB_REPO` | `gowlarte/lesco-deck-26` |
+
+`GITHUB_BRANCH` é opcional e vale `main` se não vier.
+
+O token é o que dá poder de escrever no repositório — por isso **fine-grained e
+só neste repositório**, nunca um token clássico com acesso a tudo. Ele fica
+apenas nas variáveis da Vercel: a página nunca o vê.
+
+#### Depois do primeiro deploy, confira nesta ordem
+
+1. Abra `/api/capacidades` no navegador. Tem de voltar um JSON. Se voltar a
+   página inicial ou um 404, a Vercel não reconheceu `api/` como função —
+   confirme que o projeto está sem framework ("Other") e que a pasta `api/`
+   subiu no commit.
+2. Veja no JSON se `configurado` está `true`. Se estiver `false`, faltam as
+   variáveis de ambiente — e elas só valem depois de um **redeploy**, não
+   bastam ser salvas.
+3. Abra `/editor/` e entre com a senha. Se a senha for recusada com ela certa,
+   é quase sempre `PORTFOLIO_SENHA` salva com um espaço no fim.
+4. Mude uma cor qualquer e salve. Em cerca de um minuto deve aparecer um commit
+   novo no repositório e a apresentação republicada.
+
+#### O que a senha permite, e o que não permite
+
+Quem tem a senha edita o portfólio. Não edita o repositório: a função confere
+cada caminho de peça contra o formato `img/<obra>/01.webp` ou
+`video/<obra>/01.mp4`, dentro de `decks/portfolio-de-obras/`, e recusa
+qualquer outro — inclusive com `..` no meio. Nenhum outro arquivo do projeto
+pode ser tocado por ali.
+
+Ler não pede senha, de propósito: o `projetos.js` já é público, é o mesmo
+arquivo que a apresentação carrega por `<script>`.
+
+#### Vídeo, e o limite de 4,5 MB
+
+Uma função serverless da Vercel aceita cerca de 4,5 MB de corpo por requisição.
+Foto passa com folga, porque o navegador a converte para WebP de 2560 px antes
+de enviar — 8 MB viram uns 400 KB. **Vídeo não**: o navegador não transcodifica,
+então ele subiria do jeito que veio, e vídeo de obra tem dezenas de megabytes.
+
+Na prática: **acrescentar vídeo é coisa do editor da máquina.** Publicado, o
+editor confere o tamanho antes e explica, em vez de deixar tentar e falhar no
+meio do envio. Vídeo que já está no portfólio continua aparecendo e pode ser
+removido normalmente de lá.
+
+#### Duas pessoas editando ao mesmo tempo
+
+O commit move a branch **sem `force`**. Se alguém tiver salvado enquanto você
+editava, o GitHub recusa e o editor avisa para recarregar — em vez de passar
+por cima do trabalho do outro.
+
 ### O que o nome da pasta resolve sozinho
 
 Ao acrescentar uma obra, o editor lê o nome da pasta e preenche o que der:
@@ -967,8 +1045,19 @@ export/                        PDFs de revisão gerados
 tools/serve.js                 servidor local, sem dependências
 tools/export-pdf.js            gera o PDF de revisão
 tools/mapa-brasil.js           regera o mapa a partir de um GeoJSON
-tools/editor-portfolio.js      o editor do portfólio (servidor + página)
+editor/                        a tela do editor — a MESMA na máquina e publicada
+  index.html                   a moldura
+  editor.js                    tudo: lista, upload, conversão no navegador
+  editor.css                   o estilo
+
+api/                           as funções que só existem publicadas na Vercel
+  capacidades.js               o que este lugar sabe fazer
+  portfolio.js                 ler e gravar, com senha
+  _comum.js                    senha, limites e a trava de caminho
+
+tools/editor-portfolio.js      o servidor do editor na sua máquina
                                — o serve.js sobe este aqui no botão do card
+tools/portfolio-github.js      gravar no GitHub, num commit só
 tools/portfolio-midia.js       conversão de foto e vídeo, com ffmpeg
 tools/portfolio-dados.js       ler e escrever projetos.js
 _ds/                           design system Lesco, como referência

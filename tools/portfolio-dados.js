@@ -133,16 +133,22 @@ function serializar(dados) {
   return l.join('\n');
 }
 
-function ler(arquivo) {
-  const fonte = fs.readFileSync(arquivo, 'utf8');
+/* Avalia o texto de um projetos.js e devolve o objeto que ele define. O
+   arquivo vem do disco aqui, mas pode vir do GitHub quando o editor roda
+   publicado — por isso esta parte não conhece o disco. */
+function avaliar(fonte, nome) {
   const janela = {};
   const contexto = vm.createContext({ window: janela });
-  vm.runInContext(fonte, contexto, { filename: path.basename(arquivo), timeout: 5000 });
+  vm.runInContext(fonte, contexto, { filename: nome || 'projetos.js', timeout: 5000 });
   return janela.PORTFOLIO || null;
+}
+
+function ler(arquivo) {
+  return avaliar(fs.readFileSync(arquivo, 'utf8'), path.basename(arquivo));
 }
 
 function gravar(arquivo, dados) {
   fs.writeFileSync(arquivo, serializar(dados), 'utf8');
 }
 
-module.exports = { ler, gravar, serializar };
+module.exports = { ler, gravar, serializar, avaliar };

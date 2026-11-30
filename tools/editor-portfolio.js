@@ -207,10 +207,32 @@ const servidor = http.createServer(async (req, res) => {
   }
 
   const url = new URL(req.url, 'http://localhost');
-  const rota = decodeURIComponent(url.pathname);
+  let rota = decodeURIComponent(url.pathname);
+
+  /* O navegador pede /favicon.ico por conta própria; sem isto fica um 404 no
+     console atrapalhando a leitura de erro de verdade. */
+  if (rota === '/favicon.ico') rota = '/shared/brand/symbol.png';
 
   try {
     /* ---- API ---------------------------------------------------------- */
+
+    /* A mesma rota que api/capacidades.js responde na Vercel. A tela do
+       editor pergunta aqui o que este lugar sabe fazer e se ajusta: é o que
+       permite uma tela só para os dois modos. */
+    if (rota === '/api/capacidades') {
+      return json(res, 200, {
+        modo: 'maquina',
+        titulo: 'Portfólio de obras',
+        podeNavegar: true,          // a pasta do Drive está aqui
+        podeEnviar: false,          // não precisa de upload: lê do disco
+        converteNoNavegador: false, // quem converte é o ffmpeg
+        miniaturaPelaApi: true,
+        precisaSenha: false,
+        gravaEm: 'disco',
+        configurado: true,
+        aviso: ''
+      });
+    }
 
     if (rota === '/api/portfolio' && req.method === 'GET') {
       const d = fs.existsSync(PROJETOS) ? dados.ler(PROJETOS) : null;
@@ -218,7 +240,12 @@ const servidor = http.createServer(async (req, res) => {
     }
 
     if (rota === '/api/portfolio' && req.method === 'POST') {
-      const novo = await corpoDe(req);
+      const corpo = await corpoDe(req);
+      /* O editor publicado manda { dados, arquivos, remover } porque lá as
+         peças viajam junto. Aqui elas já estão no disco desde a importação,
+         então só `dados` importa — mas o formato é o mesmo dos dois lados. */
+      const novo = (corpo && corpo.dados) || corpo;
+
       if (!novo || !Array.isArray(novo.obras) || !Array.isArray(novo.produtos)) {
         return json(res, 400, { erro: 'Faltou produtos ou obras.' });
       }
@@ -304,9 +331,10 @@ const servidor = http.createServer(async (req, res) => {
 
     /* ---- Estático ------------------------------------------------------ */
 
-    if (rota === '/' || rota === '/index.html') return servir(res, path.join(__dirname, 'editor-portfolio.html'));
-    if (rota === '/editor-portfolio.css') return servir(res, path.join(__dirname, 'editor-portfolio.css'));
-    if (rota === '/editor-portfolio.cliente.js') return servir(res, path.join(__dirname, 'editor-portfolio.cliente.js'));
+    /* A tela do editor mora em editor/, na raiz do projeto, e não aqui
+       dentro: é a MESMA tela que a Vercel publica em /editor/. Mantê-la num
+       lugar só é o que evita duas telas divergindo. */
+    if (rota === '/' || rota === '/index.html') return servir(res, path.join(RAIZ, 'editor/index.html'));
 
     /* O resto é o próprio projeto, para o botão "ver a apresentação" abrir
        o deck com as peças recém-importadas. */

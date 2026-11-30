@@ -6,11 +6,26 @@
    nada sozinho: enquanto o botão Salvar estiver aceso, projetos.js continua
    como estava.
 
-   A EXCEÇÃO são as peças. Importar uma foto converte um arquivo no disco na
-   hora (é o ffmpeg rodando), e remover uma peça apaga o arquivo convertido.
-   Essas duas coisas acontecem na hora porque não dá para desfazer meio
-   caminho de uma conversão — mas a obra só entra no portfólio de verdade
-   quando você salva.
+   DOIS LUGARES, UMA TELA
+   Esta mesma página roda na máquina de quem tem o Drive montado e publicada
+   na Vercel. Ela não sabe em qual dos dois está: pergunta em
+   /api/capacidades e se ajusta. O que muda entre um e outro:
+
+                        na máquina              publicada
+     de onde vem a peça  pasta do Drive          upload do computador
+     quem converte       ffmpeg, no servidor     o próprio navegador
+     quando converte     na hora, no disco       ao salvar, junto
+     onde grava          projetos.js no disco    um commit no GitHub
+     senha               não                     sim, para salvar
+
+   NA MÁQUINA, importar uma foto converte um arquivo no disco na hora (é o
+   ffmpeg rodando) e remover uma peça apaga o arquivo convertido. Essas duas
+   coisas acontecem na hora porque não dá para desfazer meio caminho de uma
+   conversão.
+
+   PUBLICADO, nada toca em nada até o Salvar: a foto convertida fica na
+   memória da página e sobe junto com o resto, num commit só. É o que evita
+   um redeploy por foto — e o que torna o Salvar a única coisa que publica.
 
    Script clássico, sem módulo e sem dependência, como o resto do projeto.
    ======================================================================== */
@@ -19,10 +34,17 @@
   'use strict';
 
   var estado = {
+    cap: null,       /* o que este lugar sabe fazer */
     dados: null,
-    raiz: null,     /* onde o navegador de pastas começa */
+    raiz: null,      /* onde o navegador de pastas começa */
+    senha: '',       /* só existe no modo publicado */
+    autor: '',
     sujo: false,
-    escolha: null   /* o que o diálogo de mídia está resolvendo */
+    escolha: null,   /* o que o diálogo de mídia está resolvendo */
+
+    /* Só no modo publicado: o que ainda não subiu. */
+    pendentes: {},   /* caminho da peça -> { base64, dataUrl, bytes } */
+    removidos: []    /* caminhos de peça a apagar no commit */
   };
 
   var el = {
@@ -43,20 +65,70 @@
     cancelar: document.querySelector('[data-cancelar]'),
     trabalhando: document.querySelector('[data-trabalhando]'),
     trabalhandoTexto: document.querySelector('[data-trabalhando-texto]'),
-    trabalhandoBarra: document.querySelector('[data-trabalhando-barra]')
+    trabalhandoBarra: document.querySelector('[data-trabalhando-barra]'),
+
+    barraCaminho: document.querySelector('[data-barra-caminho]'),
+    corpoNavegar: document.querySelector('[data-corpo-navegar]'),
+    corpoEnviar: document.querySelector('[data-corpo-enviar]'),
+    solta: document.querySelector('[data-solta]'),
+    soltaAviso: document.querySelector('[data-solta-aviso]'),
+    arquivos: document.querySelector('[data-arquivos]'),
+    enviadas: document.querySelector('[data-enviadas]'),
+
+    portao: document.querySelector('[data-portao]'),
+    portaoForm: document.querySelector('[data-portao-form]'),
+    portaoNome: document.querySelector('[data-portao-nome]'),
+    portaoSenha: document.querySelector('[data-portao-senha]'),
+    portaoErro: document.querySelector('[data-portao-erro]'),
+    portaoPular: document.querySelector('[data-portao-pular]')
   };
+
+  var MAIOR_LADO = 2560;       /* o mesmo que o ffmpeg usa na máquina */
+  var QUALIDADE = 0.82;
 
   /* ---------------------------------------------------------------------
      Conversa com o servidor
      --------------------------------------------------------------------- */
 
+  /* O vercel.json deste projeto tem `trailingSlash: true`, e isso faz a
+     Vercel redirecionar caminho sem barra para caminho com barra. Se isso
+     valer também para /api/, a rota certa é /api/portfolio/ — se não valer,
+     é /api/portfolio. Em vez de apostar, o editor descobre na primeira
+     chamada e usa a forma que respondeu dali em diante.
+
+     Ver "A barra no fim da URL" no README: é um problema que só nasce no
+     deploy, e já mordeu este projeto uma vez. */
+  var sufixo = '';
+
+  function descobrirSufixo() {
+    return fetch('/api/capacidades').then(function (r) {
+      if (r.ok) return r.json();
+      return fetch('/api/capacidades/').then(function (r2) {
+        if (!r2.ok) throw new Error('a API não respondeu nem com barra nem sem (' + r.status + ')');
+        sufixo = '/';
+        return r2.json();
+      });
+    });
+  }
+
   function api(rota, opcoes) {
+    opcoes = opcoes || {};
+    if (sufixo && rota.indexOf('?') === -1 && rota.slice(-1) !== '/') rota += sufixo;
+    /* A senha viaja num cabeçalho, e não na URL: URL fica no histórico do
+       navegador e no log de quem serve. */
+    if (estado.senha) {
+      opcoes.headers = Object.assign({ 'X-Portfolio-Senha': estado.senha }, opcoes.headers || {});
+    }
     return fetch(rota, opcoes).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (corpo) {
         if (!r.ok || corpo.erro) throw new Error(corpo.erro || ('falhou: ' + r.status));
         return corpo;
       });
     });
+  }
+
+  function podeSalvar() {
+    return !estado.cap.precisaSenha || Boolean(estado.senha);
   }
 
   function aviso(texto, erro) {
@@ -79,8 +151,8 @@
 
   function sujar() {
     estado.sujo = true;
-    el.salvar.disabled = false;
-    el.salvar.textContent = 'Salvar';
+    el.salvar.disabled = !podeSalvar();
+    el.salvar.textContent = podeSalvar() ? 'Salvar' : 'Precisa da senha';
     resumo();
   }
 
@@ -251,18 +323,33 @@
     return h('label', { class: 'campo' }, [h('span', { class: 'campo__rotulo', text: rotulo }), entrada]);
   }
 
+  /* De onde sai a imagem de um quadro da lista.
+
+     Na máquina, de uma miniatura que o servidor gera: a lista mostra 117
+     quadros de 100 px, e baixar 2560 px em cada um deixaria o editor pesado
+     à toa. Publicado não há quem gere miniatura, então vem o arquivo
+     publicado mesmo — que a Vercel serve com cache de um ano.
+
+     Peça que ainda não subiu aparece da memória, pela própria data URL. */
+  function urlDaPeca(fonte, peca) {
+    var pendente = estado.pendentes[fonte];
+    if (pendente) return pendente.dataUrl;
+
+    if (estado.cap.miniaturaPelaApi) {
+      return '/api/peca?rel=' + encodeURIComponent(fonte) + (peca && peca._v ? '&v=' + peca._v : '');
+    }
+    return '/decks/portfolio-de-obras/' + fonte;
+  }
+
   function cartaoPeca(obra, peca, i) {
-    /* A miniatura vem do servidor, e não a peça inteira: a lista mostra 117
-       quadros de 100 px, e baixar 2560 px em cada um deixaria o editor
-       pesado à toa. O `_v` só existe depois de importar — é o que faz o
-       quadro trocado aparecer na hora, com o caminho sendo o mesmo. */
     var fonte = peca.poster || peca.src;
     return h('div', { class: 'peca' }, [
       h('img', {
         loading: 'lazy',
-        src: '/api/peca?rel=' + encodeURIComponent(fonte) + (peca._v ? '&v=' + peca._v : ''),
+        src: urlDaPeca(fonte, peca),
         alt: peca.alt || ''
       }),
+      estado.pendentes[fonte] ? h('span', { class: 'peca__marca peca__marca--nova', text: 'a subir' }) : null,
       peca.video ? h('span', { class: 'peca__marca', text: 'vídeo' }) : null,
       h('div', { class: 'peca__acoes' }, [
         h('button', { type: 'button', text: 'trocar', onclick: function () { trocarPeca(obra, i); } }),
@@ -396,6 +483,19 @@
      --------------------------------------------------------------------- */
 
   function apagarArquivos(peca) {
+    /* Publicado, nada é apagado agora: quem tira os arquivos é o commit do
+       Salvar. Até lá, recarregar a página desfaz tudo.
+
+       Peça que ainda não subiu some da fila e pronto — pedir ao GitHub para
+       apagar um arquivo que nunca existiu daria erro. */
+    if (estado.cap.gravaEm === 'github') {
+      [peca.src, peca.video, peca.poster].filter(Boolean).forEach(function (rel) {
+        if (estado.pendentes[rel]) { delete estado.pendentes[rel]; return; }
+        if (estado.removidos.indexOf(rel) === -1) estado.removidos.push(rel);
+      });
+      return Promise.resolve({ ok: true });
+    }
+
     return api('/api/apagar', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -403,9 +503,15 @@
     });
   }
 
+  function quandoApaga() {
+    return estado.cap.gravaEm === 'github'
+      ? 'Os arquivos saem no próximo Salvar. Até lá, recarregar a página desfaz.'
+      : 'O arquivo convertido é apagado agora. O original no Drive não é tocado.';
+  }
+
   function removerPeca(obra, i) {
     var peca = obra.pecas[i];
-    if (!confirm('Tirar esta peça da obra ' + obra.nome + '?\n\nO arquivo convertido é apagado agora. O original no Drive não é tocado.')) return;
+    if (!confirm('Tirar esta peça da obra ' + obra.nome + '?\n\n' + quandoApaga())) return;
 
     apagarArquivos(peca).then(function () {
       obra.pecas.splice(i, 1);
@@ -443,22 +549,169 @@
   /* Converte uma lista de { arquivo, indice } para dentro da obra. Uma de
      cada vez: cada conversão é um ffmpeg, e três ao mesmo tempo só deixam a
      máquina mais lenta. */
+  /* ---------------------------------------------------------------------
+     Converter no navegador — só no modo publicado
+
+     Lá não há ffmpeg: quem encolhe a foto e a transforma em WebP é o próprio
+     navegador, por canvas. O resultado é equivalente ao que o ffmpeg faz na
+     máquina (2560 px no maior lado, qualidade 0,82), e é o que faz uma foto
+     de 8 MB caber nos poucos megabytes que a função aceita por envio.
+
+     Vídeo o navegador não converte. Ele sobe como veio — e é por isso que
+     quase sempre não cabe. Ver o aviso em `peloComputador`.
+     --------------------------------------------------------------------- */
+
+  function blobParaBase64(blob) {
+    return new Promise(function (ok, falha) {
+      var leitor = new FileReader();
+      leitor.onload = function () {
+        var dataUrl = String(leitor.result);
+        ok({ dataUrl: dataUrl, base64: dataUrl.slice(dataUrl.indexOf(',') + 1), bytes: blob.size });
+      };
+      leitor.onerror = function () { falha(new Error('não deu para codificar o arquivo')); };
+      leitor.readAsDataURL(blob);
+    });
+  }
+
+  function desenhaEmTela(fonte, larguraNatural, alturaNatural) {
+    var escala = Math.min(1, MAIOR_LADO / Math.max(larguraNatural, alturaNatural));
+    var w = Math.max(1, Math.round(larguraNatural * escala));
+    var h = Math.max(1, Math.round(alturaNatural * escala));
+    var tela = document.createElement('canvas');
+    tela.width = w;
+    tela.height = h;
+    tela.getContext('2d').drawImage(fonte, 0, 0, w, h);
+
+    return new Promise(function (ok, falha) {
+      tela.toBlob(function (blob) {
+        if (!blob) return falha(new Error('o navegador não conseguiu converter esta imagem'));
+        blobParaBase64(blob).then(function (r) {
+          ok({ base64: r.base64, dataUrl: r.dataUrl, bytes: r.bytes, w: w, h: h });
+        }, falha);
+      }, 'image/webp', QUALIDADE);
+    });
+  }
+
+  function converterFoto(arquivo) {
+    return blobParaBase64(arquivo).then(function (lido) {
+      return new Promise(function (ok, falha) {
+        var img = new Image();
+        img.onload = function () { desenhaEmTela(img, img.naturalWidth, img.naturalHeight).then(ok, falha); };
+        img.onerror = function () { falha(new Error('não deu para abrir ' + arquivo.name)); };
+        img.src = lido.dataUrl;
+      });
+    });
+  }
+
+  /* O poster do vídeo sai de um quadro um segundo adiante — o primeiro
+     quadro de vídeo de obra costuma ser a câmera ainda ajustando a luz. */
+  function posterDoVideo(arquivo) {
+    return new Promise(function (ok, falha) {
+      var endereco = URL.createObjectURL(arquivo);
+      var filme = document.createElement('video');
+      filme.preload = 'metadata';
+      filme.muted = true;
+      filme.playsInline = true;
+
+      function desiste(motivo) { URL.revokeObjectURL(endereco); falha(new Error(motivo)); }
+
+      filme.onloadeddata = function () {
+        try { filme.currentTime = Math.min(1, (filme.duration || 2) / 2); }
+        catch (e) { desiste('não deu para posicionar o vídeo'); }
+      };
+      filme.onseeked = function () {
+        desenhaEmTela(filme, filme.videoWidth, filme.videoHeight).then(function (r) {
+          URL.revokeObjectURL(endereco);
+          ok(r);
+        }, function (e) { desiste(e.message); });
+      };
+      filme.onerror = function () { desiste('não deu para ler ' + arquivo.name); };
+      filme.src = endereco;
+    });
+  }
+
+  function megabytes(n) { return (n / 1048576).toFixed(1) + ' MB'; }
+
+  /* Uma peça vinda do computador de quem edita, já convertida e guardada na
+     fila do próximo Salvar. */
+  function peloComputador(obra, arquivo, indice) {
+    var n = (indice < 10 ? '0' : '') + indice;
+    var relFoto = 'img/' + obra.id + '/' + n + '.webp';
+    var ehVideo = /^video\//.test(arquivo.type) || /\.(mp4|mov|m4v)$/i.test(arquivo.name);
+
+    if (!ehVideo) {
+      return converterFoto(arquivo).then(function (r) {
+        guardaPendente(relFoto, r);
+        return { src: relFoto, alt: alt(obra, indice), w: r.w, h: r.h, _v: Date.now() };
+      });
+    }
+
+    if (!/\.mp4$/i.test(arquivo.name)) {
+      return Promise.reject(new Error(
+        'Por aqui só entra vídeo .mp4 — um .mov precisa ser convertido antes, e quem ' +
+        'converte é o editor que roda na máquina com o Drive.'));
+    }
+
+    var teto = (estado.cap.limiteEnvioMB || 3) * 1048576;
+    if (arquivo.size > teto) {
+      return Promise.reject(new Error(
+        'Este vídeo tem ' + megabytes(arquivo.size) + ', e por aqui cabe no máximo ' +
+        estado.cap.limiteEnvioMB + ' MB por envio — é um limite da Vercel, não do editor. ' +
+        'Vídeo de obra quase sempre passa disso: acrescente-o pelo editor da máquina, ' +
+        'que converte antes de guardar.'));
+    }
+
+    var relVideo = 'video/' + obra.id + '/' + n + '.mp4';
+    return posterDoVideo(arquivo).then(function (poster) {
+      guardaPendente(relFoto, poster);
+      return blobParaBase64(arquivo).then(function (filme) {
+        guardaPendente(relVideo, filme);
+        return { video: relVideo, poster: relFoto, alt: alt(obra, indice), w: poster.w, h: poster.h, _v: Date.now() };
+      });
+    });
+  }
+
+  function guardaPendente(caminho, conteudo) {
+    estado.pendentes[caminho] = {
+      base64: conteudo.base64,
+      dataUrl: conteudo.dataUrl,
+      bytes: conteudo.bytes
+    };
+    /* Se esta peça estava marcada para sair, ela volta: o arquivo novo toma
+       o lugar do antigo no mesmo caminho. */
+    var saiu = estado.removidos.indexOf(caminho);
+    if (saiu > -1) estado.removidos.splice(saiu, 1);
+  }
+
+  function pesoPendente() {
+    return Object.keys(estado.pendentes)
+      .reduce(function (n, k) { return n + (estado.pendentes[k].bytes || 0); }, 0);
+  }
+
+  /* ---------------------------------------------------------------------
+     Importar — o mesmo gesto nos dois modos, caminhos diferentes por baixo
+     --------------------------------------------------------------------- */
+
   function importar(obra, pedidos, substituindo) {
     var feitos = 0;
     trabalhando('Convertendo ' + pedidos.length + (pedidos.length === 1 ? ' peça…' : ' peças…'), 0, pedidos.length);
 
     return pedidos.reduce(function (cadeia, pedido) {
       return cadeia.then(function () {
-        return api('/api/importar', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            arquivo: pedido.arquivo,
-            obraId: obra.id,
-            indice: pedido.indice,
-            alt: alt(obra, pedido.indice)
-          })
-        }).then(function (r) {
+        var pronta = estado.cap.podeEnviar
+          ? peloComputador(obra, pedido.arquivo, pedido.indice).then(function (peca) { return { peca: peca }; })
+          : api('/api/importar', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                arquivo: pedido.arquivo,
+                obraId: obra.id,
+                indice: pedido.indice,
+                alt: alt(obra, pedido.indice)
+              })
+            });
+
+        return pronta.then(function (r) {
           r.peca._v = Date.now();   /* conforto do editor; não vai para projetos.js */
           obra.pecas = obra.pecas || [];
           var jaTem = -1;
@@ -487,19 +740,53 @@
      Obra nova e obra removida
      --------------------------------------------------------------------- */
 
+  /* Id livre para a obra nova. Na máquina quem decide é o servidor, que vê o
+     projetos.js do disco; publicado, decide-se aqui mesmo, olhando a lista
+     que já está carregada — é a mesma conta. */
+  function idLivre(nome) {
+    if (estado.cap.podeNavegar) {
+      return api('/api/id-livre?nome=' + encodeURIComponent(nome)).then(function (r) { return r.id; });
+    }
+
+    var base = String(nome || 'obra')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'obra';
+
+    var usados = {};
+    estado.dados.obras.forEach(function (o) { usados[o.id] = true; });
+
+    var id = base, n = 2;
+    while (usados[id]) id = base + '-' + n++;
+    return Promise.resolve(id);
+  }
+
   function novaObra() {
     var pastaEscolhida = null;
 
     abrirEscolher({
-      titulo: 'Nova obra — escolha a pasta e até três peças',
+      titulo: estado.cap.podeEnviar
+        ? 'Nova obra — escolha até três peças do seu computador'
+        : 'Nova obra — escolha a pasta e até três peças',
       maximo: 3,
       aoMudarPasta: function (caminho) { pastaEscolhida = caminho; }
     }).then(function (escolhidos) {
       if (!escolhidos || !escolhidos.length) return;
 
-      var lido = lerPasta(pastaEscolhida || escolhidos[0]);
+      /* Na máquina, o nome da pasta do Drive preenche quase a ficha inteira.
+         Publicado não há pasta: a obra nasce com o nome que a pessoa digita e
+         o resto em branco, em Não categorizado — que é a mesma regra de
+         sempre, já que nenhum caminho afirmou o produto. */
+      var lido;
+      if (estado.cap.podeNavegar) {
+        lido = lerPasta(pastaEscolhida || escolhidos[0]);
+      } else {
+        var digitado = (prompt('Nome da obra, como vai aparecer no slide:') || '').trim();
+        if (!digitado) return;
+        lido = { nome: digitado, cidade: '', uf: '', produto: '', perfil: '', cor: 'a confirmar', origem: '' };
+      }
 
-      return api('/api/id-livre?nome=' + encodeURIComponent(lido.nome)).then(function (r) {
+      return idLivre(lido.nome).then(function (idNovo) {
+        var r = { id: idNovo };
         var obra = {
           id: r.id,
           nome: lido.nome,
@@ -531,8 +818,8 @@
   }
 
   function removerObra(obra) {
-    if (!confirm('Remover a obra ' + obra.nome + ' do portfólio?\n\nAs ' + (obra.pecas || []).length +
-                 ' peças convertidas são apagadas agora. O original no Drive não é tocado.')) return;
+    if (!confirm('Remover a obra ' + obra.nome + ' do portfólio?\n\nSão ' + (obra.pecas || []).length +
+                 ' peças. ' + quandoApaga())) return;
 
     Promise.all((obra.pecas || []).map(apagarArquivos)).then(function () {
       estado.dados.obras.splice(estado.dados.obras.indexOf(obra), 1);
@@ -556,11 +843,87 @@
       };
 
       el.escolherTitulo.textContent = opcoes.titulo || 'Escolher as peças';
-      el.grade.textContent = '';
-      el.grade.appendChild(h('p', { class: 'vazio', text: 'Escolha uma pasta à esquerda.' }));
       contaEscolhidos();
       el.escolher.showModal();
+
+      /* Publicado, a pasta do Drive não existe: a peça vem do computador de
+         quem edita. Na máquina é o contrário. Nunca os dois. */
+      if (estado.cap.podeEnviar) {
+        el.barraCaminho.hidden = true;
+        el.corpoNavegar.hidden = true;
+        el.corpoEnviar.hidden = false;
+        el.arquivos.value = '';
+        el.enviadas.textContent = '';
+        el.enviadas.appendChild(h('p', { class: 'vazio', text: 'Nenhuma peça escolhida ainda.' }));
+        el.soltaAviso.textContent = 'Foto vira WebP de ' + MAIOR_LADO + ' px aqui mesmo, no navegador. ' +
+          'Vídeo sobe como está, e por isso só cabe até ' + (estado.cap.limiteEnvioMB || 3) + ' MB.';
+        return;
+      }
+
+      el.barraCaminho.hidden = false;
+      el.corpoNavegar.hidden = false;
+      el.corpoEnviar.hidden = true;
+      el.grade.textContent = '';
+      el.grade.appendChild(h('p', { class: 'vazio', text: 'Escolha uma pasta à esquerda.' }));
       irPara(opcoes.pasta || null);
+    });
+  }
+
+  /* ---- O lado do upload ------------------------------------------------- */
+
+  function recebeArquivos(lista) {
+    var escolha = estado.escolha;
+    if (!escolha) return;
+
+    var entram = Array.prototype.slice.call(lista).filter(function (a) {
+      return /^(image|video)\//.test(a.type) || /\.(jpe?g|png|webp|heic|mp4|mov)$/i.test(a.name);
+    });
+
+    if (!entram.length) {
+      aviso('Esses arquivos não são foto nem vídeo.', true);
+      return;
+    }
+
+    entram.forEach(function (arquivo) {
+      if (escolha.escolhidos.length >= escolha.maximo) {
+        if (escolha.maximo === 1) escolha.escolhidos = [];
+        else return;
+      }
+      escolha.escolhidos.push(arquivo);
+    });
+
+    mostrarEscolhidosDoComputador();
+    contaEscolhidos();
+  }
+
+  function mostrarEscolhidosDoComputador() {
+    var escolha = estado.escolha;
+    el.enviadas.textContent = '';
+
+    if (!escolha.escolhidos.length) {
+      el.enviadas.appendChild(h('p', { class: 'vazio', text: 'Nenhuma peça escolhida ainda.' }));
+      return;
+    }
+
+    escolha.escolhidos.forEach(function (arquivo, i) {
+      var quadro = h('div', { class: 'quadro', 'data-escolhido': true, title: arquivo.name }, [
+        h('img', { alt: arquivo.name }),
+        h('span', { class: 'quadro__ordem', text: String(i + 1) }),
+        h('span', { class: 'quadro__nome', text: arquivo.name + ' · ' + megabytes(arquivo.size) })
+      ]);
+
+      /* Prévia local, sem subir nada: é o próprio arquivo na memória. */
+      var endereco = URL.createObjectURL(arquivo);
+      quadro.querySelector('img').src = endereco;
+      quadro.querySelector('img').addEventListener('load', function () { URL.revokeObjectURL(endereco); });
+
+      quadro.addEventListener('click', function () {
+        escolha.escolhidos.splice(i, 1);
+        mostrarEscolhidosDoComputador();
+        contaEscolhidos();
+      });
+
+      el.enviadas.appendChild(quadro);
     });
   }
 
@@ -685,22 +1048,47 @@
      --------------------------------------------------------------------- */
 
   function salvar() {
+    if (!podeSalvar()) { abrirPortao('Para salvar, a senha.'); return; }
+
     var copia = JSON.parse(JSON.stringify(estado.dados));
-    /* origemCompleta é conforto do editor, não vai para projetos.js. */
-    copia.obras.forEach(function (o) { delete o.origemCompleta; });
+    /* Conforto do editor, não vai para projetos.js. */
+    copia.obras.forEach(function (o) {
+      delete o.origemCompleta;
+      (o.pecas || []).forEach(function (p) { delete p._v; });
+    });
+
+    /* As peças que ainda não subiram viajam junto, no mesmo envio: um
+       commit por salvamento, e não um por foto. Na máquina esta lista é
+       sempre vazia — lá a conversão já gravou no disco. */
+    var arquivos = Object.keys(estado.pendentes).map(function (caminho) {
+      return { caminho: caminho, base64: estado.pendentes[caminho].base64 };
+    });
 
     el.salvar.disabled = true;
-    el.salvar.textContent = 'Salvando…';
+    el.salvar.textContent = arquivos.length ? 'Enviando…' : 'Salvando…';
+    trabalhando(arquivos.length
+      ? 'Enviando ' + arquivos.length + ' arquivo(s) e salvando…'
+      : 'Salvando…', 0, 0);
 
     api('/api/portfolio', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(copia)
+      body: JSON.stringify({
+        dados: copia,
+        arquivos: arquivos,
+        remover: estado.removidos.slice(),
+        autor: estado.autor
+      })
     }).then(function (r) {
+      trabalhando(null);
+      estado.pendentes = {};
+      estado.removidos = [];
       limpar();
       resumo();
-      aviso('Salvo: ' + r.obras + ' obras em projetos.js. Recarregue a apresentação para ver.');
+      desenhar();
+      aviso(r.aviso || ('Salvo: ' + r.obras + ' obras em projetos.js. Recarregue a apresentação para ver.'));
     }).catch(function (e) {
+      trabalhando(null);
       el.salvar.disabled = false;
       el.salvar.textContent = 'Salvar';
       erroVisivel(e);
@@ -728,28 +1116,126 @@
     if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (estado.sujo) salvar(); }
   });
 
+  /* Upload: pelo botão e arrastando. */
+  el.arquivos.addEventListener('change', function () { recebeArquivos(el.arquivos.files); });
+  el.solta.addEventListener('dragover', function (e) {
+    e.preventDefault();
+    el.solta.setAttribute('data-sobre', '');
+  });
+  el.solta.addEventListener('dragleave', function () { el.solta.removeAttribute('data-sobre'); });
+  el.solta.addEventListener('drop', function (e) {
+    e.preventDefault();
+    el.solta.removeAttribute('data-sobre');
+    recebeArquivos(e.dataTransfer.files);
+  });
+
   /* ---------------------------------------------------------------------
-     Começo
+     O portão — só no modo publicado
      --------------------------------------------------------------------- */
 
-  api('/api/raiz')
-    .then(function (r) { estado.raiz = r.raiz; })
-    .catch(function () { /* sem raiz o diálogo abre onde o servidor mandar */ });
+  var CHAVE = 'lesco-portfolio-editor';
 
-  api('/api/portfolio').then(function (d) {
+  function lembrado() {
+    try { return JSON.parse(sessionStorage.getItem(CHAVE) || 'null'); } catch (e) { return null; }
+  }
+
+  function lembrar(nome, senha) {
+    /* sessionStorage, e não localStorage: fechou a aba, a senha some. Num
+       computador compartilhado isso importa. */
+    try { sessionStorage.setItem(CHAVE, JSON.stringify({ nome: nome, senha: senha })); } catch (e) { /* tudo bem */ }
+  }
+
+  function abrirPortao(motivo) {
+    el.portao.hidden = false;
+    el.portaoErro.hidden = !motivo;
+    el.portaoErro.textContent = motivo || '';
+    el.portaoSenha.focus();
+  }
+
+  function fecharPortao() {
+    el.portao.hidden = true;
+  }
+
+  el.portaoPular.addEventListener('click', function () {
+    fecharPortao();
+    aviso('Entrou só para olhar. Para salvar, recarregue a página e informe a senha.');
+  });
+
+  el.portaoForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var senha = el.portaoSenha.value;
+    if (!senha) return;
+
+    estado.senha = senha;
+    estado.autor = el.portaoNome.value.trim();
+
+    /* Confere agora, e não na hora de salvar: descobrir que a senha estava
+       errada depois de meia hora de edição seria cruel. `conferir` faz a
+       função parar depois de olhar a senha — sem isto, entrar gravaria um
+       commit vazio e dispararia um redeploy a cada login. */
+    el.portaoErro.hidden = true;
+    api('/api/portfolio', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ conferir: true })
+    }).then(function () {
+      lembrar(estado.autor, senha);
+      fecharPortao();
+      limpar();
+      aviso('');
+    }).catch(function (erro) {
+      estado.senha = '';
+      abrirPortao(/senha/i.test(erro.message) ? 'Senha incorreta.' : erro.message);
+    });
+  });
+
+  /* ---------------------------------------------------------------------
+     Começo
+
+     A ordem importa: primeiro o editor descobre ONDE está, porque é isso
+     que decide se ele pede senha, se navega numa pasta ou se recebe upload.
+     --------------------------------------------------------------------- */
+
+  var PRODUTOS_PADRAO = [
+    { id: 'brise', nome: 'Brise' },
+    { id: 'forro', nome: 'Forro' },
+    { id: 'revestimento', nome: 'Revestimento' },
+    { id: 'deck', nome: 'Deck' },
+    { id: 'muxarabi', nome: 'Muxarabi' },
+    { id: '', nome: 'Não categorizado' }
+  ];
+
+  descobrirSufixo().then(function (cap) {
+    estado.cap = cap;
+    document.body.setAttribute('data-modo', cap.modo);
+
+    if (cap.aviso) aviso(cap.aviso, !cap.configurado);
+
+    if (cap.podeNavegar) {
+      api('/api/raiz')
+        .then(function (r) { estado.raiz = r.raiz; })
+        .catch(function () { /* sem raiz, o diálogo abre onde o servidor mandar */ });
+    }
+
+    return api('/api/portfolio');
+  }).then(function (d) {
     estado.dados = d;
-    if (!estado.dados.produtos.length) {
-      estado.dados.produtos = [
-        { id: 'brise', nome: 'Brise' },
-        { id: 'forro', nome: 'Forro' },
-        { id: 'revestimento', nome: 'Revestimento' },
-        { id: 'deck', nome: 'Deck' },
-        { id: 'muxarabi', nome: 'Muxarabi' },
-        { id: '', nome: 'Não categorizado' }
-      ];
+    if (!estado.dados.produtos || !estado.dados.produtos.length) {
+      estado.dados.produtos = PRODUTOS_PADRAO;
     }
     limpar();
     desenhar();
+
+    if (estado.cap.precisaSenha) {
+      var guardado = lembrado();
+      if (guardado && guardado.senha) {
+        estado.senha = guardado.senha;
+        estado.autor = guardado.nome || '';
+        el.portaoNome.value = estado.autor;
+      } else {
+        abrirPortao('');
+      }
+    }
   }).catch(function (e) {
     el.lista.textContent = '';
     el.lista.appendChild(h('p', { class: 'vazio', text: 'Não deu para ler o portfólio: ' + e.message }));

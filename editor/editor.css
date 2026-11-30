@@ -312,6 +312,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
 .escolher__cabeca h2 { font-size: 18px; color: var(--text-strong); margin-bottom: 12px; }
 
 .escolher__caminho { display: flex; gap: 8px; }
+
+/* `display: flex` acima vence o display:none que o navegador dá a [hidden]. */
+.escolher__caminho[hidden] { display: none; }
 .escolher__caminho input {
   flex: 1;
   font: inherit;
@@ -416,6 +419,112 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
 }
 
 .escolher__conta { font-size: 13px; color: var(--text-muted); margin-right: auto; }
+
+/* ---- O portão (só no modo publicado) ------------------------------------- */
+
+.portao {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--ink-900);
+}
+
+.portao[hidden] { display: none; }
+
+.portao__caixa {
+  width: min(400px, 100%);
+  padding: 34px 32px 30px;
+  border-radius: var(--radius-md);
+  background: var(--paper-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.portao__logo { height: 24px; width: auto; align-self: flex-start; margin-bottom: 6px; }
+
+.portao__caixa h1 {
+  font-size: 20px;
+  color: var(--text-strong);
+}
+
+.portao__caixa > p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.portao__erro {
+  margin: 0;
+  font-size: 13px;
+  color: #8f3f28;
+}
+.portao__erro[hidden] { display: none; }
+
+.portao__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* ---- Upload (só no modo publicado) --------------------------------------- */
+
+.escolher__corpo--enviar {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 18px 24px;
+  overflow: auto;
+  align-content: start;
+}
+
+.escolher__corpo[hidden] { display: none; }
+
+.solta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 34px 20px;
+  border: 1px dashed var(--ink-300);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: center;
+}
+
+.solta:hover,
+.solta[data-sobre] { border-color: var(--accent-deep); background: var(--accent-wash); }
+
+.solta strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text-strong);
+}
+
+.solta span { font-size: 13px; color: var(--text-muted); }
+
+.solta small {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-400);
+  max-width: 54ch;
+}
+
+.grade--enviadas {
+  margin-top: 16px;
+  padding: 0;
+  overflow: visible;
+}
+
+/* Peça que ainda está só na memória da página, esperando o Salvar. */
+.peca__marca--nova { background: var(--accent-deep); }
 
 /* ---- Trabalhando --------------------------------------------------------- */
 
