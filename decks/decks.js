@@ -15,6 +15,11 @@
    ela quebraria ao montar o card, que é a única coisa que ela faz com o
    conteúdo. O index.html de cada apresentação continua declarando os
    próprios <script> como sempre.
+
+   `gestao` diz que a apresentação tem ferramenta própria de edição. O card
+   dela ganha um botão, e o servidor local sobe a ferramenta quando o botão
+   é clicado — ver GESTORES em tools/serve.js, que é onde o nome declarado
+   aqui vira um script e uma porta.
    --------------------------------------------------------------------------- */
 
 window.DECKS = [
@@ -23,5 +28,5 @@ window.DECKS = [
   'showroom-e-posicionamento',
   { id: 'numeros-comerciais-china', antes: ['dados.js'] },
   { id: 'investimentos-e-direcao', antes: ['dados.js'] },
-  { id: 'portfolio-de-obras', antes: ['projetos.js'] }
+  { id: 'portfolio-de-obras', antes: ['projetos.js'], gestao: 'portfolio' }
 ];

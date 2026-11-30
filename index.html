@@ -57,8 +57,8 @@
      apresentação precisa de outros arquivos carregados antes do deck.js
      (ver o comentário em decks/decks.js). */
   function normaliza(entrada) {
-    if (typeof entrada === 'string') return { id: entrada, antes: [] };
-    return { id: entrada.id, antes: entrada.antes || [] };
+    if (typeof entrada === 'string') return { id: entrada, antes: [], gestao: null };
+    return { id: entrada.id, antes: entrada.antes || [], gestao: entrada.gestao || null };
   }
 
   /* Põe um <script> na página e espera por ele. Não rejeita: uma
@@ -90,8 +90,105 @@
       .then(function (ok) {
         var data = ok ? window.DECK : null;
         window.DECK = null;
-        return data ? { id: entrada.id, data: data } : null;
+        return data ? { id: entrada.id, data: data, gestao: entrada.gestao } : null;
       });
+  }
+
+  /* ---------------------------------------------------------------------
+     Gestão: o botão de editar uma apresentação que tem ferramenta própria.
+
+     A ferramenta é um segundo servidor, que só existe nesta máquina. O botão
+     pede ao servidor local para subi-la e abre a aba. Pela Vercel, ou por
+     file://, não há a quem pedir — e aí o botão explica isso em vez de dar
+     erro de conexão.
+     --------------------------------------------------------------------- */
+
+  /* O botão só é montado onde ele faz sentido: nesta máquina, por servidor
+     local ou por file://. Publicada na Vercel, a apresentação é só de ver, e
+     quem recebe o link não tem o que gerenciar — nem veria o botão funcionar,
+     porque as fotos e o editor estão aqui. */
+  function daMaquina() {
+    if (location.protocol === 'file:') return true;
+    return (location.protocol === 'http:' || location.protocol === 'https:') &&
+      ['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) > -1;
+  }
+
+  /* Por file:// a página abre, mas não há servidor a quem pedir o editor. */
+  function temServidor() {
+    return location.protocol !== 'file:';
+  }
+
+  function gestao(entry) {
+    var bloco = document.createElement('div');
+    bloco.className = 'deck-card__gestao';
+
+    var botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'deck-card__gerir';
+    botao.textContent = 'Gerenciar obras';
+
+    var dica = document.createElement('p');
+    dica.className = 'deck-card__dica';
+    dica.hidden = true;
+
+    function diz(texto) {
+      dica.textContent = texto || '';
+      dica.hidden = !texto;
+    }
+
+    function solta(rotulo) {
+      botao.disabled = false;
+      botao.textContent = rotulo;
+    }
+
+    botao.addEventListener('click', function () {
+      if (!temServidor()) {
+        diz('Esta página foi aberta direto do arquivo, sem servidor — e é o servidor ' +
+            'que sobe o editor. Abra o projeto pelo ABRIR APRESENTACOES.cmd e clique ' +
+            'aqui de novo, ou use o ABRIR EDITOR DO PORTFOLIO.cmd.');
+        return;
+      }
+
+      botao.disabled = true;
+      botao.textContent = 'Abrindo…';
+      diz('');
+
+      fetch('/__gestao/' + entry.gestao, { method: 'POST' })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (corpo) {
+            if (!r.ok || corpo.erro) throw new Error(corpo.erro || 'o servidor respondeu ' + r.status);
+            return corpo;
+          });
+        })
+        .then(function (corpo) {
+          window.open(corpo.url, '_blank', 'noopener');
+          solta('Gerenciar obras');
+          diz(corpo.jaEstava
+            ? 'O editor já estava no ar — abri a aba dele.'
+            : 'Editor aberto em outra aba. Ele fecha junto com esta janela do servidor.');
+        })
+        .catch(function (e) {
+          solta('Gerenciar obras');
+          diz('Não deu para abrir o editor: ' + e.message);
+        });
+    });
+
+    bloco.appendChild(botao);
+    bloco.appendChild(dica);
+    return bloco;
+  }
+
+  /* O card, e embaixo dele o botão de gestão quando a apresentação tem um.
+     Sem gestão, o item da grade continua sendo o próprio <a> de antes. */
+  function item(entry) {
+    var cartao = card(entry);
+    if (!entry.gestao || !daMaquina()) return cartao;
+
+    var caixa = document.createElement('div');
+    caixa.className = 'deck-item';
+    caixa.appendChild(cartao);
+    caixa.appendChild(gestao(entry));
+    return caixa;
   }
 
   /* A capa do card é a primeira foto de verdade que aparece na apresentação.
@@ -153,7 +250,7 @@
   ids.map(normaliza).reduce(function (chain, entrada) {
     return chain.then(function () {
       return load(entrada).then(function (entry) {
-        if (entry) grid.appendChild(card(entry));
+        if (entry) grid.appendChild(item(entry));
       });
     });
   }, Promise.resolve());

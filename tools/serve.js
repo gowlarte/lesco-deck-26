@@ -12,10 +12,11 @@
    --------------------------------------------------------------------------- */
 
 const http = require('http');
+const net = require('net');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { exec } = require('child_process');
+const { exec, spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.argv.find((a) => /^\d+$/.test(a))) || 4321;
@@ -81,6 +82,121 @@ function handleExport(id, res) {
     });
 }
 
+/* ---------------------------------------------------------------------------
+   Gestão: a ferramenta de edição de uma apresentação
+
+   Uma apresentação pode declarar, em decks/decks.js, que tem ferramenta
+   própria de edição (`gestao: 'portfolio'`). A página inicial então mostra
+   um botão no card dela, e é esta parte do servidor que atende ao botão:
+   confere se a ferramenta já está no ar e, se não estiver, sobe.
+
+   A ferramenta é um segundo servidor, em outra porta. Ele nasce como filho
+   deste aqui — fechou a janela da apresentação, fechou o editor junto. É o
+   que evita servidor órfão rodando sem janela nenhuma.
+   --------------------------------------------------------------------------- */
+
+const GESTORES = {
+  portfolio: {
+    titulo: 'Editor do portfólio',
+    script: path.join(__dirname, 'editor-portfolio.js'),
+    porta: 4322
+  }
+};
+
+const gestoresEmPe = {};
+
+function portaRespondendo(porta) {
+  return new Promise((pronto) => {
+    const tomada = net.connect({ host: '127.0.0.1', port: porta });
+    const fim = (valor) => { tomada.destroy(); pronto(valor); };
+    tomada.setTimeout(700);
+    tomada.once('connect', () => fim(true));
+    tomada.once('error', () => fim(false));
+    tomada.once('timeout', () => fim(false));
+  });
+}
+
+function espera(ms) {
+  return new Promise((pronto) => setTimeout(pronto, ms));
+}
+
+async function subirGestor(nome) {
+  const gestor = GESTORES[nome];
+  if (!gestor) throw new Error('Não existe ferramenta de gestão chamada "' + nome + '".');
+
+  const endereco = 'http://localhost:' + gestor.porta + '/';
+  if (await portaRespondendo(gestor.porta)) return { url: endereco, jaEstava: true };
+
+  console.log('  Subindo: ' + gestor.titulo + ' (porta ' + gestor.porta + ')');
+
+  /* `--sem-navegador` porque quem abre a aba é a página inicial, e não o
+     editor: senão viriam duas. */
+  const filho = spawn(process.execPath, [gestor.script, String(gestor.porta), '--sem-navegador'], {
+    cwd: ROOT,
+    stdio: ['ignore', 'pipe', 'pipe']
+  });
+
+  gestoresEmPe[nome] = filho;
+
+  const repassa = (fluxo) => fluxo.on('data', (pedaco) => {
+    String(pedaco).split('\n').forEach((linha) => {
+      if (linha.trim()) console.log('  [' + nome + '] ' + linha.trimEnd());
+    });
+  });
+  repassa(filho.stdout);
+  repassa(filho.stderr);
+
+  filho.on('exit', (codigo) => {
+    delete gestoresEmPe[nome];
+    if (codigo) console.log('  [' + nome + '] encerrou com código ' + codigo);
+  });
+
+  /* Espera o editor começar a atender. Dez segundos é folga de sobra: ele
+     não compila nada, só abre uma porta. */
+  for (let tentativa = 0; tentativa < 50; tentativa++) {
+    if (await portaRespondendo(gestor.porta)) return { url: endereco, jaEstava: false };
+    if (!gestoresEmPe[nome]) break;
+    await espera(200);
+  }
+
+  throw new Error('O ' + gestor.titulo + ' não respondeu. Veja esta janela: o erro dele aparece aqui.');
+}
+
+function encerrarGestores() {
+  Object.keys(gestoresEmPe).forEach((nome) => {
+    try { gestoresEmPe[nome].kill(); } catch { /* já morreu */ }
+  });
+}
+
+process.on('exit', encerrarGestores);
+process.on('SIGINT', () => { encerrarGestores(); process.exit(0); });
+process.on('SIGTERM', () => { encerrarGestores(); process.exit(0); });
+
+function responderGestao(nome, metodo, res) {
+  const gestor = GESTORES[nome];
+  if (!gestor) {
+    res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ erro: 'Ferramenta desconhecida: ' + nome }));
+  }
+
+  const devolve = (codigo, corpo) => {
+    res.writeHead(codigo, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(corpo));
+  };
+
+  if (metodo !== 'POST') {
+    return portaRespondendo(gestor.porta).then((rodando) => devolve(200, {
+      titulo: gestor.titulo,
+      rodando,
+      url: 'http://localhost:' + gestor.porta + '/'
+    }));
+  }
+
+  subirGestor(nome)
+    .then((r) => devolve(200, Object.assign({ titulo: gestor.titulo }, r)))
+    .catch((e) => devolve(500, { erro: e.message }));
+}
+
 const server = http.createServer((req, res) => {
   let pathname;
   try {
@@ -101,6 +217,19 @@ const server = http.createServer((req, res) => {
       return;
     }
     handleExport(pathname.split('/')[2] || '', res);
+    return;
+  }
+
+  /* Botão de gestão no card da apresentação. Mesma regra do export, e pelo
+     mesmo motivo: subir um editor que lê o Drive e grava no disco não pode
+     ficar ao alcance de quem só recebeu o link para assistir. */
+  if (pathname.startsWith('/__gestao')) {
+    if (!isLoopback(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ erro: 'A gestão só abre no computador onde estão os arquivos.' }));
+      return;
+    }
+    responderGestao(pathname.split('/')[2] || '', req.method, res);
     return;
   }
 

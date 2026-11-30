@@ -26,10 +26,10 @@ funciona igual — nada no projeto usa `fetch` nem módulos, justamente para iss
 Se em algum navegador as fontes da marca não carregarem por `file://`, use o
 servidor: é o único caso em que ele faz diferença.
 
-**Para mexer no portfólio de obras:** duplo clique em
-`ABRIR EDITOR DO PORTFOLIO.cmd`. É outro programa, em outra porta, e serve só
-para acrescentar, trocar e remover obra — ver *O portfólio de obras*, mais
-abaixo. Apresentar não precisa dele.
+**Para mexer no portfólio de obras:** com o servidor aberto, o card dele na
+página inicial tem o botão **Gerenciar obras** — um clique sobe o editor e abre
+a aba. Fora isso, duplo clique em `ABRIR EDITOR DO PORTFOLIO.cmd` faz o mesmo.
+Ver *O portfólio de obras*, mais abaixo. Apresentar não precisa dele.
 
 ---
 
@@ -751,7 +751,10 @@ arquivo sem abrir o código.
 
 ### O editor
 
+Três caminhos para o mesmo lugar:
+
 ```
+botão "Gerenciar obras"                no card da página inicial
 ABRIR EDITOR DO PORTFOLIO.cmd          → http://localhost:4322
 node tools/editor-portfolio.js         → o mesmo, pelo terminal
 ```
@@ -762,6 +765,29 @@ a pasta do Drive, converter a foto com o ffmpeg e gravar `projetos.js`. Só
 atende 127.0.0.1 e só escreve dentro de `decks/portfolio-de-obras/`.
 
 Na Vercel ele não existe: lá o portfólio é só de apresentar.
+
+#### O botão no card
+
+A apresentação declara em `decks/decks.js` que tem ferramenta própria:
+
+```js
+{ id: 'portfolio-de-obras', antes: ['projetos.js'], gestao: 'portfolio' }
+```
+
+A página inicial então monta o botão, e o `tools/serve.js` atende a ele em
+`/__gestao/portfolio`: confere se a porta 4322 já responde e, se não, **sobe o
+editor** como processo filho. Fechou a janela da apresentação, fecha o editor
+junto — é o que evita servidor órfão rodando sem janela nenhuma. A saída dele
+aparece na mesma janela preta, com o prefixo `[portfolio]`.
+
+O mapa de qual nome vira qual script e qual porta está em `GESTORES`, no
+`tools/serve.js`. É o mesmo lugar a mexer se um dia outra apresentação ganhar
+ferramenta própria.
+
+O botão **só é montado nesta máquina** — por servidor local ou por `file://`.
+Publicada na Vercel a página não o mostra: quem recebe o link não tem o que
+gerenciar, porque as fotos e o editor estão aqui. Por `file://` ele aparece mas
+explica que precisa do servidor, em vez de dar erro de conexão.
 
 Na tela dá para:
 
@@ -942,6 +968,7 @@ tools/serve.js                 servidor local, sem dependências
 tools/export-pdf.js            gera o PDF de revisão
 tools/mapa-brasil.js           regera o mapa a partir de um GeoJSON
 tools/editor-portfolio.js      o editor do portfólio (servidor + página)
+                               — o serve.js sobe este aqui no botão do card
 tools/portfolio-midia.js       conversão de foto e vídeo, com ffmpeg
 tools/portfolio-dados.js       ler e escrever projetos.js
 _ds/                           design system Lesco, como referência

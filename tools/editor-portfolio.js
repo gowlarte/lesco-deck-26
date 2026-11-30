@@ -43,6 +43,11 @@ const DECK = path.join(RAIZ, 'decks/portfolio-de-obras');
 const PROJETOS = path.join(DECK, 'projetos.js');
 const PORTA = Number(process.argv.find((a) => /^\d+$/.test(a))) || 4322;
 
+/* Quem abre a aba do navegador é este arquivo quando chamado direto — pelo
+   .cmd ou pelo terminal. Chamado pelo botão da página inicial, não: ali quem
+   abre a aba é a própria página, e duas abas seria uma a mais. */
+const ABRIR_NAVEGADOR = !process.argv.includes('--sem-navegador');
+
 /* Onde o navegador de pastas começa. A primeira que existir vence; nada
    impede digitar outro caminho na barra do editor. */
 const COMECOS = [
@@ -323,5 +328,5 @@ servidor.listen(PORTA, '127.0.0.1', () => {
   console.log('');
   console.log('  Grava em decks/portfolio-de-obras/. Feche esta janela para parar.');
   console.log('');
-  exec('start "" "' + endereco + '"');
+  if (ABRIR_NAVEGADOR) exec('start "" "' + endereco + '"');
 });
