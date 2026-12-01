@@ -1,0 +1,621 @@
+/* ===========================================================================
+   LIVE · CINCO OBRAS, DO PROJETO AO PRONTO
+
+   Este é o único arquivo que você precisa editar para mudar a apresentação.
+   Cada objeto da lista `slides` é um slide.
+
+   Campos comuns a todos os slides
+     layout      qual dos modelos usar (ver engine/layouts.js)
+     label       nome do slide na grade (tecla G)
+     notes       notas do apresentador (tecla N) — não aparecem na projeção
+     tone        'paper' (claro, padrão) ou 'ink' (grafite)
+     transition  opcional: 'curtain' | 'mask' | 'stagger' | 'push' | 'fade'
+     drift       true para a foto respirar devagar durante o slide
+
+   A estrutura é a mesma da live técnica (instalacao-de-estruturas): capa,
+   roteiro, um capítulo por obra — abertura, ficha, fotos, e a última
+   imagem sempre com a obra pronta — e um fechamento que amarra as cinco.
+   A diferença é o eixo: lá era como se instala, aqui é o que cada obra
+   pedia e o que a Lesco entregou.
+
+   ---------------------------------------------------------------------------
+   A VISITA 360
+
+   Três obras têm visita 360 publicada em lesco.com.br/projetos. O layout
+   `panorama` (em panorama.js, ao lado) traz essas mesmas panorâmicas para
+   dentro do slide: arraste com o mouse para girar, role para aproximar.
+   Na grade e no PDF aparece a foto plana declarada em `poster`.
+
+     Biotique            tours/biotique            · 15 ambientes
+     Residencial Curitiba tours/residencial-curitiba · 7 ambientes
+     Residencial Maringá  tours/residencial-marcos-marin · 4 ambientes
+
+   `yaw` é de onde a vista começa, em graus. Mexer nele muda o primeiro
+   enquadramento sem trocar a foto.
+
+   ---------------------------------------------------------------------------
+   DE ONDE VEIO CADA COISA
+
+   Fotos de obra: pastas do Drive em FOTOS OBRAS, convertidas para WebP de
+   2560 px (o original fica onde está — ver README, "Estrutura").
+
+     Decathlon  DECATHLON TIETÊ - SP - 75X25 E 50X25 - RED CEDAR - BRISE
+     Leben      LEBEN 225  - DF - 150X50 RED CEDAR
+     Biotique   BIOTIQUE - PORTO FERRAZ - 25x50 - OAK
+     Curitiba   Vistoria - paraná / 01 - ARQUITETARE - MUXARABI - CURITIBA
+     Maringá    Vistoria - paraná / 14 - AO CUBO ARQUITETURA - CASA MARCOS MARIN
+
+   As fotos de Maringá são recortes retos das panorâmicas da vistoria: lá a
+   câmera foi só 360, e um slide comum precisa de foto reta.
+
+   Os três desenhos do sistema porta-painel, no capítulo da Decathlon, vêm
+   da apresentação técnica obras-decathlon, que continua existindo separada.
+
+   ---------------------------------------------------------------------------
+   PENDÊNCIAS ANTES DA LIVE
+
+     · Tipologia e cor da Casa Maringá — o caminho da pasta diz "material a
+       confirmar" e não se deduz produto por foto
+     · Tipologia da Leben 225 — o caminho traz perfil e cor, não a aplicação
+     · Área, prazo e construtora de cada obra, se a live for citar números
+
+   Valor escrito como 'a confirmar' numa ficha aparece marcado no slide, de
+   propósito: é o lembrete do que falta fechar.
+   ======================================================================== */
+
+window.DECK = {
+  id: 'cases-de-obra',
+  title: 'Cinco obras, do projeto ao pronto',
+  subtitle: 'Decathlon, Leben, Biotique, Curitiba e Maringá — três delas com visita 360',
+
+  slides: [
+
+    /* ===================================================================
+       ABERTURA
+       =================================================================== */
+
+    {
+      layout: 'cover',
+      label: 'Capa',
+      notes: 'Abertura. Cinco obras entregues, de tipologias diferentes: varejo, multifamiliar e duas casas. Avisar logo no começo que três delas têm visita 360 e que vamos entrar dentro da obra durante a live — é o que segura a audiência até o fim.',
+      eyebrow: 'Live Lesco',
+      title: 'Cinco obras,\ndo projeto\nao pronto',
+      sub: 'Uma fachada de varejo, um multifamiliar, um residencial de alto padrão e duas casas. O que cada uma pedia e o que ficou.',
+      background: {
+        src: 'img/curitiba/fachada.webp',
+        focal: '50% 55%',
+        overlay: 'left',
+        alt: 'Casa em Curitiba com muxarabi em madeira ecológica'
+      },
+      footer: 'lesco.com.br'
+    },
+
+    {
+      layout: 'index',
+      label: 'As cinco obras',
+      notes: 'O caminho da conversa. Dizer que a ordem vai do maior ao mais íntimo: começa numa fachada de 100 metros na marginal e termina dentro de uma casa em Maringá.',
+      eyebrow: 'Roteiro',
+      title: 'As cinco obras\nde hoje',
+      items: [
+        { name: 'Decathlon Tietê',     apoio: 'Brise em fachada de varejo · São Paulo, SP',   tag: 'Varejo' },
+        { name: 'Leben 225',           apoio: 'Fachada curva em lâminas verticais · DF',      tag: 'Multifamiliar' },
+        { name: 'Biotique',            apoio: 'Áreas comuns revestidas · São Paulo, SP',      tag: '360' },
+        { name: 'Residencial Curitiba', apoio: 'Muxarabi e deck · Curitiba, PR',              tag: '360' },
+        { name: 'Residencial Maringá', apoio: 'Brise pivotante · Maringá, PR',                tag: '360' }
+      ]
+    },
+
+    /* ===================================================================
+       01 · DECATHLON TIETÊ — brise em fachada de varejo
+       =================================================================== */
+
+    {
+      layout: 'chapter',
+      label: '01 · Decathlon — abertura',
+      notes: 'Primeira obra. Varejo tem um problema que residência não tem: a fachada é vista a 80 km/h, da marginal, por quem não vai parar para olhar. O brise precisa ler como um bloco único à distância e continuar correto de perto, no estacionamento.',
+      num: '01',
+      eyebrow: 'São Paulo, SP',
+      title: 'Decathlon Tietê',
+      background: {
+        src: 'img/decathlon/fachada.webp',
+        focal: '50% 50%',
+        overlay: 'left',
+        alt: 'Fachada da loja Decathlon na marginal Tietê com brise em madeira ecológica'
+      },
+      footer: 'Brise · 75×25 e 50×25 · Red Cedar'
+    },
+
+    {
+      layout: 'specs',
+      label: 'Decathlon — ficha técnica',
+      notes: 'Ficha curta. O que importa aqui é a combinação de dois perfis na mesma fachada: 75×25 e 50×25 alternados dão ritmo sem trocar de material. Área e prazo ainda não estão fechados — se alguém perguntar, dizer que levantamos depois.',
+      eyebrow: '01 · Decathlon Tietê',
+      title: 'Ficha técnica',
+      rows: [
+        ['Local', 'São Paulo, SP'],
+        ['Aplicação', 'Brise de fachada'],
+        ['Perfil', '75×25 e 50×25'],
+        ['Cor', 'Red Cedar'],
+        ['Sistema', 'Lesco + ModularKit'],
+        ['Área', 'a confirmar']
+      ],
+      figure: 'img/decathlon/letreiro.webp',
+      figureAlt: 'Letreiro da Decathlon aplicado sobre o brise de madeira',
+      destaques: ['Dois perfis na mesma fachada', 'Fachada vista da marginal']
+    },
+
+    {
+      layout: 'photo',
+      label: 'Decathlon — a fachada na marginal',
+      notes: 'Deixar o slide respirar. Perguntar para a audiência o que ela vê primeiro: o volume de madeira. Esse é o ponto — o brise resolve a fachada inteira, não é um detalhe decorativo em cima de outro revestimento.',
+      src: 'img/decathlon/fachada.webp',
+      alt: 'Loja Decathlon vista da marginal Tietê, com o volume superior em brise de madeira',
+      focal: '50% 48%',
+      eyebrow: 'Decathlon Tietê',
+      title: 'Um volume só,\nvisto a 80 km/h',
+      drift: true
+    },
+
+    {
+      layout: 'duo',
+      label: 'Decathlon — de perto',
+      notes: 'As duas escalas da mesma fachada. À esquerda, o encontro do brise com a faixa de vidro; à direita, o letreiro aplicado sobre a madeira. O letreiro é o detalhe que mais gera dúvida em varejo: a marca precisa de fundo contínuo, e é por isso que o espaçamento muda naquele trecho.',
+      eyebrow: 'Decathlon Tietê',
+      title: 'A mesma fachada,\nduas distâncias',
+      media: [
+        { src: 'img/decathlon/lateral.webp', alt: 'Fachada lateral com o brise de madeira acima da faixa de vidro', focal: '50% 45%' },
+        { src: 'img/decathlon/letreiro.webp', alt: 'Letreiro da marca aplicado sobre o brise de madeira', focal: '50% 50%' }
+      ]
+    },
+
+    {
+      layout: 'duo',
+      label: 'Decathlon — o sistema por trás',
+      notes: 'O que não aparece depois de pronto. A cremalheira recebe os perfis em posições já definidas no projeto executivo — o instalador não decide espaçamento em obra. É isso que faz cinco construtoras diferentes entregarem a mesma fachada. Detalhe completo na apresentação técnica das obras Decathlon.',
+      eyebrow: 'Decathlon Tietê',
+      title: 'O espaçamento\nvem do projeto',
+      sub: 'A cremalheira já chega com as posições marcadas: o painel é montado no chão e sobe pronto.',
+      media: [
+        { src: 'img/decathlon/tec/cremalheira.webp', alt: 'Perfil porta-painel do tipo cremalheira, que recebe os brises' },
+        { src: 'img/decathlon/tec/paineis.webp', alt: 'Painéis de brise montados antes de subir para a fachada' }
+      ]
+    },
+
+    {
+      layout: 'photo',
+      label: 'Decathlon — pronta',
+      notes: 'Fecha a primeira obra com a loja funcionando. Ponte para a próxima: na Decathlon a fachada é plana e o desafio era repetição; na Leben a fachada é curva e o desafio é outro.',
+      src: 'img/decathlon/conjunto.webp',
+      alt: 'Loja Decathlon Tietê em operação, vista do outro lado da marginal',
+      focal: '50% 50%',
+      eyebrow: 'Entregue',
+      title: 'Decathlon Tietê'
+    },
+
+    /* ===================================================================
+       02 · LEBEN 225 — fachada curva em lâminas verticais
+       =================================================================== */
+
+    {
+      layout: 'chapter',
+      label: '02 · Leben — abertura',
+      notes: 'Segunda obra. Aqui a fachada é curva, e curva em madeira é onde a maioria dos projetos trava: ou se aceita o polígono (trechos retos com quina à vista), ou se resolve no espaçamento das lâminas. A Leben resolveu no espaçamento.',
+      num: '02',
+      eyebrow: 'Distrito Federal',
+      title: 'Leben 225',
+      background: {
+        src: 'img/leben/curva.webp',
+        focal: '50% 45%',
+        overlay: 'left',
+        alt: 'Fachada curva do Leben 225 com lâminas verticais em madeira ecológica'
+      },
+      footer: '150×50 · Red Cedar'
+    },
+
+    {
+      layout: 'specs',
+      label: 'Leben — ficha técnica',
+      notes: 'A tipologia está marcada como a confirmar de propósito: o caminho da pasta traz perfil e cor, não a aplicação. Antes da live, fechar com a Engenharia se entra como brise ou revestimento — a foto sugere brise, mas foto não define produto.',
+      eyebrow: '02 · Leben 225',
+      title: 'Ficha técnica',
+      rows: [
+        ['Local', 'Distrito Federal'],
+        ['Aplicação', 'a confirmar'],
+        ['Perfil', '150×50'],
+        ['Cor', 'Red Cedar'],
+        ['Geometria', 'Fachada curva, lâminas verticais'],
+        ['Área', 'a confirmar']
+      ],
+      figure: 'img/leben/corredor.webp',
+      figureAlt: 'Corredor entre as lâminas verticais da fachada curva',
+      destaques: ['Lâmina de 150×50', 'Curva resolvida no espaçamento']
+    },
+
+    {
+      layout: 'photo',
+      label: 'Leben — a obra em escala',
+      notes: 'Vídeo aéreo, ainda com o canteiro em terra vermelha. Usar para dar escala: é um conjunto inteiro, não uma fachada isolada. Dizer que o material de obra pronta ainda está sendo produzido — esta é a imagem mais recente que temos do conjunto.',
+      video: 'video/aerea.mp4',
+      poster: 'img/leben/aerea.webp',
+      alt: 'Vista aérea do conjunto Leben 225 em obra',
+      eyebrow: 'Leben 225 · obra',
+      title: 'O conjunto\nem escala'
+    },
+
+    {
+      layout: 'duo',
+      label: 'Leben — a curva de perto',
+      notes: 'Três fotos em pé, que é como a fachada se lê: de baixo para cima. A do meio é a que explica tudo — por dentro, as lâminas abrem e fecham conforme a curva avança, e é essa variação que faz o olho ler uma superfície contínua.',
+      eyebrow: 'Leben 225',
+      title: 'A curva, por fora\ne por dentro',
+      media: [
+        { src: 'img/leben/curva.webp', alt: 'Fachada curva vista de baixo, com as lâminas verticais', focal: '50% 45%' },
+        { src: 'img/leben/corredor.webp', alt: 'Corredor entre a fachada de lâminas e o vidro', focal: '50% 50%' },
+        { src: 'img/leben/conjunto.webp', alt: 'Encontro da fachada curva com o volume do conjunto', focal: '50% 50%' }
+      ]
+    },
+
+    {
+      layout: 'half',
+      label: 'Leben — o que a curva exige',
+      notes: 'Slide de conversa, não de foto. O ponto central: numa fachada curva, a peça não muda — o que muda é a distância entre elas. Por isso a mesma lâmina de 150×50 atende raios diferentes sem corte especial e sem peça sob medida.',
+      eyebrow: 'Leben 225',
+      title: 'A peça não muda.\nA distância, sim.',
+      text: 'A lâmina é a mesma do começo ao fim da fachada. O que acompanha a curva é o espaçamento entre elas, definido no projeto e repetido na obra. Sem peça sob medida, sem corte em ângulo, sem emenda aparente na dobra.',
+      destaques: ['Uma única seção de perfil', 'Sem peça sob medida'],
+      media: {
+        src: 'img/leben/curva.webp',
+        alt: 'Detalhe da fachada curva em lâminas verticais',
+        focal: '50% 40%'
+      }
+    },
+
+    /* ===================================================================
+       03 · BIOTIQUE — áreas comuns revestidas
+       =================================================================== */
+
+    {
+      layout: 'chapter',
+      label: '03 · Biotique — abertura',
+      notes: 'Terceira obra, e a primeira com visita 360. Multifamiliar de alto padrão: a madeira aparece em quase toda área comum — hall, corredores, fitness, lounge, brinquedoteca. O desafio é constância: o mesmo tom em dezenas de ambientes com luz diferente.',
+      num: '03',
+      eyebrow: 'São Paulo, SP · 2026',
+      title: 'Biotique',
+      background: {
+        src: 'img/biotique/piscina.webp',
+        focal: '50% 50%',
+        overlay: 'left',
+        alt: 'Área da piscina do Biotique, com as fachadas revestidas em madeira ecológica'
+      },
+      footer: '25×50 · Oak'
+    },
+
+    {
+      layout: 'specs',
+      label: 'Biotique — ficha técnica',
+      notes: 'Obra com visita 360 publicada no site: quinze ambientes. Se alguém pedir para ver um ambiente específico na live, o link do portfólio resolve — mas o slide 360 aqui já traz dois deles.',
+      eyebrow: '03 · Biotique',
+      title: 'Ficha técnica',
+      rows: [
+        ['Local', 'São Paulo, SP'],
+        ['Ano', '2026'],
+        ['Aplicação', 'a confirmar'],
+        ['Perfil', '25×50'],
+        ['Cor', 'Oak'],
+        ['Visita 360', '15 ambientes']
+      ],
+      figure: 'img/biotique/curva.webp',
+      figureAlt: 'Corredor curvo revestido em madeira ecológica',
+      destaques: ['Áreas comuns inteiras', 'Visita 360 no site']
+    },
+
+    {
+      layout: 'cards',
+      label: 'Biotique — onde a madeira entra',
+      notes: 'Mostrar a variedade de ambiente com o mesmo material. Esse é o argumento comercial mais forte do Biotique: um perfil só, 25×50, resolvendo academia, salão e sala de reunião — três usos, três iluminações, mesma leitura.',
+      fotos: true,
+      eyebrow: 'Biotique',
+      title: 'Um perfil,\ntodos os ambientes',
+      sub: 'O mesmo 25×50 na cor Oak, do fitness ao salão de festas.',
+      items: [
+        { label: 'Fitness',          src: 'img/biotique/fitness.webp',  alt: 'Academia do Biotique com forro e parede em madeira' },
+        { label: 'Salão de festas',  src: 'img/biotique/festas.webp',   alt: 'Salão de festas revestido em madeira ecológica' },
+        { label: 'Sala de reunião',  src: 'img/biotique/reuniao.webp',  alt: 'Sala de reunião com parede ripada em madeira' }
+      ]
+    },
+
+    {
+      layout: 'duo',
+      label: 'Biotique — hall e corredor',
+      notes: 'As duas peças de maior impacto: o hall de entrada e o corredor curvo. A curva do corredor é feita com o mesmo perfil reto — o raio é absorvido pelo espaçamento, igual à Leben. Vale cruzar as duas obras aqui, a audiência costuma fazer essa ligação sozinha.',
+      eyebrow: 'Biotique',
+      title: 'Hall e corredor',
+      media: [
+        { src: 'img/biotique/hall.webp', alt: 'Hall de entrada do Biotique revestido em madeira', focal: '50% 50%' },
+        { src: 'img/biotique/curva.webp', alt: 'Corredor curvo revestido em madeira ecológica', focal: '50% 50%' }
+      ]
+    },
+
+    {
+      layout: 'panorama',
+      label: 'Biotique — 360 · Corredor Hub',
+      notes: 'Primeira visita 360 da live. Arrastar devagar, 360 graus completos, e parar de frente para o ripado. Dizer que a foto é da obra entregue, não render. Se a conexão permitir, lembrar que qualquer pessoa pode abrir isso em lesco.com.br/projetos/biotique.',
+      src: 'img/biotique/pano-corredor.webp',
+      poster: 'img/biotique/pano-corredor-poster.webp',
+      alt: 'Visita 360 do corredor Hub do Biotique',
+      ambiente: 'Corredor Hub · São Paulo, SP',
+      yaw: -25,
+      eyebrow: 'Visita 360',
+      title: 'Ande pela obra'
+    },
+
+    {
+      layout: 'panorama',
+      label: 'Biotique — 360 · Hall de entrada',
+      notes: 'Segundo ambiente, para mostrar que o 360 não é um truque de um slide só. Aqui o ponto é a luz: o mesmo Oak lido sob iluminação artificial e sob a luz do jardim, na mesma panorâmica. Girar até encontrar a palmeira.',
+      src: 'img/biotique/pano-hall.webp',
+      poster: 'img/biotique/pano-hall-poster.webp',
+      alt: 'Visita 360 do hall de entrada do Biotique',
+      ambiente: 'Hall de entrada · São Paulo, SP',
+      yaw: 10,
+      eyebrow: 'Visita 360',
+      title: 'O mesmo tom,\nduas luzes'
+    },
+
+    {
+      layout: 'photo',
+      label: 'Biotique — pronto',
+      notes: 'Fecha o Biotique com a área da piscina. Ponte: até aqui foram obras grandes, de incorporação. As duas próximas são casas — mesma madeira, escala e exigência completamente diferentes.',
+      src: 'img/biotique/piscina.webp',
+      alt: 'Área da piscina do Biotique entregue, com as fachadas em madeira ecológica',
+      focal: '50% 50%',
+      eyebrow: 'Entregue',
+      title: 'Biotique',
+      drift: true
+    },
+
+    /* ===================================================================
+       04 · RESIDENCIAL CURITIBA — muxarabi e deck
+       =================================================================== */
+
+    {
+      layout: 'chapter',
+      label: '04 · Curitiba — abertura',
+      notes: 'Quarta obra. Projeto da Arquitetare, em Curitiba. O muxarabi 30×60 fecha a fachada inteira voltada para o jardim: filtra sol e olhar sem fechar a vista de dentro. É o tipo de peça que vende sozinha quando o cliente vê de perto.',
+      num: '04',
+      eyebrow: 'Curitiba, PR · 2026 · Arquitetare',
+      title: 'Residencial\nCuritiba',
+      background: {
+        src: 'img/curitiba/jardim.webp',
+        focal: '50% 55%',
+        overlay: 'left',
+        alt: 'Casa em Curitiba com fachada em muxarabi de madeira ecológica'
+      },
+      footer: 'Muxarabi 30×60 e deck · Red Cedar'
+    },
+
+    {
+      layout: 'specs',
+      label: 'Curitiba — ficha técnica',
+      notes: 'Duas aplicações na mesma casa: muxarabi na fachada e deck no piso externo, os dois em Red Cedar. Mesma cor, texturas diferentes — vale apontar isso quando chegar nas fotos do pátio.',
+      eyebrow: '04 · Residencial Curitiba',
+      title: 'Ficha técnica',
+      rows: [
+        ['Local', 'Curitiba, PR'],
+        ['Ano', '2026'],
+        ['Arquitetura', 'Arquitetare'],
+        ['Aplicação', 'Muxarabi e deck'],
+        ['Perfil', 'Muxarabi 30×60'],
+        ['Cor', 'Red Cedar']
+      ],
+      figure: 'img/curitiba/muxarabi.webp',
+      figureAlt: 'Muxarabi 30×60 em madeira ecológica, visto de perto',
+      destaques: ['Muxarabi e deck na mesma obra', 'Visita 360 no site']
+    },
+
+    {
+      layout: 'photo',
+      label: 'Curitiba — o muxarabi',
+      notes: 'A peça principal da obra. Apontar a trama: o vão entre as peças é constante e os montantes somem atrás dela. De dentro a casa enxerga o jardim inteiro; de fora não se vê para dentro. É esse o argumento, e ele não aparece em catálogo.',
+      src: 'img/curitiba/muxarabi.webp',
+      alt: 'Muxarabi 30×60 em madeira ecológica fechando a fachada, junto à porta de entrada',
+      focal: '50% 50%',
+      eyebrow: 'Residencial Curitiba',
+      title: 'A trama que filtra\nsol e olhar',
+      drift: true
+    },
+
+    {
+      layout: 'duo',
+      label: 'Curitiba — pátio e deck',
+      notes: 'A segunda aplicação. O deck Red Cedar encontra o muxarabi da mesma cor: a casa inteira trabalha num tom só, variando textura em vez de cor. Se alguém perguntar sobre manutenção do deck externo, é aqui que entra a garantia de 10 anos.',
+      eyebrow: 'Residencial Curitiba',
+      title: 'Mesma cor,\noutra textura',
+      media: [
+        { src: 'img/curitiba/patio.webp', alt: 'Pátio da casa com piscina, deck e o muxarabi ao fundo', focal: '50% 50%' },
+        { src: 'img/curitiba/deck.webp', alt: 'Deck em madeira ecológica na cor Red Cedar', focal: '50% 55%' }
+      ]
+    },
+
+    {
+      layout: 'panorama',
+      label: 'Curitiba — 360 · Pátio',
+      notes: 'Visita 360 do pátio. Girar até o muxarabi e parar. Esta é a melhor demonstração da live: de dentro do pátio dá para ver a fachada inteira e perceber que o muxarabi não é um painel decorativo, é o fechamento da casa.',
+      src: 'img/curitiba/pano-patio.webp',
+      poster: 'img/curitiba/pano-patio-poster.webp',
+      alt: 'Visita 360 do pátio da casa em Curitiba, com o muxarabi na fachada',
+      ambiente: 'Pátio · Curitiba, PR · Arquitetare',
+      yaw: 0,
+      eyebrow: 'Visita 360',
+      title: 'Por fora da casa'
+    },
+
+    {
+      layout: 'panorama',
+      label: 'Curitiba — 360 · Sala principal',
+      notes: 'Agora por dentro, para fechar o argumento do muxarabi: daqui se enxerga o jardim atrás da trama. É o par do slide anterior, e é a resposta visual para quem acha que muxarabi escurece ambiente.',
+      src: 'img/curitiba/pano-sala.webp',
+      poster: 'img/curitiba/pano-sala-poster.webp',
+      alt: 'Visita 360 da sala principal da casa em Curitiba',
+      ambiente: 'Sala principal · Curitiba, PR · Arquitetare',
+      yaw: 0,
+      eyebrow: 'Visita 360',
+      title: 'E por dentro'
+    },
+
+    {
+      layout: 'photo',
+      label: 'Curitiba — pronta',
+      notes: 'Fecha a obra de Curitiba com a casa vista do jardim. Ponte para a última: Maringá é da mesma região, mas a solução é oposta — lá a madeira não filtra, ela fecha e abre.',
+      src: 'img/curitiba/jardim.webp',
+      alt: 'Casa em Curitiba entregue, vista do jardim, com o muxarabi na fachada',
+      focal: '50% 55%',
+      eyebrow: 'Entregue',
+      title: 'Residencial Curitiba'
+    },
+
+    /* ===================================================================
+       05 · RESIDENCIAL MARINGÁ — brise pivotante
+       =================================================================== */
+
+    {
+      layout: 'chapter',
+      label: '05 · Maringá — abertura',
+      notes: 'Última obra. Projeto da Ao Cubo Arquitetura, em Maringá, conhecida internamente como Casa Marcos Marin. Aqui a madeira é o volume inteiro: a casa se apresenta para a rua como um bloco fechado em madeira, e o brise pivotante é o que decide quanto dela abre.',
+      num: '05',
+      eyebrow: 'Maringá, PR · 2026 · Ao Cubo Arquitetura',
+      title: 'Residencial\nMaringá',
+      background: {
+        src: 'img/maringa/fachada.webp',
+        focal: '50% 50%',
+        overlay: 'left',
+        alt: 'Fachada da casa em Maringá, revestida em madeira ecológica'
+      },
+      footer: 'Brise pivotante · material a confirmar'
+    },
+
+    {
+      layout: 'specs',
+      label: 'Maringá — ficha técnica',
+      notes: 'Ficha com pendência assumida: perfil e cor estão como a confirmar porque o caminho da pasta diz "material a confirmar". Antes da live, fechar isso com a Engenharia — é a única ficha incompleta da apresentação e alguém vai perguntar.',
+      eyebrow: '05 · Residencial Maringá',
+      title: 'Ficha técnica',
+      rows: [
+        ['Local', 'Maringá, PR'],
+        ['Ano', '2026'],
+        ['Arquitetura', 'Ao Cubo Arquitetura'],
+        ['Aplicação', 'Brise pivotante'],
+        ['Perfil', 'a confirmar'],
+        ['Cor', 'a confirmar']
+      ],
+      figure: 'img/maringa/parede.webp',
+      figureAlt: 'Parede externa revestida em madeira ecológica',
+      destaques: ['Brise que gira', 'Visita 360 no site']
+    },
+
+    {
+      layout: 'photo',
+      label: 'Maringá — da rua',
+      notes: 'Como a casa se apresenta. Fechada, ela é um volume de madeira só — sem janela aparente da rua. Perguntar para a audiência onde está a entrada: quase ninguém acha de primeira, e é esse o efeito que o projeto queria.',
+      src: 'img/maringa/fachada.webp',
+      alt: 'Casa em Maringá vista da rua, com o volume em madeira ecológica fechado',
+      focal: '50% 50%',
+      eyebrow: 'Residencial Maringá',
+      title: 'Um volume\nfechado para a rua',
+      drift: true
+    },
+
+    {
+      layout: 'duo',
+      label: 'Maringá — o outro lado',
+      notes: 'O oposto da fachada: nos fundos a casa abre inteira para a piscina. Mesma madeira, mesma linguagem, função invertida — fechar na rua, abrir no pátio. É a leitura que amarra a obra.',
+      eyebrow: 'Residencial Maringá',
+      title: 'Fecha na rua,\nabre no pátio',
+      media: [
+        { src: 'img/maringa/piscina.webp', alt: 'Área da piscina da casa em Maringá, com a parede em madeira', focal: '50% 50%' },
+        { src: 'img/maringa/estar.webp', alt: 'Estar da casa em Maringá aberto para o pátio', focal: '50% 50%' }
+      ]
+    },
+
+    {
+      layout: 'panorama',
+      label: 'Maringá — 360 · Fachada',
+      notes: 'A visita 360 mais forte da live: estamos na calçada, em frente à casa. Girar 180 graus para mostrar que do outro lado é rua residencial comum — o contraste é o argumento. Esta panorâmica é a mesma que está publicada no portfólio do site.',
+      src: 'img/maringa/pano-fachada.webp',
+      poster: 'img/maringa/pano-fachada-poster.webp',
+      alt: 'Visita 360 da fachada da casa em Maringá',
+      ambiente: 'Fachada · Maringá, PR · Ao Cubo Arquitetura',
+      yaw: 0,
+      eyebrow: 'Visita 360',
+      title: 'Da calçada'
+    },
+
+    {
+      layout: 'panorama',
+      label: 'Maringá — 360 · Pátio interno',
+      notes: 'Agora dentro do pátio, com a casa aberta. Aqui dá para ver o brise pivotante na posição em que ele estava no dia da visita. Se a pergunta sobre o giro vier, é neste slide que ela aparece — e a resposta de acionamento ainda está com a Engenharia.',
+      src: 'img/maringa/pano-patio.webp',
+      poster: 'img/maringa/pano-patio-poster.webp',
+      alt: 'Visita 360 do pátio interno da casa em Maringá',
+      ambiente: 'Pátio interno · Maringá, PR · Ao Cubo Arquitetura',
+      yaw: 0,
+      eyebrow: 'Visita 360',
+      title: 'Dentro do pátio'
+    },
+
+    {
+      layout: 'photo',
+      label: 'Maringá — pronta',
+      notes: 'Última foto de obra da live. Deixar o silêncio por dois segundos antes de passar para o fechamento.',
+      src: 'img/maringa/piscina.webp',
+      alt: 'Casa em Maringá entregue, vista do pátio com a piscina',
+      focal: '50% 50%',
+      eyebrow: 'Entregue',
+      title: 'Residencial Maringá'
+    },
+
+    /* ===================================================================
+       FECHAMENTO
+       =================================================================== */
+
+    {
+      layout: 'checklist',
+      label: 'O que as cinco obras mostram',
+      notes: 'Fechamento que amarra as cinco, em vez de terminar na última foto. Cada linha corresponde a uma obra, na ordem em que apareceram — se alguém pedir exemplo, o exemplo é o capítulo que acabou de passar.',
+      eyebrow: 'Fechamento',
+      title: 'O que as cinco\nobras mostram',
+      items: [
+        { label: 'A mesma peça resolve escalas diferentes', text: 'Da fachada de varejo na marginal à trama de uma casa.' },
+        { label: 'Curva não pede peça especial', text: 'O que acompanha o raio é o espaçamento, não o perfil.' },
+        { label: 'Um perfil atende o edifício inteiro', text: 'No Biotique, o mesmo 25×50 do fitness ao salão de festas.' },
+        { label: 'Cor única, texturas diferentes', text: 'Em Curitiba, muxarabi e deck no mesmo Red Cedar.' },
+        { label: 'A madeira pode ser o volume', text: 'Em Maringá ela não reveste a casa: ela é a casa.' }
+      ]
+    },
+
+    {
+      layout: 'half',
+      label: 'Chamada — visita 360',
+      notes: 'Chamada da live, depois da conclusão e antes do encerramento. O link do portfólio vai na descrição — conferir antes de entrar ao vivo que as três obras de hoje estão publicadas. Quem assiste pode abrir no celular enquanto a live ainda está rolando.',
+      eyebrow: 'Para ver depois',
+      title: 'Entre nas obras\npelo site',
+      text: 'As visitas 360 que você viu hoje estão publicadas no portfólio, junto com outras obras. Dá para andar por elas pelo celular, girar e aproximar — são fotografias da obra entregue, não render.',
+      destaques: ['lesco.com.br/portfolio', 'Link na descrição'],
+      media: {
+        src: 'img/curitiba/corredor.webp',
+        alt: 'Corredor envidraçado da casa em Curitiba, com deck em madeira ecológica',
+        focal: '50% 50%'
+      }
+    },
+
+    {
+      layout: 'outro',
+      label: 'Encerramento',
+      notes: 'Encerramento. Abrir para perguntas e deixar o contato na tela.',
+      title: 'Arquitetura feita\npara o amanhã',
+      left: 'lesco.com.br\n@lesco_br',
+      right: 'Itajaí — SC\nSão Paulo — SP'
+    }
+
+  ]
+};

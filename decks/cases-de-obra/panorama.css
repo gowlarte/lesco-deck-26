@@ -1,0 +1,134 @@
+/* ---------------------------------------------------------------------------
+   O layout da visita 360.
+
+   Só o que o layout `panorama` precisa; o resto vem de engine/layouts.css.
+   O desenho segue o layout `photo`: foto sangrando de borda a borda, véu e
+   legenda no pé. A diferença é que aqui a foto é um canvas que gira.
+   --------------------------------------------------------------------------- */
+
+.l-panorama {
+  padding: 0;
+  background: var(--ink-900);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* A foto plana, embaixo de tudo: é o que aparece na grade (tecla G), na
+   exportação em PDF e enquanto a panorâmica ainda não carregou. */
+.pano__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+}
+
+/* A panorâmica equirretangular. Não é para ser vista: é a fonte que o
+   canvas recorta. Fica no documento, e não em `new Image()`, para entrar
+   no pré-carregamento do motor junto com as outras fotos do deck. */
+.pano__fonte {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -10px;
+  top: -10px;
+}
+
+/* O canvas só aparece depois do primeiro quadro desenhado — antes disso
+   seria um retângulo preto por cima da foto plana. */
+.pano__tela {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  touch-action: none;
+}
+
+.pano__tela.is-pronto { opacity: 1; }
+.pano__tela.is-arrastando { cursor: grabbing; }
+
+/* A mesma frase que o site usa sob o visualizador. Fica no canto oposto ao
+   da legenda, discreta, para não competir com a foto. */
+.pano__dica {
+  position: absolute;
+  top: 56px;
+  right: var(--pad-x);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border: 1px solid rgba(247, 243, 234, 0.28);
+  border-radius: 999px;
+  background: rgba(12, 11, 10, 0.42);
+  backdrop-filter: blur(6px);
+  color: var(--on-dark-body);
+  font-family: var(--font-text);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: lowercase;
+}
+
+/* Um disco que respira, no lugar de um ícone desenhado: diz "isto se
+   mexe" sem acrescentar um arquivo ao projeto. */
+.pano__dica-icone {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  animation: panoPulso 2.4s ease-in-out infinite;
+}
+
+@keyframes panoPulso {
+  0%, 100% { transform: scale(1);   opacity: 0.55; }
+  50%      { transform: scale(1.5); opacity: 1; }
+}
+
+.pano__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top,
+    rgba(12, 11, 10, 0.78) 0%,
+    rgba(12, 11, 10, 0.12) 38%,
+    rgba(12, 11, 10, 0) 62%);
+}
+
+/* A legenda não pode roubar o arraste: o mouse atravessa até o canvas. */
+.pano__caption {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 88px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.pano__caption .title { color: var(--on-dark-strong); }
+.pano__caption .eyebrow { color: var(--on-dark-body); }
+.pano__caption .eyebrow::before { background: var(--accent-soft); }
+
+/* O nome do ambiente, como na tira do site: "Fachada · Maringá, PR". */
+.pano__ambiente {
+  font-family: var(--font-text);
+  font-size: var(--fs-meta);
+  color: var(--on-dark-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Na exportação em PDF nada gira: fica a foto plana, e a dica de arrastar
+   não faz sentido no papel. */
+.is-export .pano__dica,
+.is-export .pano__tela { display: none; }

@@ -962,6 +962,88 @@ técnicas — é o lembrete do que falta preencher.
 
 ---
 
+## A live de cases (`cases-de-obra`)
+
+Cinco obras entregues — Decathlon Tietê, Leben 225, Biotique, Residencial
+Curitiba e Residencial Maringá —, na mesma estrutura da live técnica: capa,
+roteiro, um capítulo por obra e um fechamento que amarra as cinco. Cada
+capítulo abre com o nome, mostra a ficha, as fotos, e termina com a obra
+pronta.
+
+A diferença para `instalacao-de-estruturas` é o eixo. Lá é como se instala;
+aqui é o que cada obra pedia e o que ficou.
+
+### A visita 360
+
+Três das cinco obras têm visita 360 publicada em `lesco.com.br/projetos`. O
+layout `panorama` traz essas mesmas panorâmicas para dentro do slide: **arraste
+com o mouse para girar, role para aproximar**. Enquanto ninguém mexe, a vista
+balança devagar em torno do enquadramento escolhido — o bastante para a
+audiência entender que aquilo gira, sem o slide acabar de frente para uma
+parede no meio da fala. Quem arrasta assume o controle; sair do slide e voltar
+devolve o enquadramento inicial.
+
+As setas continuam passando de slide. Girar é só com o mouse, de propósito: no
+meio da live, seta tem que fazer uma coisa só.
+
+```js
+{
+  layout: 'panorama',
+  src: 'img/maringa/pano-fachada.webp',          // equirretangular, 2:1
+  poster: 'img/maringa/pano-fachada-poster.webp', // a foto plana
+  ambiente: 'Fachada · Maringá, PR',
+  yaw: 0,        // de onde a vista começa, em graus
+  fov: 78,       // opcional: abertura horizontal
+  eyebrow: 'Visita 360',
+  title: 'Da calçada'
+}
+```
+
+### De onde vêm as panorâmicas
+
+Do próprio site, de `lesco.com.br/tours/<obra>/cN.webp` — os arquivos que o
+visualizador de lá já serve, 4096 × 2048. Eles são **copiados para `img/`**
+desta pasta em vez de carregados pela rede: num palco com Wi-Fi de evento, uma
+foto de 1 MB que não chega é um slide que não acontece.
+
+Para acrescentar outro ambiente, abra a página da obra no site, veja qual `cN`
+corresponde ao ambiente na tira de miniaturas, e baixe esse arquivo:
+
+```
+lesco.com.br/tours/biotique/c5.webp              → Lounge Gourmet
+lesco.com.br/tours/residencial-curitiba/c4.webp  → Pátio 1
+lesco.com.br/tours/residencial-marcos-marin/c1.webp → Fachada
+```
+
+O `poster` é a foto plana que aparece na grade (tecla G), no PDF e enquanto a
+panorâmica carrega. Gera-se um a partir da própria panorâmica:
+
+```bash
+ffmpeg -i c5.webp -vf "v360=e:rectilinear:h_fov=80:v_fov=44:yaw=0:pitch=-3:w=2560:h=1440" \
+  -frames:v 1 -c:v libwebp -quality 82 pano-lounge-poster.webp
+```
+
+### Por que canvas, e não WebGL
+
+A foto equirretangular é uma esfera aberta: jogada na tela como está, uma
+parede vira onda. Cada quadro é redesenhado coluna por coluna em canvas 2D, com
+a altura corrigida por bandas — é o que mantém reto o que é reto. Dá 60 fps.
+
+WebGL seria mais simples de escrever, mas em `file://` o Chrome trata cada
+arquivo como origem própria e recusa usar a foto como textura: o slide ficaria
+preto justamente na máquina de quem apresenta, que abre por duplo clique.
+`drawImage` não tem essa trava. O raciocínio inteiro está no cabeçalho de
+`panorama.js`.
+
+### As fotos de Maringá
+
+Naquela obra a visita foi só com câmera 360, e um slide comum precisa de foto
+reta. As fotos planas de Maringá são recortes retificados das panorâmicas da
+vistoria, pelo mesmo `v360` acima. Não é truque de edição: é a mesma foto, sem
+a curvatura da esfera.
+
+---
+
 ## Criar uma apresentação nova
 
 1. Copie a pasta `decks/instalacao-de-estruturas/` com outro nome.

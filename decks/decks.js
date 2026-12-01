@@ -24,6 +24,7 @@
 
 window.DECKS = [
   'instalacao-de-estruturas',
+  'cases-de-obra',
   'obras-decathlon',
   'showroom-e-posicionamento',
   { id: 'numeros-comerciais-china', antes: ['dados.js'] },
