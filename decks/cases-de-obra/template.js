@@ -163,13 +163,7 @@
           style: 'left:' + z.x + 'px; top:' + z.y + 'px; width:' + z.w + 'px; height:' + z.h + 'px'
         }, [campo]);
 
-        /* Parado no meio da área: é de onde ele parte quando o cursor
-           entra, e para onde volta quando sai. */
-        var meioX = (z.w - CAMPO.w) / 2;
-        var meioY = (z.h - CAMPO.h) / 2;
-        campo.style.transform = 'translate(' + meioX + 'px,' + meioY + 'px)';
-
-        zona.addEventListener('pointermove', function (e) {
+        function posiciona(e) {
           /* O palco é escalado para caber na tela, então um pixel de mouse
              não é um pixel de palco: a conta volta para a medida do palco
              pela largura que a zona tem de verdade na tela. */
@@ -181,11 +175,14 @@
           campo.style.transform = 'translate(' +
             limita(x - CAMPO.w / 2, 0, z.w - CAMPO.w) + 'px,' +
             limita(y - CAMPO.h / 2, 0, z.h - CAMPO.h) + 'px)';
-        });
+        }
 
-        zona.addEventListener('pointerleave', function () {
-          campo.style.transform = 'translate(' + meioX + 'px,' + meioY + 'px)';
-        });
+        /* Posicionar já na entrada é o que evita o salto: sem isto o campo
+           acende onde o cursor passou da última vez e corre até ele, e a
+           tela parece estar fazendo algo por conta própria. Ele nasce sob o
+           cursor e só então aparece. */
+        zona.addEventListener('pointerenter', posiciona);
+        zona.addEventListener('pointermove', posiciona);
 
         caixa.appendChild(zona);
       });

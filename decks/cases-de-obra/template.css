@@ -79,9 +79,11 @@
   justify-content: center;
   background: var(--verde-claro);
   opacity: 0;
-  /* O atraso curto no transform é o que faz o campo parecer que tem peso.
-     Mais do que isto e ele passa a correr atrás do mouse. */
-  transition: opacity 260ms var(--ease-out), transform 90ms linear;
+  /* Só a opacidade faz transição. O transform não: animar a posição dá ao
+     campo uma inércia que parece decisão da tela, não da mão — ele sai
+     correndo atrás do cursor e, na entrada, salta de onde parou da última
+     vez. Sem transição ele está sempre exatamente onde o mouse está. */
+  transition: opacity 240ms var(--ease-out);
 }
 
 .capa__zona:hover .capa__campo { opacity: 1; }
