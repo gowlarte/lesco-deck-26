@@ -263,7 +263,7 @@ window.PORTFOLIO = {
     {
       id: "fabiano",
       nome: "Fabiano",
-      cidade: "",
+      cidade: "Bagé",
       uf: "RS",
       produto: "revestimento",
       perfil: "170×12 acetinado",
