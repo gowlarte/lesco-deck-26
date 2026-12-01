@@ -332,6 +332,26 @@
     return h('label', { class: 'campo' }, [h('span', { class: 'campo__rotulo', text: rotulo }), entrada]);
   }
 
+  /* Campo de frase, e não de dado: cresce com o que for escrito. É o único
+     texto livre da ficha, então vale dar espaço em vez de uma linha só. */
+  function campoLongo(rotulo, valor, dica, aoMudar) {
+    var area = h('textarea', {
+      rows: '2',
+      placeholder: dica || '',
+      oninput: function () {
+        aoMudar(area.value);
+        area.style.height = 'auto';
+        area.style.height = area.scrollHeight + 'px';
+      }
+    });
+    area.value = valor == null ? '' : valor;
+
+    return h('label', { class: 'campo campo--longo' }, [
+      h('span', { class: 'campo__rotulo', text: rotulo }),
+      area
+    ]);
+  }
+
   /* De onde sai a imagem de um quadro da lista.
 
      Na máquina, de uma miniatura que o servidor gera: a lista mostra 117
@@ -379,7 +399,8 @@
       }));
     }
 
-    var busca = [obra.nome, obra.cidade, obra.uf, obra.perfil, obra.cor].join(' ').toLowerCase();
+    var busca = [obra.nome, obra.cidade, obra.uf, obra.perfil, obra.cor, obra.observacao]
+      .join(' ').toLowerCase();
 
     return h('article', { class: 'obra', 'data-id': obra.id, 'data-busca': busca }, [
       h('div', { class: 'obra__pecas' }, slots),
@@ -399,6 +420,12 @@
           campo('Perfil usado', obra.perfil, function (v) { obra.perfil = v; sujar(); }),
           campo('Cor', obra.cor, function (v) { obra.cor = v; sujar(); })
         ]),
+        campoLongo(
+          'Observação (opcional)',
+          obra.observacao,
+          'Como a solução foi aplicada nesta obra. Em branco, nada aparece no slide.',
+          function (v) { obra.observacao = v; sujar(); }
+        ),
         h('div', { class: 'obra__pe' }, [
           h('span', { class: 'obra__origem', text: obra.origem || '', title: obra.origem || '' }),
           !obra.produto && obra.sugestao

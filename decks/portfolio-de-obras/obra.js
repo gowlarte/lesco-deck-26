@@ -161,10 +161,16 @@
           campo('Cor', s.cor)
         ]);
 
+        /* A observação é a única coisa no slide além das cinco informações
+           de sempre, e só aparece quando alguém escreveu alguma. Vazia, a
+           linha não existe — o slide volta a ser o de antes. */
+        var observacao = String(s.observacao || '').trim();
+
         legenda = h('div', { class: 'l-obra__caption' }, [
           lugar ? h('div', { class: 'eyebrow', text: lugar, anim: true }) : null,
           h('h2', { class: 'title title--md', text: s.nome || '', anim: 'mask' }),
-          ficha.childNodes.length ? ficha : null
+          ficha.childNodes.length ? ficha : null,
+          observacao ? h('p', { class: 'obra__observacao', text: observacao, anim: 'slide' }) : null
         ]);
       } else {
         /* Peça 2 e 3: só a marca de qual obra é, em letra pequena e no alto,

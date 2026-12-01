@@ -145,6 +145,23 @@
   color: var(--on-dark-strong);
 }
 
+/* ---- A observação -----------------------------------------------------------
+   Opcional, e a única informação do slide além das cinco de sempre. Fica
+   abaixo da ficha, em corpo de texto e não de rótulo: é frase, não dado.
+
+   A medida é limitada em ch e não em px — o que cansa a leitura é o número de
+   caracteres por linha, não a largura da tela. Em três linhas ela ainda cabe
+   acima da borda; passando disso, encurte o texto em vez de diminuir a letra. */
+
+.obra__observacao {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  font-family: var(--font-text);
+  font-size: var(--fs-label);
+  line-height: 1.45;
+  color: var(--on-dark-body);
+}
+
 /* Valor ainda não fechado: marcado de propósito, para ficar evidente na tela
    o que falta preencher no editor. */
 .obra__valor.is-pending {

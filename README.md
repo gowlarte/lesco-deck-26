@@ -742,7 +742,11 @@ slide.
 
 As obras entregues, organizadas por produto, para mostrar a variedade de
 material. Três peças por obra — foto ou vídeo — e cinco informações: nome,
-cidade, estado, produto usado e cor. Nada além disso aparece na tela.
+cidade, estado, produto usado e cor.
+
+Mais uma, opcional: a **observação**, uma frase sobre a solução aplicada
+naquela obra. É a única coisa no slide além das cinco de sempre, e só existe
+onde alguém escreveu alguma — em branco, o slide é exatamente o de antes.
 
 Esta apresentação é diferente das outras em duas coisas. Primeiro, o conteúdo
 não está no `deck.js`: ele está em `projetos.js`, ao lado, e o `deck.js` só
@@ -794,6 +798,7 @@ Na tela dá para:
 | O quê | Como |
 |---|---|
 | Trocar nome, cidade, estado, perfil e cor | Digitar no campo; salva tudo de uma vez |
+| Comentar a solução aplicada | Campo **Observação**, no cartão da obra. Vazio, não aparece no slide |
 | Tirar uma obra de "Não categorizado" | Escolher no campo **Produto** — ela muda de capítulo na hora |
 | Reordenar dentro do capítulo | Setas ↑ ↓ no pé do cartão |
 | Trocar uma peça | Passar o mouse na miniatura → **trocar** |
@@ -921,6 +926,19 @@ img/<obra>/03.webp      o poster do vídeo, que é o que sai no PDF
 
 O original fica onde está, no Drive, em resolução cheia. É a mesma regra das
 outras apresentações.
+
+### A observação
+
+Campo livre, um por obra, que entra abaixo da ficha na primeira peça — e só
+nela. Repetida nas três ela viraria legenda, e o portfólio é para olhar.
+
+Ela é a exceção deliberada à regra das cinco informações. A regra existe para
+o slide não virar ficha técnica; a exceção existe porque às vezes a solução é
+o que interessa contar, e ela não cabe em "produto" nem em "cor".
+
+Cabem umas três linhas antes de o texto encostar na borda. Passando disso,
+encurte a frase — não diminua a letra: o que cansa a leitura é o número de
+caracteres por linha, e por isso a medida é limitada em `ch` e não em pixels.
 
 ### Foto em pé
 

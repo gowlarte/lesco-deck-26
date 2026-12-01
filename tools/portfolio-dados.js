@@ -38,6 +38,10 @@ const CABECALHO = [
   '   anotado na triagem — serve de atalho no editor e não posiciona nada',
   '   sozinho.',
   '',
+  '   `observacao` é opcional e é a única informação do slide além das cinco',
+  '   de sempre. Serve para comentar a solução aplicada naquela obra. Vazia,',
+  '   nada muda: a linha simplesmente não existe no slide.',
+  '',
   '   AS PEÇAS',
   '   No máximo três por obra, foto ou vídeo:',
   '',
@@ -84,6 +88,7 @@ function serializarObra(o) {
   l.push('      produto: ' + texto(o.produto || '') + ',');
   l.push('      perfil: ' + texto(o.perfil || '') + ',');
   l.push('      cor: ' + texto(o.cor || '') + ',');
+  if (o.observacao) l.push('      observacao: ' + texto(o.observacao) + ',');
   if (o.sugestao) l.push('      sugestao: ' + texto(o.sugestao) + ',');
   if (o.nota) l.push('      nota: ' + texto(o.nota) + ',');
   l.push('      origem: ' + texto(o.origem || '') + ',');

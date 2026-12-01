@@ -246,7 +246,24 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
 }
 
 .campo input:focus,
-.campo select:focus { outline: 2px solid var(--accent-soft); outline-offset: -1px; }
+.campo select:focus,
+.campo textarea:focus { outline: 2px solid var(--accent-soft); outline-offset: -1px; }
+
+/* A observação: texto livre, que cresce com o que for escrito. */
+.campo textarea {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 7px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--paper-soft);
+  color: var(--text-strong);
+  resize: vertical;
+  min-height: 56px;
+}
+
+.campo textarea::placeholder { color: var(--ink-400); }
 
 .campo input[data-pendente] { color: var(--accent-deep); font-style: italic; }
 

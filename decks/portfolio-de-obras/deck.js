@@ -165,6 +165,10 @@ window.DECK = (function () {
           uf: o.uf || '',
           produto: textoProduto(o),
           cor: o.cor || 'a confirmar',
+          /* A observação, quando existe, só na peça 1 — é onde a ficha está.
+             Repetida nas três ela viraria legenda, e o portfólio é para
+             olhar. */
+          observacao: k === 0 ? (o.observacao || '') : '',
           media: peca,
           notes: k === 0 ? origem : ''
         });
