@@ -13,18 +13,21 @@
     revelacao.js   os dois layouts do fim da live, na mesma regra
     deck.js        >>> o conteúdo da apresentação fica aqui <<<
 
-  A ordem das folhas também: identidade.css vem DEPOIS de theme/tokens.css,
-  porque é ele que troca a paleta neutra pela de 2027. Tirar aquela linha
-  devolve esta apresentação ao tema de sempre, e nada mais precisa mudar.
+  A ordem das folhas também: identidade.css vem DEPOIS de engine/layouts.css,
+  e não logo após os tokens. Ele troca a paleta, o que a ordem não afeta, mas
+  também corrige diagramação — foto preenchendo o bloco em vez de flutuar
+  num campo com margem —, e aí a ordem decide: regra de mesma força que
+  chega antes perde. Tirar aquela linha devolve esta apresentação ao tema de
+  sempre, e nada mais precisa mudar.
 -->
 
 <link rel="icon" href="../../shared/brand/symbol.png">
 <link rel="stylesheet" href="../../theme/fonts.css">
 <link rel="stylesheet" href="../../theme/tokens.css">
-<link rel="stylesheet" href="identidade.css">
 <link rel="stylesheet" href="../../engine/stage.css">
 <link rel="stylesheet" href="../../engine/layouts.css">
 <link rel="stylesheet" href="../../engine/transitions.css">
+<link rel="stylesheet" href="identidade.css">
 <link rel="stylesheet" href="panorama.css">
 <link rel="stylesheet" href="revelacao.css">
 </head>

@@ -9,10 +9,16 @@
    tipografia, textura, acabamento e o grafismo de bandas.
 
    ESTE ARQUIVO VALE SÓ PARA ESTA APRESENTAÇÃO
-     Ele entra depois de theme/tokens.css e redefine o que muda. Os outros
+     Ele entra depois de engine/layouts.css e redefine o que muda. Os outros
      decks seguem no tema neutro, porque cada deck é uma página HTML própria
      e carrega as suas folhas. Para devolver esta ao tema antigo, basta tirar
      a linha do <link> em index.html.
+
+     A posição importa: aqui não há só troca de paleta, há correção de
+     diagramação, e uma regra de mesma força que chegue antes do motor
+     perde. Carregado logo após os tokens, este arquivo pinta certo e
+     diagrama errado — foi assim que ele nasceu, e levou um slide com foto
+     flutuando no meio de um campo bege para descobrir.
 
    ---------------------------------------------------------------------------
    O LOGO NÃO ESTÁ AQUI
@@ -112,9 +118,89 @@
   box-shadow: none;
 }
 
-.card {
-  border: 1px solid var(--hairline);
+/* =====================================================================
+   FOTO PREENCHE O BLOCO
+
+   MOTION.md §5b, sobre a diagramação dos catálogos: "a foto preenche o seu
+   bloco de borda a borda". O tema neutro faz o contrário — a ficha técnica
+   e os cards guardam a foto num campo bege com 70 px e 44 px de respiro em
+   volta, e a imagem entra em `contain`, encolhida até caber.
+
+   O resultado é uma foto pequena flutuando num quadro vazio: o bege ganha
+   mais área do que a obra, e numa projeção isso lê como erro de montagem.
+   Aqui a foto ocupa o bloco inteiro, cortada para preencher.
+
+   Onde há texto por cima dela, ele ganha um véu — é a única exceção à
+   regra do "sem gradiente" do §5, e existe pelo mesmo motivo que o layout
+   `photo` do motor já tem a sua: legenda sobre foto sem véu é legenda que
+   some na primeira foto clara.
+   ===================================================================== */
+
+/* A figura da ficha técnica: sem respiro, sem campo de fundo à mostra. */
+.l-specs__figure {
+  padding: 0;
+  overflow: hidden;
 }
+
+.l-specs__figure img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+}
+
+/* O card vira a própria foto, com o rótulo no pé. A imagem sai do fluxo e
+   ocupa o bloco; rótulo e texto continuam no fluxo e são empurrados para
+   baixo, que é onde o véu os sustenta. */
+.card {
+  position: relative;
+  padding: 0 0 30px;
+  overflow: hidden;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.card__figure {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.card__figure img,
+.l-cards--fotos .card__figure img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+}
+
+/* O véu. Começa a 55% da altura para não lavar o meio da foto. */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top,
+    rgba(24, 23, 22, 0.86) 0%,
+    rgba(24, 23, 22, 0.42) 26%,
+    rgba(24, 23, 22, 0) 55%);
+}
+
+.card__label,
+.card__text {
+  position: relative;
+  z-index: 2;
+  padding: 0 30px;
+  color: var(--on-dark-strong);
+}
+
+.card__text { color: var(--on-dark-body); }
 
 /* =====================================================================
    O GRAFISMO DE BANDAS
