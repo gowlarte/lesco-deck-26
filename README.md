@@ -973,6 +973,37 @@ pronta.
 A diferença para `instalacao-de-estruturas` é o eixo. Lá é como se instala;
 aqui é o que cada obra pedia e o que ficou.
 
+### O template da live técnica
+
+A capa, o sumário e a abertura de cada projeto vêm das pranchetas que o
+design entregou em `COMUNICAÇÕES/03 - IDV E LOGOTIPO/ASSETS/SLIDES`, e têm
+layouts próprios em `template.js`:
+
+| Layout | Prancheta | O que é |
+|---|---|---|
+| `capa` | 41 | fundo sage, wireframes dos sistemas, o olho vermelho da live |
+| `sumario` | 41 cópia | terracota cheio, grade de três colunas, números Ultralight |
+| `abertura` | 53 | foto com campo sage em multiply, número, nome, local e a ficha numa pílula |
+
+As medidas do CSS são as do arquivo do designer, no palco de 1920 × 1080:
+onde há um número solto, ele saiu de um `transform` ou de um `x`/`y` da
+prancheta, não de um ajuste a olho.
+
+**O desenho da capa é raster.** Grade pontilhada, quatro wireframes
+isométricos e os campos com rótulos são 438 linhas de vetor que não mudam de
+uma live para outra — vieram rasterizados para `img/marca/capa-arte.webp`. O
+que muda (título, lista de projetos, nome e ficha de cada obra) continua no
+`deck.js`.
+
+**Dois pesos novos.** O template usa Neue Machina Ultralight no sumário e
+Ultrabold na capa; os arquivos vieram do MOTION-STATION para
+`shared/fonts/`, e o `@font-face` dos dois está em `template.css`, não no
+tema — são desta apresentação.
+
+**A pílula da ficha não tem largura fixa.** Na prancheta ela tem 641 px,
+medidos para "Brise · 75×25 e 50×25 · Red Cedar". Cada obra tem uma ficha de
+tamanho diferente, então aqui ela se ajusta ao texto.
+
 ### A identidade de 2027, e o logo escondido
 
 Esta apresentação está vestida com a marca nova **desde o primeiro slide**:
@@ -986,9 +1017,9 @@ linha do `<link>` devolve o deck ao tema neutro e nada mais muda.
 slides. Até lá a marca na tela é a de sempre, servida pelo motor como em
 qualquer outro deck. Três coisas que vêm junto com essa decisão:
 
-- **O grafismo pode aparecer antes; o símbolo não.** São elementos diferentes,
-  e `MOTION.md` §4 é explícito: o símbolo são as quatro barras curtas do logo,
-  o grafismo são as mesmas bandas desenhadas longas.
+- **O símbolo pode aparecer antes; o logotipo não.** As quatro barras sozinhas
+  estão na capa e no canto de cada abertura, como o designer desenhou. O que
+  fica guardado é o logotipo completo — símbolo, LESCO e ®.
 - **O grafismo não entra por cima de foto.** A faixa em terracota chegou a
   assinar o pé das cinco aberturas de capítulo e saiu de lá: sobre uma fachada
   de madeira ela vira sujeira, e sobre qualquer foto de obra compete com o

@@ -90,33 +90,23 @@ window.DECK = {
        =================================================================== */
 
     {
-      layout: 'cover',
+      layout: 'capa',
       label: 'Capa',
       notes: 'Abertura. Cinco obras entregues, de tipologias diferentes: varejo, multifamiliar e duas casas. Avisar logo no começo que três delas têm visita 360 e que vamos entrar dentro da obra durante a live — é o que segura a audiência até o fim.',
-      eyebrow: 'Live Lesco',
-      title: 'Cinco obras,\ndo projeto\nao pronto',
-      sub: 'Uma fachada de varejo, um multifamiliar, um residencial de alto padrão e duas casas. O que cada uma pedia e o que ficou.',
-      background: {
-        src: 'img/curitiba/fachada.webp',
-        focal: '50% 55%',
-        overlay: 'left',
-        alt: 'Casa em Curitiba com muxarabi em madeira ecológica'
-      },
-      footer: 'lesco.com.br'
+      title: 'Live\ntécnica',
+      alt: 'Wireframes dos sistemas Lesco: brises, muxarabi, pivotantes e instalação'
     },
 
     {
-      layout: 'index',
+      layout: 'sumario',
       label: 'As cinco obras',
       notes: 'O caminho da conversa. Dizer que a ordem vai do maior ao mais íntimo: começa numa fachada de 100 metros na marginal e termina dentro de uma casa em Maringá.',
-      eyebrow: 'Roteiro',
-      title: 'As cinco obras\nde hoje',
       items: [
-        { name: 'Decathlon Tietê',     apoio: 'Brise em fachada de varejo · São Paulo, SP',   tag: 'Varejo' },
-        { name: 'Leben 225',           apoio: 'Fachada curva em lâminas verticais · DF',      tag: 'Multifamiliar' },
-        { name: 'Biotique',            apoio: 'Áreas comuns revestidas · São Paulo, SP',      tag: '360' },
-        { name: 'Residencial Curitiba', apoio: 'Muxarabi e deck · Curitiba, PR',              tag: '360' },
-        { name: 'Residencial Maringá', apoio: 'Brise pivotante · Maringá, PR',                tag: '360' }
+        { name: 'Decathlon Tietê',      apoio: 'Brise em fachada de varejo · São Paulo, SP' },
+        { name: 'Leben 225',            apoio: 'Fachada curva em lâminas verticais · DF' },
+        { name: 'Biotique',             apoio: 'Áreas comuns revestidas · São Paulo, SP' },
+        { name: 'Residencial Curitiba', apoio: 'Muxarabi e deck · Curitiba, PR' },
+        { name: 'Residencial Maringá',  apoio: 'Brise pivotante · Maringá, PR' }
       ]
     },
 
@@ -125,19 +115,18 @@ window.DECK = {
        =================================================================== */
 
     {
-      layout: 'chapter',
+      layout: 'abertura',
       label: '01 · Decathlon — abertura',
       notes: 'Primeira obra. Varejo tem um problema que residência não tem: a fachada é vista a 80 km/h, da marginal, por quem não vai parar para olhar. O brise precisa ler como um bloco único à distância e continuar correto de perto, no estacionamento.',
-      num: '01',
-      eyebrow: 'São Paulo, SP',
+      num: 1,
       title: 'Decathlon Tietê',
-      background: {
-        src: 'img/decathlon/fachada.webp',
-        focal: '50% 50%',
-        overlay: 'left',
-        alt: 'Fachada da loja Decathlon na marginal Tietê com brise em madeira ecológica'
-      },
-      footer: 'Brise · 75×25 e 50×25 · Red Cedar'
+      local: 'São Paulo / SP',
+      ficha: 'Brise · 75×25 e 50×25 · Red Cedar',
+      src: 'img/decathlon/fachada.webp',
+      /* O enquadramento da prancheta: o designer puxou a foto para cima e
+         cortou o céu, para a loja ocupar o quadro. */
+      focal: '50% 62%',
+      alt: 'Fachada da loja Decathlon na marginal Tietê com brise em madeira ecológica'
     },
 
     {
@@ -212,19 +201,20 @@ window.DECK = {
        =================================================================== */
 
     {
-      layout: 'chapter',
+      layout: 'abertura',
       label: '02 · Leben — abertura',
       notes: 'Segunda obra. Aqui a fachada é curva, e curva em madeira é onde a maioria dos projetos trava: ou se aceita o polígono (trechos retos com quina à vista), ou se resolve no espaçamento das lâminas. A Leben resolveu no espaçamento.',
-      num: '02',
-      eyebrow: 'Distrito Federal',
+      num: 2,
       title: 'Leben 225',
-      background: {
-        src: 'img/leben/curva.webp',
-        focal: '50% 45%',
-        overlay: 'left',
-        alt: 'Fachada curva do Leben 225 com lâminas verticais em madeira ecológica'
-      },
-      footer: '150×50 · Red Cedar'
+      local: 'Distrito Federal',
+      ficha: '150×50 · Red Cedar',
+      /* As fotos da fachada pronta da Leben são todas em pé, de celular:
+         cortadas para um quadro 16:9 elas ampliam quase três vezes e saem
+         moles na projeção. A abertura usa a vista aérea, que é horizontal e
+         mostra o conjunto — a fachada vem nos slides seguintes. */
+      src: 'img/leben/aerea.webp',
+      focal: '50% 50%',
+      alt: 'Vista aérea do conjunto Leben 225'
     },
 
     {
@@ -290,19 +280,16 @@ window.DECK = {
        =================================================================== */
 
     {
-      layout: 'chapter',
+      layout: 'abertura',
       label: '03 · Biotique — abertura',
       notes: 'Terceira obra, e a primeira com visita 360. Multifamiliar de alto padrão: a madeira aparece em quase toda área comum — hall, corredores, fitness, lounge, brinquedoteca. O desafio é constância: o mesmo tom em dezenas de ambientes com luz diferente.',
-      num: '03',
-      eyebrow: 'São Paulo, SP · 2026',
+      num: 3,
       title: 'Biotique',
-      background: {
-        src: 'img/biotique/piscina.webp',
-        focal: '50% 50%',
-        overlay: 'left',
-        alt: 'Área da piscina do Biotique, com as fachadas revestidas em madeira ecológica'
-      },
-      footer: '25×50 · Oak'
+      local: 'São Paulo / SP',
+      ficha: '25×50 · Oak',
+      src: 'img/biotique/piscina.webp',
+      focal: '50% 50%',
+      alt: 'Área da piscina do Biotique, com as fachadas revestidas em madeira ecológica'
     },
 
     {
@@ -394,19 +381,16 @@ window.DECK = {
        =================================================================== */
 
     {
-      layout: 'chapter',
+      layout: 'abertura',
       label: '04 · Curitiba — abertura',
       notes: 'Quarta obra. Projeto da Arquitetare, em Curitiba. O muxarabi 30×60 fecha a fachada inteira voltada para o jardim: filtra sol e olhar sem fechar a vista de dentro. É o tipo de peça que vende sozinha quando o cliente vê de perto.',
-      num: '04',
-      eyebrow: 'Curitiba, PR · 2026 · Arquitetare',
-      title: 'Residencial\nCuritiba',
-      background: {
-        src: 'img/curitiba/jardim.webp',
-        focal: '50% 55%',
-        overlay: 'left',
-        alt: 'Casa em Curitiba com fachada em muxarabi de madeira ecológica'
-      },
-      footer: 'Muxarabi 30×60 e deck · Red Cedar'
+      num: 4,
+      title: 'Residencial Curitiba',
+      local: 'Curitiba / PR',
+      ficha: 'Muxarabi 30×60 e deck · Red Cedar',
+      src: 'img/curitiba/jardim.webp',
+      focal: '50% 55%',
+      alt: 'Casa em Curitiba com fachada em muxarabi de madeira ecológica'
     },
 
     {
@@ -494,19 +478,16 @@ window.DECK = {
        =================================================================== */
 
     {
-      layout: 'chapter',
+      layout: 'abertura',
       label: '05 · Maringá — abertura',
       notes: 'Última obra. Projeto da Ao Cubo Arquitetura, em Maringá, conhecida internamente como Casa Marcos Marin. Aqui a madeira é o volume inteiro: a casa se apresenta para a rua como um bloco fechado em madeira, e o brise pivotante é o que decide quanto dela abre.',
-      num: '05',
-      eyebrow: 'Maringá, PR · 2026 · Ao Cubo Arquitetura',
-      title: 'Residencial\nMaringá',
-      background: {
-        src: 'img/maringa/fachada.webp',
-        focal: '50% 50%',
-        overlay: 'left',
-        alt: 'Fachada da casa em Maringá, revestida em madeira ecológica'
-      },
-      footer: 'Brise pivotante · material a confirmar'
+      num: 5,
+      title: 'Residencial Maringá',
+      local: 'Maringá / PR',
+      ficha: 'Brise pivotante · material a confirmar',
+      src: 'img/maringa/fachada.webp',
+      focal: '50% 50%',
+      alt: 'Fachada da casa em Maringá, revestida em madeira ecológica'
     },
 
     {

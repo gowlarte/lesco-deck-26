@@ -9,7 +9,8 @@
   Este arquivo é só a moldura, e não muda quando a apresentação muda.
 
   A ordem dos scripts importa:
-    panorama.js    o layout da visita 360, DEPOIS de engine/layouts.js
+    template.js    capa, sumário e abertura de projeto, DEPOIS de engine/layouts.js
+    panorama.js    o layout da visita 360, na mesma regra
     revelacao.js   os dois layouts do fim da live, na mesma regra
     deck.js        >>> o conteúdo da apresentação fica aqui <<<
 
@@ -28,6 +29,7 @@
 <link rel="stylesheet" href="../../engine/layouts.css">
 <link rel="stylesheet" href="../../engine/transitions.css">
 <link rel="stylesheet" href="identidade.css">
+<link rel="stylesheet" href="template.css">
 <link rel="stylesheet" href="panorama.css">
 <link rel="stylesheet" href="revelacao.css">
 </head>
@@ -183,6 +185,7 @@
   </div>
 
   <script src="../../engine/layouts.js"></script>
+  <script src="template.js"></script>
   <script src="panorama.js"></script>
   <script src="revelacao.js"></script>
   <script src="deck.js"></script>

@@ -1,0 +1,310 @@
+/* ---------------------------------------------------------------------------
+   Os três slides do template da live técnica.
+
+   Todas as medidas são as das pranchetas do designer, no palco de
+   1920 × 1080. Ver o cabeçalho de template.js.
+   --------------------------------------------------------------------------- */
+
+/* Os dois pesos que o template pede e o tema não carregava. O manual de
+   motion mantém Neue Machina até Regular; o template da live usa Ultralight
+   no sumário e Ultrabold na capa, e quem desenhou a peça decide a peça. */
+@font-face {
+  font-family: 'Neue Machina';
+  src: url('../../shared/fonts/PPNeueMachina-Ultralight.otf') format('opentype');
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Neue Machina';
+  src: url('../../shared/fonts/PPNeueMachina-Ultrabold.otf') format('opentype');
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* =====================================================================
+   Capa
+   ===================================================================== */
+
+.l-capa {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: var(--verde-escuro);
+  overflow: hidden;
+}
+
+.capa__arte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* O título começa em x 227,21 na prancheta; o olho, centrado em 147,97.
+   A caixa inteira é posicionada pelo olho e o título vem depois dele. */
+.capa__cabeca {
+  position: absolute;
+  left: 112px;
+  top: 123px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 43px;
+}
+
+/* Disco vermelho de 72 px, anel branco de 34,58 e miolo branco de 14,16 —
+   as três medidas da prancheta. É o botão de gravar, e é por isso que ele é
+   a única coisa vermelha da apresentação inteira. */
+.capa__olho {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #e31915;
+  animation: capaPulso 2.6s ease-in-out infinite;
+}
+
+.capa__olho::before,
+.capa__olho::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.capa__olho::before {
+  width: 34.58px;
+  height: 34.58px;
+  border: 1px solid #fff;
+}
+
+.capa__olho::after {
+  width: 14.16px;
+  height: 14.16px;
+  background: #fff;
+}
+
+/* O ponto no ar respira. É o único movimento da capa — tudo o mais nela é
+   desenho técnico, e desenho técnico não pisca. */
+@keyframes capaPulso {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+.capa__titulo {
+  margin: 0;
+  font-family: 'Neue Machina', var(--font-display);
+  font-weight: 800;
+  font-size: 78.74px;
+  line-height: 1.06;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--verde-claro);
+}
+
+.capa__rodape {
+  position: absolute;
+  left: 119px;
+  bottom: 72px;
+  z-index: 2;
+  font-family: var(--font-text);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.04em;
+  color: var(--verde-claro);
+  opacity: 0.8;
+}
+
+/* =====================================================================
+   Sumário
+   ===================================================================== */
+
+.l-sumario {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: var(--terra);
+  display: flex;
+  align-items: center;
+}
+
+/* A grade da prancheta: três colunas, com os filetes verticais em x 354,14
+   e x 1080,14, e a área útil entre x 87,86 e x 1832,14. As colunas aqui são
+   as distâncias entre esses eixos. */
+.sumario__grade {
+  width: 1744px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 266px 726px 752px;
+}
+
+.sumario__linha {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  height: 176.2px;
+  border-bottom: 1px solid var(--areia-palido);
+}
+
+/* A última linha não leva filete: na prancheta os traços separam, não
+   fecham a tabela. */
+.sumario__linha:last-child { border-bottom: 0; }
+
+/* Os filetes verticais acompanham as linhas, e não a altura toda: é assim
+   que eles param antes da borda do slide. */
+.sumario__nome,
+.sumario__apoio {
+  border-left: 1px solid var(--areia-palido);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.sumario__num {
+  font-family: 'Neue Machina', var(--font-display);
+  font-weight: 200;
+  font-size: 102.35px;
+  line-height: 1;
+  color: var(--areia-palido);
+  padding-left: 54px;
+}
+
+.sumario__nome {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 52.4px;
+  color: var(--areia-palido);
+  padding-left: 78px;
+}
+
+.sumario__apoio {
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 28.33px;
+  color: var(--areia-palido);
+  padding-left: 120px;
+}
+
+/* =====================================================================
+   Abertura de projeto
+   ===================================================================== */
+
+.l-abertura {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: var(--ink-900);
+  overflow: hidden;
+}
+
+.abertura__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+}
+
+/* O campo sage em multiply da prancheta. Não é um véu escuro: é a foto
+   puxada para dentro da paleta da marca. */
+.abertura__veu {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--verde-escuro);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.abertura__num {
+  position: absolute;
+  left: 123px;
+  top: 92px;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 113.03px;
+  line-height: 1;
+  color: var(--terra);
+}
+
+.l-abertura .simbolo {
+  position: absolute;
+  right: 161px;
+  top: 123px;
+  z-index: 2;
+  width: 45px;
+  height: 49px;
+}
+
+.abertura__pe {
+  position: absolute;
+  left: 119px;
+  right: 119px;
+  bottom: 57px;
+  z-index: 2;
+}
+
+.abertura__linha {
+  display: flex;
+  align-items: center;
+  margin-bottom: 29px;
+}
+
+.abertura__nome {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* O ponto entre o nome e a cidade: r 8 na prancheta, centrado entre os
+   dois blocos de texto. */
+.abertura__ponto {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  margin: 0 72px;
+  flex: none;
+}
+
+.abertura__local {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 36px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* A pílula da ficha: 69 px de altura, raio total, contorno terracota e o
+   texto em Object Sans Thin na mesma cor. Ela se ajusta ao conteúdo, em vez
+   dos 641 px fixos da prancheta — cada obra tem uma ficha de tamanho
+   diferente, e uma largura fixa deixaria sobra num caso e aperto no outro. */
+.abertura__ficha {
+  display: inline-flex;
+  align-items: center;
+  height: 69px;
+  padding: 0 32px;
+  border: 1px solid var(--terra);
+  border-radius: 999px;
+  font-family: var(--font-text);
+  font-weight: 200;
+  font-size: 36px;
+  color: var(--terra);
+}
+
+/* Na exportação o olho da live não pisca — no papel ele é só um ponto. */
+.is-export .capa__olho { animation: none; }
