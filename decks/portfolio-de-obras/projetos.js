@@ -83,6 +83,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "100×50",
       cor: "Teak",
+      observacao: "Instalado com face de 50mm, cria se uma profundidade superior a da face, dando volume para a fachada e robustez. Projetado com perfis grandes em função da altura do observador. Criado na face inferior o corte em 45 graus pra dar acabamento.",
       nota: "A pasta e quase toda registro de obra, com plataforma elevatoria em quadro",
       origem: "ARTEFACTO CK - SC - 100X50 - TEAK - BRISE",
       pecas: [
