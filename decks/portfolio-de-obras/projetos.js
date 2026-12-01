@@ -65,7 +65,8 @@ window.PORTFOLIO = {
       uf: "RJ",
       produto: "brise",
       perfil: "Geração Panel",
-      cor: "a confirmar",
+      cor: "Merbau",
+      observacao: "Projetada para ser desmontada e montada após o término das olimpíadas. Sistema de fixação é diferente dos tradicionais hoje vendidos. os brises eram como um perfil C fechado, e na linearidade por trás era engatado a estrutura de alumínio já vindo de fábrica.",
       origem: "ARENA HANDEBOL - RJ - RIO DE JANEIRO - GERAÇÃO PANEL - BRISE\\IMAGENS EM ALTA",
       pecas: [
         { src: "img/arena-handebol/01.webp", alt: "Obra Arena Handebol, Rio de Janeiro · RJ — brise Geração Panel (1)", w: 2560, h: 1706 },
