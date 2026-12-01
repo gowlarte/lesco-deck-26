@@ -214,11 +214,12 @@ window.PORTFOLIO = {
     {
       id: "residencial-leandro",
       nome: "Residencial Leandro",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
       perfil: "25×50 e 50×50 · deck 150×22",
       cor: "Oak",
+      observacao: "Novamente, perfis menores fazendo a composição térrea, ao nível do observador.",
       origem: "RESIDENCIAL LEANDRO - SP - BRISE 25X50, 50X50 E DECK 150X22 - OAK",
       pecas: [
         { src: "img/residencial-leandro/01.webp", alt: "Obra Residencial Leandro, SP — brise 25×50 e 50×50 · deck 150×22 na cor Oak (1)", w: 1200, h: 1600 },
@@ -228,11 +229,27 @@ window.PORTFOLIO = {
     },
 
     {
+      id: "condominio-zenith",
+      nome: "Condomínio Zenith",
+      cidade: "Curitiba",
+      uf: "PR",
+      produto: "revestimento",
+      perfil: "217×25 e 50×50",
+      cor: "Red Cedar",
+      origem: "CONDOMÍNIO ZENITH - PR - 217X25 E 50X50 - RED CEDAR - REVESTIMENTO\\PNG",
+      pecas: [
+        { src: "img/condominio-zenith/01.webp", alt: "Obra Condomínio Zenith, PR — revestimento 217×25 e 50×50 na cor Red Cedar (1)", w: 2560, h: 2004 },
+        { src: "img/condominio-zenith/02.webp", alt: "Obra Condomínio Zenith, PR — revestimento 217×25 e 50×50 na cor Red Cedar (2)", w: 2448, h: 2560 },
+        { src: "img/condominio-zenith/03.webp", alt: "Obra Condomínio Zenith, PR — revestimento 217×25 e 50×50 na cor Red Cedar (3)", w: 2560, h: 1706 }
+      ]
+    },
+
+    {
       id: "appa-paranapanema",
       nome: "Appa Paranapanema",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
-      produto: "forro",
+      produto: "revestimento",
       perfil: "215×30",
       cor: "Merbau",
       nota: "1 a 4 sao fotos de evento, com gente na frente do forro",
@@ -248,7 +265,7 @@ window.PORTFOLIO = {
       nome: "Fabiano",
       cidade: "",
       uf: "RS",
-      produto: "forro",
+      produto: "revestimento",
       perfil: "170×12 acetinado",
       cor: "Premium Oak",
       origem: "FABIANO - RS - 170X12 ACETINADO - PREMIUM OAK - FORRO",
@@ -264,7 +281,7 @@ window.PORTFOLIO = {
       nome: "Hub 23 e 45",
       cidade: "",
       uf: "DF",
-      produto: "forro",
+      produto: "revestimento",
       perfil: "217×25",
       cor: "Red Cedar e Weatherwood",
       origem: "HUB 23 E 45 - DF - 217X25 RED CEDAR E WEATHERWOOD - FORRO",
@@ -280,7 +297,7 @@ window.PORTFOLIO = {
       nome: "MDGP",
       cidade: "",
       uf: "PR",
-      produto: "forro",
+      produto: "revestimento",
       perfil: "119×12 fosco",
       cor: "Tasmania Oak",
       origem: "MDGP - PR - 119X12 FOSCO - TASMANIA OAK - FORRO",
@@ -296,7 +313,7 @@ window.PORTFOLIO = {
       nome: "JHA Corporate Boutique",
       cidade: "São Paulo",
       uf: "SP",
-      produto: "forro",
+      produto: "revestimento",
       perfil: "124×20 · brise e forro",
       cor: "Oak",
       origem: "JHA CORPORATE BOUTIQUE - SP - 124X20 - OAK - BRISE E FORRO",
@@ -304,22 +321,6 @@ window.PORTFOLIO = {
         { src: "img/jha-corporate-boutique/01.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (1)", w: 1920, h: 2560 },
         { src: "img/jha-corporate-boutique/02.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (2)", w: 2560, h: 1706 },
         { src: "img/jha-corporate-boutique/03.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (3)", w: 2560, h: 1440 }
-      ]
-    },
-
-    {
-      id: "condominio-zenith",
-      nome: "Condomínio Zenith",
-      cidade: "",
-      uf: "PR",
-      produto: "revestimento",
-      perfil: "217×25 e 50×50",
-      cor: "Red Cedar",
-      origem: "CONDOMÍNIO ZENITH - PR - 217X25 E 50X50 - RED CEDAR - REVESTIMENTO\\PNG",
-      pecas: [
-        { src: "img/condominio-zenith/01.webp", alt: "Obra Condomínio Zenith, PR — revestimento 217×25 e 50×50 na cor Red Cedar (1)", w: 2560, h: 2004 },
-        { src: "img/condominio-zenith/02.webp", alt: "Obra Condomínio Zenith, PR — revestimento 217×25 e 50×50 na cor Red Cedar (2)", w: 2448, h: 2560 },
-        { src: "img/condominio-zenith/03.webp", alt: "Obra Condomínio Zenith, PR — revestimento 217×25 e 50×50 na cor Red Cedar (3)", w: 2560, h: 1706 }
       ]
     },
 
