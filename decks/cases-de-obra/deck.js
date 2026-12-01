@@ -344,7 +344,7 @@ window.DECK = {
       poster: 'img/biotique/pano-corredor-poster.webp',
       alt: 'Visita 360 do corredor Hub do Biotique',
       ambiente: 'Corredor Hub · São Paulo, SP',
-      yaw: -25,
+      yaw: -180,
       eyebrow: 'Visita 360',
       title: 'Ande pela obra'
     },
@@ -357,7 +357,7 @@ window.DECK = {
       poster: 'img/biotique/pano-hall-poster.webp',
       alt: 'Visita 360 do hall de entrada do Biotique',
       ambiente: 'Hall de entrada · São Paulo, SP',
-      yaw: 10,
+      yaw: -60,
       eyebrow: 'Visita 360',
       title: 'O mesmo tom,\nduas luzes'
     },
@@ -445,7 +445,7 @@ window.DECK = {
       poster: 'img/curitiba/pano-patio-poster.webp',
       alt: 'Visita 360 do pátio da casa em Curitiba, com o muxarabi na fachada',
       ambiente: 'Pátio · Curitiba, PR · Arquitetare',
-      yaw: 0,
+      yaw: -50,
       eyebrow: 'Visita 360',
       title: 'Por fora da casa'
     },
@@ -458,7 +458,7 @@ window.DECK = {
       poster: 'img/curitiba/pano-sala-poster.webp',
       alt: 'Visita 360 da sala principal da casa em Curitiba',
       ambiente: 'Sala principal · Curitiba, PR · Arquitetare',
-      yaw: 0,
+      yaw: -20,
       eyebrow: 'Visita 360',
       title: 'E por dentro'
     },
@@ -545,7 +545,7 @@ window.DECK = {
       poster: 'img/maringa/pano-fachada-poster.webp',
       alt: 'Visita 360 da fachada da casa em Maringá',
       ambiente: 'Fachada · Maringá, PR · Ao Cubo Arquitetura',
-      yaw: 0,
+      yaw: -50,
       eyebrow: 'Visita 360',
       title: 'Da calçada'
     },
@@ -558,7 +558,7 @@ window.DECK = {
       poster: 'img/maringa/pano-patio-poster.webp',
       alt: 'Visita 360 do pátio interno da casa em Maringá',
       ambiente: 'Pátio interno · Maringá, PR · Ao Cubo Arquitetura',
-      yaw: 0,
+      yaw: -70,
       eyebrow: 'Visita 360',
       title: 'Dentro do pátio'
     },

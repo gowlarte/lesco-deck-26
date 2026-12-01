@@ -56,22 +56,26 @@
   var L = global.DeckLayouts;
   if (!L) throw new Error('panorama.js precisa vir depois de engine/layouts.js');
 
-  /* Tamanho do canvas. Não é o tamanho na tela — o palco escala tudo. É
-     quanto cálculo cada quadro custa, e 960 × 540 já passa do que o
-     projetor resolve. */
-  var LARGURA = 960;
-  var ALTURA = 540;
+  /* Tamanho do canvas, em pixels de verdade. É o mesmo do palco: o slide
+     ocupa 1920 × 1080 e o navegador escala o conjunto para a tela. Meio
+     disso — que foi o primeiro desenho — aparecia como uma foto mole na
+     projeção, ao lado de slides de foto nítidos. */
+  var LARGURA = 1920;
+  var ALTURA = 1080;
 
   /* Fatias por quadro e bandas por fatia. Mais fatias = curva mais limpa,
      mais bandas = altura mais certa; os dois custam o mesmo e multiplicam.
-     240 × 6 = 1440 recortes por quadro, que o canvas 2D entrega a 60 fps
-     num notebook comum. */
-  var FATIAS = 240;
-  var BANDAS = 6;
+     320 × 8 = 2560 recortes por quadro, que o canvas 2D entrega a 60 fps. */
+  var FATIAS = 320;
+  var BANDAS = 8;
 
-  var FOV_PADRAO = 78;   // abertura horizontal, em graus
-  var FOV_MIN = 45;
-  var FOV_MAX = 100;
+  /* Abertura horizontal. Além do enquadramento, ela decide a nitidez: numa
+     tela de 1920, 86 graus mostram 24% da panorâmica, ou seja 1960 px de
+     uma textura de 8192 — praticamente um pixel de foto por pixel de tela.
+     Fechar demais a abertura amplia a foto e borra. */
+  var FOV_PADRAO = 86;
+  var FOV_MIN = 55;
+  var FOV_MAX = 110;
   var PITCH_MAX = 24;    // o quanto se pode olhar para cima e para baixo
 
   /* Enquanto ninguém mexe, a vista balança em torno do enquadramento
@@ -80,6 +84,13 @@
      diz "isto é 360" e devolve sempre o enquadramento que foi escolhido. */
   var BALANCO = 22;      // amplitude, em graus para cada lado
   var PERIODO = 26;      // segundos da ida e volta completa
+
+  /* Depois que a mão solta, a vista continua andando e vai parando. Sem
+     isso o giro trava no pixel em que o mouse parou, e o corte seco é o que
+     mais denuncia que aquilo não é um vídeo. O atrito é por segundo: 0,06
+     quer dizer que sobram 6% da velocidade um segundo depois. */
+  var ATRITO = 0.06;
+  var VELOCIDADE_MIN = 0.4;   // graus por segundo abaixo dos quais para
 
   var GRAU = Math.PI / 180;
 
@@ -160,10 +171,15 @@
     }
   }
 
-  /* Longitude normalizada (0 a 1) da coluna que está a `xRel` do centro. */
+  /* Longitude normalizada (0 a 1) da coluna que está a `xRel` do centro.
+
+     O meio da foto equirretangular é o yaw zero — é a convenção de todo
+     mundo, inclusive a do ffmpeg, que gera os `poster` destes slides. Sem o
+     meio volta do 0.5 o slide ao vivo abria meia volta adiante do que a
+     foto plana mostrava: o papel e a tela contavam coisas diferentes. */
   function longitude(xRel, foco, yaw) {
     var ang = yaw * GRAU + Math.atan2(xRel, foco);
-    var u = (ang / (2 * Math.PI)) % 1;
+    var u = (0.5 + ang / (2 * Math.PI)) % 1;
     return u < 0 ? u + 1 : u;
   }
 
@@ -218,13 +234,21 @@
 
   function montar(canvas, foto, inicio) {
     var ctx = canvas.getContext('2d', { alpha: false });
+
+    /* A foto é ampliada, e em ampliação a reamostragem boa do navegador faz
+       diferença visível na projeção — é barata porque quem a executa é a
+       GPU, não o laço de desenho. */
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
     var vista = { yaw: inicio.yaw, pitch: 0, fov: inicio.fov };
 
     var rodando = false;
     var automatico = true;
     var quadro = null;
     var ultimo = 0;
-    var relogio = 0;   // segundos desde que o slide entrou, para o balanço
+    var relogio = 0;     // segundos desde que o slide entrou, para o balanço
+    var velocidade = 0;  // graus por segundo que sobraram do último arraste
 
     function pronto() {
       return foto.complete && foto.naturalWidth > 0;
@@ -241,6 +265,11 @@
          escolhido e só então começa a andar. */
       if (automatico) {
         vista.yaw = inicio.yaw + Math.sin((relogio / PERIODO) * 2 * Math.PI) * BALANCO;
+      } else if (!arrastando && dt) {
+        /* Deslizada: o que sobrou do impulso da mão, indo embora. */
+        vista.yaw += velocidade * dt;
+        velocidade *= Math.pow(ATRITO, dt);
+        if (Math.abs(velocidade) < VELOCIDADE_MIN) velocidade = 0;
       }
 
       if (pronto()) {
@@ -256,6 +285,7 @@
       rodando = true;
       ultimo = 0;
       relogio = 0;
+      velocidade = 0;
       automatico = true;
       vista.yaw = inicio.yaw;
       vista.pitch = 0;
@@ -274,12 +304,15 @@
     var arrastando = false;
     var ultimoX = 0;
     var ultimoY = 0;
+    var instante = 0;
 
     canvas.addEventListener('pointerdown', function (e) {
       arrastando = true;
       automatico = false;
+      velocidade = 0;
       ultimoX = e.clientX;
       ultimoY = e.clientY;
+      instante = e.timeStamp;
       canvas.setPointerCapture(e.pointerId);
       canvas.classList.add('is-arrastando');
       e.preventDefault();
@@ -291,14 +324,22 @@
       /* O palco é escalado para caber na tela, então um pixel de mouse não
          é um pixel de canvas. A conta usa a largura desenhada de verdade. */
       var escala = vista.fov / canvas.getBoundingClientRect().width;
+      var passo = (e.clientX - ultimoX) * escala;
 
-      vista.yaw -= (e.clientX - ultimoX) * escala;
+      vista.yaw -= passo;
       vista.pitch += (e.clientY - ultimoY) * escala * 0.6;
       if (vista.pitch > PITCH_MAX) vista.pitch = PITCH_MAX;
       if (vista.pitch < -PITCH_MAX) vista.pitch = -PITCH_MAX;
 
+      /* Velocidade do gesto, para a vista continuar quando a mão soltar.
+         A média com o valor anterior tira o solavanco de um quadro isolado
+         em que o mouse andou muito. */
+      var intervalo = (e.timeStamp - instante) / 1000;
+      if (intervalo > 0) velocidade = (velocidade + -passo / intervalo) / 2;
+
       ultimoX = e.clientX;
       ultimoY = e.clientY;
+      instante = e.timeStamp;
     });
 
     function soltar(e) {

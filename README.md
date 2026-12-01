@@ -977,11 +977,14 @@ aqui é o que cada obra pedia e o que ficou.
 
 Três das cinco obras têm visita 360 publicada em `lesco.com.br/projetos`. O
 layout `panorama` traz essas mesmas panorâmicas para dentro do slide: **arraste
-com o mouse para girar, role para aproximar**. Enquanto ninguém mexe, a vista
-balança devagar em torno do enquadramento escolhido — o bastante para a
-audiência entender que aquilo gira, sem o slide acabar de frente para uma
-parede no meio da fala. Quem arrasta assume o controle; sair do slide e voltar
-devolve o enquadramento inicial.
+com o mouse para girar, role para aproximar**. Ao soltar, a vista continua
+andando e vai parando sozinha — sem isso o giro trava no pixel em que o mouse
+parou, e o corte seco é o que mais denuncia que aquilo não é um vídeo.
+
+Enquanto ninguém mexe, a vista balança devagar em torno do enquadramento
+escolhido — o bastante para a audiência entender que aquilo gira, sem o slide
+acabar de frente para uma parede no meio da fala. Quem arrasta assume o
+controle; sair do slide e voltar devolve o enquadramento inicial.
 
 As setas continuam passando de slide. Girar é só com o mouse, de propósito: no
 meio da live, seta tem que fazer uma coisa só.
@@ -1015,25 +1018,75 @@ lesco.com.br/tours/residencial-curitiba/c4.webp  → Pátio 1
 lesco.com.br/tours/residencial-marcos-marin/c1.webp → Fachada
 ```
 
-O `poster` é a foto plana que aparece na grade (tecla G), no PDF e enquanto a
-panorâmica carrega. Gera-se um a partir da própria panorâmica:
+As de Maringá são a exceção: aquela obra está no Drive em resolução cheia
+(11904 × 5952, da vistoria do Paraná), e vir de lá rende bem mais detalhe do
+que o arquivo já processado do site. As de Biotique e Curitiba não têm
+original: 4096 é o que existe.
+
+Toda textura passa por um realce leve antes de entrar — na tela ela é ampliada
+cerca de duas vezes, e o realce compensa parte do que a ampliação derrete:
 
 ```bash
-ffmpeg -i c5.webp -vf "v360=e:rectilinear:h_fov=80:v_fov=44:yaw=0:pitch=-3:w=2560:h=1440" \
-  -frames:v 1 -c:v libwebp -quality 82 pano-lounge-poster.webp
+ffmpeg -i c5.webp -vf "unsharp=5:5:0.9:5:5:0.0,scale=4096:2048" \
+  -frames:v 1 -c:v libwebp -quality 88 -preset photo pano-lounge.webp
 ```
+
+### 4096 × 2048 é teto, não escolha de gosto
+
+**Não aumente a panorâmica achando que melhora.** O canvas 2D desenha rápido
+enquanto a foto couber no caminho acelerado do navegador, e esse caminho acaba
+por volta de **8,4 megapixels**. Medido nesta máquina, com o mesmo laço de
+desenho do deck:
+
+| Textura | Área | fps |
+|---|---|---|
+| 4096 × 2048 | 8,4 Mpx | **60** |
+| 8192 × 1024 | 8,4 Mpx | **60** |
+| 5120 × 1707 | 8,7 Mpx | 10 |
+| 6144 × 1536 | 9,4 Mpx | 8 |
+| 6144 × 3072 | 18,9 Mpx | 13 |
+
+Repare que 8192 de largura roda liso — o que estoura é a **área**. Dava para
+ter o dobro de resolução horizontal cortando a faixa vertical, mas aí sobram
+±22° para cima e para baixo, e no Corredor Hub do Biotique é justamente o forro
+de madeira que se quer olhar. Por isso a panorâmica inteira, a 4096.
+
+O número de recortes por quadro não é o gargalo: 320 fatias × 8 bandas = 2560
+`drawImage` por quadro, em canvas de 1920 × 1080, continua a 60 fps.
 
 ### Por que canvas, e não WebGL
 
 A foto equirretangular é uma esfera aberta: jogada na tela como está, uma
 parede vira onda. Cada quadro é redesenhado coluna por coluna em canvas 2D, com
-a altura corrigida por bandas — é o que mantém reto o que é reto. Dá 60 fps.
+a altura corrigida por bandas — é o que mantém reto o que é reto.
 
-WebGL seria mais simples de escrever, mas em `file://` o Chrome trata cada
-arquivo como origem própria e recusa usar a foto como textura: o slide ficaria
-preto justamente na máquina de quem apresenta, que abre por duplo clique.
-`drawImage` não tem essa trava. O raciocínio inteiro está no cabeçalho de
-`panorama.js`.
+WebGL seria mais simples de escrever e aguentaria texturas bem maiores, mas em
+`file://` o Chrome trata cada arquivo como origem própria e recusa usar a foto
+como textura. Testado, não suposto:
+
+```
+texImage2D: The image element contains cross-origin data, and may not be loaded.
+```
+
+O slide ficaria preto justamente na máquina de quem apresenta, que abre por
+duplo clique. `drawImage` não tem essa trava. O raciocínio inteiro está no
+cabeçalho de `panorama.js`.
+
+### O `yaw` é o da convenção de todo mundo
+
+Zero é o **meio** da foto equirretangular, como no `v360` do ffmpeg. Vale a
+pena escolher o enquadramento de abertura olhando, em vez de chutar: o comando
+abaixo monta uma tira com seis vistas da mesma panorâmica, e daí sai o número.
+
+```bash
+for y in -150 -100 -50 0 50 100; do
+  ffmpeg -y -i pano.webp -vf "v360=e:rectilinear:h_fov=86:v_fov=55:yaw=$y:pitch=-3:w=420:h=244" \
+    -frames:v 1 vista-$y.jpg
+done
+```
+
+O `poster` tem que sair no **mesmo** `yaw` do slide. Se os dois divergirem, a
+grade e o PDF mostram um lugar e a projeção mostra outro.
 
 ### As fotos de Maringá
 
