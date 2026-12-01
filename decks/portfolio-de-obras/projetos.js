@@ -73,7 +73,7 @@ window.PORTFOLIO = {
     {
       id: "artefacto-ck",
       nome: "Artefacto CK",
-      cidade: "",
+      cidade: "Itajaí",
       uf: "SC",
       produto: "brise",
       perfil: "100×50",
