@@ -163,11 +163,12 @@ window.PORTFOLIO = {
     {
       id: "elmo-lux-boulevard",
       nome: "Elmo · Lux Boulevard",
-      cidade: "",
+      cidade: "Brasília",
       uf: "DF",
       produto: "brise",
       perfil: "50×50 Classic",
       cor: "Teka",
+      observacao: "Fixados por fora da laje, a intenção é aumentar a sensação de altura externa do pé direito, trazendo mais altura a edificação.",
       nota: "Fotos de celular, de longe; o brise mal se le",
       origem: "ELMO - LUX BOULEVARD - DF - 50X50 CLASSIC - TEKA - BRISE",
       pecas: [
@@ -178,11 +179,12 @@ window.PORTFOLIO = {
     {
       id: "escola-cristo-rei",
       nome: "Escola Cristo Rei",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
-      perfil: "Geração Panel · brise e revestimento",
-      cor: "a confirmar",
+      perfil: "Geração Panel · Brise e Revestimento",
+      cor: "Tasmania Oak",
+      observacao: "A intenção aqui é que a madeira faça o papel de revestimento de toda a fachada. a instalação da mescla entre revestimentos e brises mostra como essa composição pode ser aplicada para deixar uma imagem mais leve do que apenas um paredão.",
       origem: "ESCOLA CRISTO REI - SP - GERAÇÃO PANEL - BRISE E REVESTIMENTO",
       pecas: [
         { src: "img/escola-cristo-rei/01.webp", alt: "Obra Escola Cristo Rei, SP — brise Geração Panel · brise e revestimento (1)", w: 1819, h: 1000 },
@@ -192,29 +194,14 @@ window.PORTFOLIO = {
     },
 
     {
-      id: "jha-corporate-boutique",
-      nome: "JHA Corporate Boutique",
-      cidade: "",
-      uf: "SP",
-      produto: "brise",
-      perfil: "124×20 · brise e forro",
-      cor: "Oak",
-      origem: "JHA CORPORATE BOUTIQUE - SP - 124X20 - OAK - BRISE E FORRO",
-      pecas: [
-        { src: "img/jha-corporate-boutique/01.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (1)", w: 1920, h: 2560 },
-        { src: "img/jha-corporate-boutique/02.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (2)", w: 2560, h: 1706 },
-        { src: "img/jha-corporate-boutique/03.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (3)", w: 2560, h: 1440 }
-      ]
-    },
-
-    {
       id: "patio-estaleiro",
       nome: "Pátio Estaleiro",
-      cidade: "",
+      cidade: "Balneário Camboriú",
       uf: "SC",
       produto: "brise",
       perfil: "25×25, 100×50 e 170×12",
       cor: "Teak e Golden Oak",
+      observacao: "Aqui os brises foram utilizados para criar privacidade nas circulações, sem que a vista seja fechada. A circulação de toda a lateral ser vazada e a nível do observador, é muito utilizada quando falamos de escalas residenciais juntamente com a utilização de perfis menores. O perfil 25x25 normalmente é utilizado quando falamos de instalações próximas a visão de quem transita.",
       nota: "Trocado para a pasta da obra: a subpasta SITE so tinha exportacao de 1000 px",
       origem: "PÁTIO ESTALEIRO - SC - BRISE 25X25 E 100X50 COR TEAK E 170X12 COR GOLDEN OAK\\SITE",
       pecas: [
@@ -301,6 +288,22 @@ window.PORTFOLIO = {
         { src: "img/mdgp/01.webp", alt: "Obra MDGP, PR — forro 119×12 fosco na cor Tasmania Oak (1)", w: 2560, h: 1920 },
         { src: "img/mdgp/02.webp", alt: "Obra MDGP, PR — forro 119×12 fosco na cor Tasmania Oak (2)", w: 960, h: 1280 },
         { src: "img/mdgp/03.webp", alt: "Obra MDGP, PR — forro 119×12 fosco na cor Tasmania Oak (3)", w: 960, h: 1280 }
+      ]
+    },
+
+    {
+      id: "jha-corporate-boutique",
+      nome: "JHA Corporate Boutique",
+      cidade: "São Paulo",
+      uf: "SP",
+      produto: "forro",
+      perfil: "124×20 · brise e forro",
+      cor: "Oak",
+      origem: "JHA CORPORATE BOUTIQUE - SP - 124X20 - OAK - BRISE E FORRO",
+      pecas: [
+        { src: "img/jha-corporate-boutique/01.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (1)", w: 1920, h: 2560 },
+        { src: "img/jha-corporate-boutique/02.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (2)", w: 2560, h: 1706 },
+        { src: "img/jha-corporate-boutique/03.webp", alt: "Obra JHA Corporate Boutique, SP — brise 124×20 · brise e forro na cor Oak (3)", w: 2560, h: 1440 }
       ]
     },
 
