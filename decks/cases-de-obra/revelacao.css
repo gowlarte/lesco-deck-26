@@ -1,0 +1,177 @@
+/* ---------------------------------------------------------------------------
+   Os dois slides da revelação.
+
+   O filme ocupa o palco inteiro e nada compete com ele: sem legenda, sem
+   véu, sem cromo por cima. O convite para começar é a única coisa na tela, e
+   sai de cena no primeiro quadro que anda.
+   --------------------------------------------------------------------------- */
+
+.l-revelacao {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: #303030;
+  overflow: hidden;
+}
+
+/* `contain` e não `cover`: o filme é 1920 × 1080, igual ao palco, então não
+   sobra nada para cortar — e se um dia vier em outra proporção, é melhor
+   deixar tarja do que decepar o lockup do fecho.
+
+   O filme não tem fundo próprio: por baixo dele está o quadro de abertura,
+   e o chão escuro é o do slide. */
+.revelacao__filme,
+.revelacao__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* O filme só aparece quando anda. Parado, um <video> pinta o próprio
+   retângulo por cima do quadro de abertura antes de decodificar o primeiro
+   frame — e o slide fica um bloco preto até alguém clicar. */
+.revelacao__filme {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+
+/* `is-iniciado` entra no primeiro play e não sai mais: pausar no meio para
+   comentar um quadro não pode devolver a tela de abertura. */
+.l-revelacao.is-iniciado .revelacao__filme { opacity: 1; }
+
+/* O convite. Fica no canto, e não no meio: no meio ele taparia o primeiro
+   quadro do filme, que é onde as linhas começam a desenhar. */
+.revelacao__convite {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 38px;
+  border: 1px solid var(--terra);
+  border-radius: 999px;
+  background: rgba(48, 48, 48, 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--terra-palido);
+  font-family: var(--font-text);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: opacity 320ms var(--ease-out);
+}
+
+.revelacao__convite:hover { background: rgba(48, 48, 48, 0.88); }
+
+/* Triângulo de play em cor chapada — sem sombra e sem brilho, como manda o
+   acabamento da marca (MOTION.md §5). */
+.revelacao__play {
+  width: 0;
+  height: 0;
+  border-left: 16px solid var(--terra);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+.l-revelacao.is-tocando .revelacao__convite {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Quando o filme acaba, o último quadro fica: é ele que emenda com o slide
+   da marca. O convite não volta — a essa altura a revelação já aconteceu. */
+.l-revelacao.is-fim .revelacao__convite {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.revelacao__legenda {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: 88px;
+  z-index: 2;
+}
+
+.revelacao__legenda .eyebrow { color: var(--terra-palido); }
+
+.revelacao__nota {
+  margin: 14px 0 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-meta);
+  color: var(--on-dark-muted);
+}
+
+/* =====================================================================
+   O lockup
+   ===================================================================== */
+
+/* O chão é o azul em que o filme termina — o mesmo valor do manual, e não
+   uma amostra do vídeo comprimido. */
+.l-marca {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  --chao: #aabbc6;
+  background: var(--chao);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo e tagline lado a lado, como na página 6 do manual e no fecho do
+   filme: a tagline em duas linhas, alinhada pelo alto do logotipo. */
+.marca__bloco {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+/* No fecho do filme a tagline não senta no meio exato do logotipo: ela cai
+   um pouco abaixo, pendurada na altura do ®. */
+.marca__bloco .marca__tagline { margin-top: 16px; }
+
+/* 38% do palco é a medida que o filme usa no fecho. Mexer nisto desalinha a
+   emenda entre o último quadro e este slide. */
+.marca__logo {
+  width: 730px;
+  height: auto;
+  display: block;
+}
+
+/* Duas linhas, como na página 6 do manual e no fecho do filme — e só as
+   duas que o conteúdo pede. `nowrap` deixa a quebra para o \n do deck.js e
+   impede o navegador de inventar uma terceira linha quando falta um pixel:
+   com três, o bloco cresce e o logo sai do lugar em que o filme o deixou. */
+.marca__tagline {
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.38;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+
+.marca__rodape {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 72px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-text);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.04em;
+  color: var(--terra-escuro);
+}
+
+/* Na exportação o convite não existe — no papel não há o que clicar. */
+.is-export .revelacao__convite { display: none; }

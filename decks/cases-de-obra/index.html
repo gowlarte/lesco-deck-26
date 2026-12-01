@@ -9,17 +9,24 @@
   Este arquivo é só a moldura, e não muda quando a apresentação muda.
 
   A ordem dos scripts importa:
-    panorama.js   o layout da visita 360, DEPOIS de engine/layouts.js
-    deck.js       >>> o conteúdo da apresentação fica aqui <<<
+    panorama.js    o layout da visita 360, DEPOIS de engine/layouts.js
+    revelacao.js   os dois layouts do fim da live, na mesma regra
+    deck.js        >>> o conteúdo da apresentação fica aqui <<<
+
+  A ordem das folhas também: identidade.css vem DEPOIS de theme/tokens.css,
+  porque é ele que troca a paleta neutra pela de 2027. Tirar aquela linha
+  devolve esta apresentação ao tema de sempre, e nada mais precisa mudar.
 -->
 
 <link rel="icon" href="../../shared/brand/symbol.png">
 <link rel="stylesheet" href="../../theme/fonts.css">
 <link rel="stylesheet" href="../../theme/tokens.css">
+<link rel="stylesheet" href="identidade.css">
 <link rel="stylesheet" href="../../engine/stage.css">
 <link rel="stylesheet" href="../../engine/layouts.css">
 <link rel="stylesheet" href="../../engine/transitions.css">
 <link rel="stylesheet" href="panorama.css">
+<link rel="stylesheet" href="revelacao.css">
 </head>
 
 <body>
@@ -174,6 +181,7 @@
 
   <script src="../../engine/layouts.js"></script>
   <script src="panorama.js"></script>
+  <script src="revelacao.js"></script>
   <script src="deck.js"></script>
   <script src="../../engine/deck.js"></script>
 

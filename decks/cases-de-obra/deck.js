@@ -52,6 +52,21 @@
    da apresentação técnica obras-decathlon, que continua existindo separada.
 
    ---------------------------------------------------------------------------
+   A IDENTIDADE DE 2027, E O LOGO QUE FICA ESCONDIDO
+
+   Esta apresentação está vestida com a marca nova desde o primeiro slide:
+   a paleta, a tipografia e o grafismo de bandas vêm de identidade.css, que
+   traduz o manual e as regras do projeto MOTION-STATION.
+
+   O logo, não. Ele é a surpresa do fim da live e aparece em dois slides
+   apenas — o filme institucional e o lockup logo depois dele. Até lá a
+   marca na tela é a de sempre, a que o motor serve a qualquer deck.
+
+   Quem for mexer: não ponha o símbolo das quatro barras em slide nenhum
+   antes da revelação, nem como enfeite. O grafismo de bandas pode; ele é
+   outro elemento, e MOTION.md §4 é explícito quanto a isso.
+
+   ---------------------------------------------------------------------------
    PENDÊNCIAS ANTES DA LIVE
 
      · Tipologia e cor da Casa Maringá — o caminho da pasta diz "material a
@@ -608,13 +623,61 @@ window.DECK = {
       }
     },
 
+    /* ===================================================================
+       A REVELAÇÃO
+
+       Três slides e o fim da live. Até aqui a apresentação inteira já está
+       vestida com a identidade de 2027 — paleta, tipografia, o grafismo de
+       bandas nas aberturas — mas a marca na tela continuou sendo a de
+       sempre. É isto que faz a virada funcionar: a sala passou uma hora
+       vendo a cara nova sem saber, e o que falta é o nome.
+
+       Os layouts `revelacao` e `marca` estão em revelacao.js, ao lado.
+       =================================================================== */
+
     {
-      layout: 'outro',
-      label: 'Encerramento',
-      notes: 'Encerramento. Abrir para perguntas e deixar o contato na tela.',
-      title: 'Arquitetura feita\npara o amanhã',
-      left: 'lesco.com.br\n@lesco_br',
-      right: 'Itajaí — SC\nSão Paulo — SP'
+      layout: 'cover',
+      label: 'A virada',
+      notes: 'Pausa. Mudar o tom de voz aqui — a parte técnica acabou. Não adiantar nada do que vem: a frase na tela já diz que tem mais, e o resto é o filme. Conferir antes da live que o som da sala está ligado e no volume certo; o próximo slide depende disso.',
+      tone: 'ink',
+      logo: false,
+      eyebrow: 'Antes de encerrar',
+      title: 'Falta uma\ncoisa',
+      sub: 'As cinco obras que vocês viram são feitas do mesmo jeito há dezesseis anos. O que muda a partir de hoje é outra coisa.',
+      transition: 'fade',
+
+      /* As guias em traço, que são o primeiro quadro do filme. A sala vê a
+         imagem parada aqui e, no slide seguinte, ela começa a se desenhar:
+         a passagem carrega uma forma que já estava na tela, que é o que
+         MOTION.md §4 pede de uma emenda. */
+      background: {
+        src: 'img/marca/grafismo-linhas.webp',
+        overlay: 'left',
+        alt: ''
+      }
+    },
+
+    {
+      layout: 'revelacao',
+      label: 'O filme da marca',
+      notes: 'O número principal. O filme NÃO começa sozinho: clique no botão quando a sala estiver em silêncio — navegador nenhum deixa um vídeo com som tocar sozinho, e aqui isso joga a favor. São 57 segundos com trilha. Não falar por cima. Quando acabar, o último quadro fica na tela e o slide seguinte continua exatamente dele.',
+      src: 'video/institucional.mp4',
+      poster: 'img/marca/institucional-poster.webp',
+      alt: 'Filme institucional da identidade Lesco 2027',
+      eyebrow: 'Lesco 2027',
+      convite: 'clique para começar'
+    },
+
+    {
+      layout: 'marca',
+      label: 'A marca nova',
+      notes: 'Mesmo quadro em que o filme termina, agora parado: nada se mexe na passagem. É aqui que se fala sobre o rebrand e se abre para perguntas. O contato fica no pé da tela o tempo que for preciso.',
+      logo: 'img/marca/logo-2027.svg',
+      alt: 'Lesco — marca de 2027',
+      tagline: 'Arquitetura feita\npara o amanhã',
+      chao: '#aabbc6',
+      esquerda: 'lesco.com.br · @lesco_br',
+      direita: 'Itajaí — SC · São Paulo — SP'
     }
 
   ]

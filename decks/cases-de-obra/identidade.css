@@ -1,0 +1,148 @@
+/* ===========================================================================
+   A IDENTIDADE DE 2027 NESTA LIVE
+
+   A paleta é a mesma de decks/investimentos-e-direcao/identidade.css — os
+   números saíram do manual (_source/uploads/LESCO-ID-VISUAL-2027.pdf), lidos
+   direto dos vetores da página 7, não amostrados de screenshot. O que vem a
+   mais aqui são as regras de linguagem do projeto MOTION-STATION
+   (projetos/lesco/MOTION.md), que é onde a marca ganhou comportamento:
+   tipografia, textura, acabamento e o grafismo de bandas.
+
+   ESTE ARQUIVO VALE SÓ PARA ESTA APRESENTAÇÃO
+     Ele entra depois de theme/tokens.css e redefine o que muda. Os outros
+     decks seguem no tema neutro, porque cada deck é uma página HTML própria
+     e carrega as suas folhas. Para devolver esta ao tema antigo, basta tirar
+     a linha do <link> em index.html.
+
+   ---------------------------------------------------------------------------
+   O LOGO NÃO ESTÁ AQUI
+
+   A marca nova é a surpresa do fim da live. A paleta, a tipografia e o
+   grafismo vestem a apresentação desde o primeiro slide; o logo só aparece
+   nos três slides da revelação, e vem de img/marca/logo-2027.svg por
+   revelacao.js. Até lá, o que está na tela é a marca de sempre, servida pelo
+   motor como em qualquer outro deck.
+
+   Quem mexer aqui, repare: não há nenhuma regra que desenhe o símbolo das
+   quatro barras. É de propósito.
+   ======================================================================== */
+
+:root {
+  /* ---- A paleta do manual, como está lá --------------------------------
+     Quatro famílias em quatro degraus: escuro, base, claro e pálido. A
+     segunda coluna é a base de cada família, e a terracota é a cor do logo.
+     ---------------------------------------------------------------------- */
+  --verde-escuro: #4b534b;  --verde: #96a595;  --verde-claro: #c0c9bf;  --verde-palido: #d8e2d7;
+  --terra-escuro: #5d392a;  --terra: #ba7154;  --terra-claro: #d6aa98;  --terra-palido: #efbeaa;
+  --azul-escuro:  #2c516a;  --azul:  #728ea0;  --azul-claro:  #aabbc6;  --azul-palido:  #c0d3df;
+  --areia-escuro: #5d4f3e;  --areia: #ba9e7b;  --areia-claro: #d6c5b0;  --areia-palido: #efdcc5;
+
+  /* Luna, o cinza claro que o manual usa como chão de apoio. */
+  --bone: #d7d7d7;
+
+  /* ---- Papel e tinta ---------------------------------------------------
+     O papel do manual é mais claro e mais quente que o papel neutro do tema
+     (#f4efe6); a tinta é cinza puro, e não o quase-preto quente de antes.
+     ---------------------------------------------------------------------- */
+  --paper:        #fffbf3;
+  --paper-soft:   #fffdf8;
+  --surface:      #ffffff;
+  --surface-sunk: #f4ece0;
+  --surface-dark: #262626;
+
+  --ink-900: #303030;   /* tinta do manual */
+  --ink-800: #3b3a38;
+  --ink-700: #4a4845;   /* corpo de texto */
+  --ink-600: #5c5955;
+  --ink-500: #76726c;   /* texto secundário, eyebrows */
+  --ink-400: #96918a;
+  --ink-300: #bab5ad;
+  --ink-200: #dbd5ca;   /* filetes */
+  --ink-100: #ece6da;
+
+  /* ---- O acento deixa de ser o sage e passa a ser a terracota ----------
+     É a cor do logo, e é ela que o motor usa na numeração, nos filetes e na
+     barra de progresso. O verde continua na paleta, mas como família de
+     apoio — não como a cor da marca.
+
+     MOTION.md §6.4: uma terracota por quadro. Se tudo é acento, nada é. Por
+     isso ela está aqui como token e não sai pintando elemento por conta.
+     ---------------------------------------------------------------------- */
+  --accent:      var(--terra);
+  --accent-soft: var(--terra-claro);
+  --accent-deep: var(--terra-escuro);
+  --accent-wash: var(--terra-palido);
+
+  /* Sobre fundo grafite */
+  --on-dark-strong: #fffbf3;
+  --on-dark-body:   #d9d4cb;
+  --on-dark-muted:  #96918a;
+  --on-dark-hair:   #403e3b;
+
+  /* ---- Tipografia, conforme MOTION.md §2 -------------------------------
+     Tracking é dispositivo de declaração, não padrão: quanto maior e mais
+     curta a linha, mais ela aguenta. Uma manchete de 58 px com o mesmo
+     tracking da capa não ganha ar, perde velocidade de leitura — letras
+     espaçadas param de formar a silhueta da palavra e o olho soletra.
+
+       1 a 4 palavras, ≥ 80 px, parado   0,12 – 0,16em
+       manchete de seção, 48 a 80 px     0,04 – 0,08em
+       rótulo pequeno em caixa alta      0,24 – 0,3em
+
+     Neue Machina vai até Regular 400 e nada mais pesado: o tema já carrega
+     só Light e Regular, então não há como errar sem trocar de fonte.
+     ---------------------------------------------------------------------- */
+  --track-title:   0.14em;
+  --track-eyebrow: 0.30em;
+}
+
+/* As manchetes de seção afrouxam o tracking conforme o corpo cai. A capa e as
+   aberturas de capítulo (hero e xl) ficam com a medida larga da declaração. */
+.title--lg { letter-spacing: 0.08em; }
+.title--md { letter-spacing: 0.06em; }
+
+/* MOTION.md §5: cor chapada, aresta dura. Sem gradiente, sem sombra, sem
+   bisel, sem brilho — o manual não tem nenhum em lugar nenhum. O tema neutro
+   usava sombra para descolar card e medalhão do papel; aqui quem separa é o
+   filete e o próprio campo de cor. */
+.card,
+.medalhao,
+.chamada__caixa,
+.l-faixa__item .frame {
+  box-shadow: none;
+}
+
+.card {
+  border: 1px solid var(--hairline);
+}
+
+/* =====================================================================
+   O GRAFISMO DE BANDAS
+
+   O elemento da marca, em img/marca/. São dois arquivos e eles NÃO são
+   intercambiáveis — MOTION.md §4 é explícito: o símbolo são as quatro barras
+   curtas do logo, e o grafismo são as mesmas bandas desenhadas longas. Aqui
+   só entra o grafismo. O símbolo é marca, e marca é o fim da live.
+
+     grafismo-linhas.webp   as guias em traço, já rasterizadas sobre o
+                            grafite do slide, 12 KB
+
+   Ele vem rasterizado e não em vetor. Com o SVG original no fundo daquele
+   slide, a exportação em PDF parava de ficar pronta: o motor redesenha cada
+   imagem num canvas antes de imprimir, e esse passo nunca terminava — mais
+   de 70 s contra 33 s com o raster. Não é o formato em si (o logo da
+   revelação continua sendo SVG e passa sem problema); era aquele arquivo,
+   traço sem preenchimento, 1812 × 723. Se alguém trocar por vetor de novo,
+   confira `?export` até o <html> ganhar `data-ready` antes de dar por boa.
+
+   O GRAFISMO NÃO ENTRA POR CIMA DE FOTO. A faixa em terracota chegou a
+   assinar o pé das cinco aberturas de capítulo e foi tirada de lá: correndo
+   sobre uma fachada de madeira ela vira sujeira, e sobre qualquer foto de
+   obra compete com o assunto em vez de assinar. Cor chapada quer chão
+   chapado.
+
+   Onde ele vale é em tela limpa, e nesta apresentação isso é um lugar só:
+   a virada, antes do filme, que usa as guias em traço como fundo inteiro,
+   sem foto nenhuma. Está declarado em deck.js, no slide, e não aqui — é um
+   slide específico, não uma regra da identidade.
+   ===================================================================== */

@@ -973,6 +973,61 @@ pronta.
 A diferença para `instalacao-de-estruturas` é o eixo. Lá é como se instala;
 aqui é o que cada obra pedia e o que ficou.
 
+### A identidade de 2027, e o logo escondido
+
+Esta apresentação está vestida com a marca nova **desde o primeiro slide**:
+paleta, tipografia e o grafismo de bandas vêm de `identidade.css`, que traduz
+o manual (`LESCO-ID-VISUAL-2027.pdf`) e as regras de linguagem do projeto
+**MOTION-STATION** (`projetos/lesco/MOTION.md`, onde a marca ganhou
+comportamento). A folha entra depois de `theme/tokens.css`; apagar aquela
+linha do `<link>` devolve o deck ao tema neutro e nada mais muda.
+
+**O logo não.** Ele é a surpresa do fim da live e só aparece nos dois últimos
+slides. Até lá a marca na tela é a de sempre, servida pelo motor como em
+qualquer outro deck. Três coisas que vêm junto com essa decisão:
+
+- **O grafismo pode aparecer antes; o símbolo não.** São elementos diferentes,
+  e `MOTION.md` §4 é explícito: o símbolo são as quatro barras curtas do logo,
+  o grafismo são as mesmas bandas desenhadas longas.
+- **O grafismo não entra por cima de foto.** A faixa em terracota chegou a
+  assinar o pé das cinco aberturas de capítulo e saiu de lá: sobre uma fachada
+  de madeira ela vira sujeira, e sobre qualquer foto de obra compete com o
+  assunto. Nesta apresentação ele aparece num lugar só — a virada antes do
+  filme, em tela limpa, com as guias em traço ao fundo.
+- **Terracota é acento, não enfeite.** Uma por quadro (§6.4). Ela veio
+  substituir o sage como `--accent`, então numeração, filetes e barra de
+  progresso já a usam — isso conta como a tal "uma".
+- **Tracking afrouxa conforme o corpo cai.** Manchete de seção não leva o
+  mesmo tracking da capa: letras espaçadas param de formar a silhueta da
+  palavra e o olho soletra. A tabela está no `identidade.css`.
+
+### A revelação
+
+Três slides, nesta ordem: a virada, o filme, a marca.
+
+O filme é `out/lesco-institucional.mp4` do MOTION-STATION — 57 s, 1920 × 1080,
+com trilha. Ele tem layout próprio (`revelacao.js`) por dois motivos:
+
+1. **Toca com som e uma vez só.** Todo vídeo do motor entra mudo e em laço,
+   e com razão: ilustra o que está sendo dito. Este é o número principal.
+2. **Não começa sozinho.** O motor dá play em todo vídeo do slide que entra, e
+   o navegador deixa, porque a essa altura já houve interação na página.
+   Aqui o play fica trancado até alguém clicar no convite — numa live, o
+   filme parte no momento que quem apresenta escolhe, não quando o slide
+   aparece.
+
+O slide seguinte é o mesmo quadro em que o filme termina, parado: lockup
+terracota sobre o azul da página 6, mesma posição. Passar de um para o outro
+não corta nada. **Se o fecho do filme mudar de cor, o `chao` do slide `marca`
+muda junto** — é isso que faz a emenda existir.
+
+No PDF o filme vira o quadro de abertura dele, que são as linhas desenhando e
+não entrega a marca.
+
+> **Antes de transmitir:** a trilha do filme é "Adore", do I;Cube, e o
+> `brand.md` do MOTION-STATION marca a licença de publicação como pendente.
+> Para uma live gravada ou retransmitida, confirme a licença.
+
 ### A visita 360
 
 Três das cinco obras têm visita 360 publicada em `lesco.com.br/projetos`. O
