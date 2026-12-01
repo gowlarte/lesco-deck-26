@@ -102,7 +102,16 @@
 
   function descobrirSufixo() {
     return fetch('/api/capacidades').then(function (r) {
-      if (r.ok) return r.json();
+      /* Na Vercel deste projeto a chamada SEM barra funciona, mas por um
+         desvio: o `trailingSlash` manda um 308 para a forma com barra. O
+         fetch segue sozinho e o POST sobrevive (308 preserva método e
+         corpo) — mas então toda chamada daqui para a frente pagaria uma ida
+         e volta a mais. Vendo que houve desvio, o editor passa a usar
+         direto a forma que o servidor quer. */
+      if (r.ok) {
+        if (r.redirected && /\/$/.test(new URL(r.url).pathname)) sufixo = '/';
+        return r.json();
+      }
       return fetch('/api/capacidades/').then(function (r2) {
         if (!r2.ok) throw new Error('a API não respondeu nem com barra nem sem (' + r.status + ')');
         sufixo = '/';
