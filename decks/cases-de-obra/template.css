@@ -34,13 +34,75 @@
   overflow: hidden;
 }
 
-.capa__arte {
+/* As duas camadas da arte, com os campos entre elas. */
+.capa__grade,
+.capa__traco {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
+.capa__grade { z-index: 0; }
+
+/* Os wireframes ficam por cima do campo — é isso que dá o contraste sem
+   mudar a cor de nada: o traço continua branco, e quem muda é o chão atrás
+   dele. E deixam o mouse passar, senão o desenho roubaria o hover da área. */
+.capa__traco {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   O campo que segue o cursor
+
+   Cada região de grade tracejada é uma área sensível. Parada, a capa não
+   mostra campo nenhum: ele acende quando o cursor entra e anda com ele,
+   preso aos limites da região.
+   ===================================================================== */
+
+.capa__zona {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.capa__campo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 228px;
+  height: 227px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--verde-claro);
+  opacity: 0;
+  /* O atraso curto no transform é o que faz o campo parecer que tem peso.
+     Mais do que isto e ele passa a correr atrás do mouse. */
+  transition: opacity 260ms var(--ease-out), transform 90ms linear;
+}
+
+.capa__zona:hover .capa__campo { opacity: 1; }
+
+.capa__rotulo {
+  font-family: 'Neue Machina', var(--font-display);
+  font-weight: 800;
+  font-size: 14.5px;
+  line-height: 1.6;
+  letter-spacing: 0.47em;
+  /* O tracking empurra a última letra para fora da conta de centragem; o
+     recuo de meia medida devolve o bloco ao meio do campo. */
+  text-indent: 0.47em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--verde-escuro);
+}
+
+/* No papel não há cursor: a capa impressa é a de estado parado, sem campo
+   nenhum, igual à tela antes de alguém mexer o mouse. */
+.is-export .capa__zona { display: none; }
 
 /* O título começa em x 227,21 na prancheta; o olho, centrado em 147,97.
    A caixa inteira é posicionada pelo olho e o título vem depois dele. */

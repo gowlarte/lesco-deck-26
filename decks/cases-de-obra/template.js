@@ -18,13 +18,21 @@
    ---------------------------------------------------------------------------
    O QUE É ARTE E O QUE É CONTEÚDO
 
-   A capa tem um desenho grande: grade pontilhada, quatro wireframes
-   isométricos e os campos claros com os rótulos. Isso não muda de uma live
-   para outra, e veio rasterizado da prancheta para `img/marca/capa-arte.webp`
-   — tentar redesenhá-lo em HTML seria copiar 438 linhas de vetor à mão.
+   A capa tem um desenho grande: grade pontilhada e quatro wireframes
+   isométricos. Isso não muda de uma live para outra e veio rasterizado da
+   prancheta — tentar redesenhá-lo em HTML seria copiar 438 linhas de vetor
+   à mão. Mas veio em DUAS camadas, e não numa só:
 
-   O que muda fica no deck.js: o título da live, a lista de projetos, o nome
-   e a ficha de cada obra.
+     img/marca/capa-grade.webp        o chão sage e a grade tracejada
+     img/marca/capa-wireframes.webp   os desenhos em traço, com alfa
+
+   É entre elas que entra o campo claro com o nome do sistema, que na
+   prancheta estava chapado no desenho e aqui segue o cursor. O campo passa
+   por baixo do traço: por isso o contraste aparece sem que nada mude de
+   cor — o traço continua branco e quem muda é o chão atrás dele.
+
+   O que muda de uma live para outra fica no deck.js: o título, a lista de
+   projetos, o nome e a ficha de cada obra.
 
    ---------------------------------------------------------------------------
    O SÍMBOLO E O LOGOTIPO
@@ -108,26 +116,99 @@
      Capa
      --------------------------------------------------------------------- */
 
+  /* As quatro regiões de grade tracejada da prancheta, em pixels de palco.
+     Cada uma é a área útil de um wireframe: é onde o cursor acende o campo
+     com o nome, e é o limite dentro do qual ele anda. As três primeiras são
+     os clipPaths do arquivo; a quarta não tem clip e foi medida pela
+     extensão das próprias linhas tracejadas. */
+  var ZONAS = [
+    { nome: 'Brises',                   x: 221.13, y: 440.38, w: 455.49, h: 454.02 },
+    { nome: 'Muxarabi',                 x: 676.62, y: 102.15, w: 455.49, h: 454.02 },
+    { nome: 'Pivotantes',               x: 1342.5, y: 195.5,  w: 490.3,  h: 489.0 },
+    { nome: 'Sistemas de\ninstalação',  x: 904.36, y: 556.17, w: 455.49, h: 454.02 }
+  ];
+
+  /* O campo claro tem o tamanho que tem na prancheta — 228 × 227 — e é ele
+     que anda. */
+  var CAMPO = { w: 228, h: 227 };
+
+  function limita(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
   L.capa = {
     transition: 'fade',
     tone: 'ink',
     render: function (s) {
-      return h('div', { class: 'l-capa' }, [
-        h('img', {
-          class: 'capa__arte',
-          src: s.arte || 'img/marca/capa-arte.webp',
-          alt: s.alt || ''
-        }),
+      var caixa = h('div', { class: 'l-capa' });
 
-        h('div', { class: 'capa__cabeca' }, [
-          /* O olho da live: anel branco, miolo vermelho. É o único vermelho
-             da apresentação inteira e quer dizer uma coisa só — está no ar. */
-          h('span', { class: 'capa__olho', 'aria-hidden': 'true' }),
-          h('h1', { class: 'capa__titulo', html: s.title || 'Live\ntécnica' })
-        ]),
+      /* Três camadas, nesta ordem: o chão com a grade, os campos que o
+         cursor acende, e os wireframes por cima. É a ordem que faz o
+         contraste — o campo passa POR BAIXO do desenho, e o traço continua
+         branco como estava. Ver camadas-capa.js, no scratchpad, para como
+         a arte do designer foi separada em duas. */
+      caixa.appendChild(h('img', {
+        class: 'capa__grade',
+        src: 'img/marca/capa-grade.webp',
+        alt: ''
+      }));
 
-        s.footer ? h('div', { class: 'capa__rodape', html: s.footer, anim: true }) : null
-      ]);
+      ZONAS.forEach(function (z) {
+        var campo = h('div', { class: 'capa__campo' }, [
+          h('span', { class: 'capa__rotulo', html: z.nome })
+        ]);
+
+        var zona = h('div', {
+          class: 'capa__zona',
+          style: 'left:' + z.x + 'px; top:' + z.y + 'px; width:' + z.w + 'px; height:' + z.h + 'px'
+        }, [campo]);
+
+        /* Parado no meio da área: é de onde ele parte quando o cursor
+           entra, e para onde volta quando sai. */
+        var meioX = (z.w - CAMPO.w) / 2;
+        var meioY = (z.h - CAMPO.h) / 2;
+        campo.style.transform = 'translate(' + meioX + 'px,' + meioY + 'px)';
+
+        zona.addEventListener('pointermove', function (e) {
+          /* O palco é escalado para caber na tela, então um pixel de mouse
+             não é um pixel de palco: a conta volta para a medida do palco
+             pela largura que a zona tem de verdade na tela. */
+          var r = zona.getBoundingClientRect();
+          var escala = r.width / z.w;
+          var x = (e.clientX - r.left) / escala;
+          var y = (e.clientY - r.top) / escala;
+
+          campo.style.transform = 'translate(' +
+            limita(x - CAMPO.w / 2, 0, z.w - CAMPO.w) + 'px,' +
+            limita(y - CAMPO.h / 2, 0, z.h - CAMPO.h) + 'px)';
+        });
+
+        zona.addEventListener('pointerleave', function () {
+          campo.style.transform = 'translate(' + meioX + 'px,' + meioY + 'px)';
+        });
+
+        caixa.appendChild(zona);
+      });
+
+      caixa.appendChild(h('img', {
+        class: 'capa__traco',
+        src: 'img/marca/capa-wireframes.webp',
+        alt: s.alt || ''
+      }));
+
+      caixa.appendChild(h('div', { class: 'capa__cabeca' }, [
+        /* O olho da live: disco vermelho, anel e miolo brancos. É o único
+           vermelho da apresentação inteira e quer dizer uma coisa só —
+           está no ar. */
+        h('span', { class: 'capa__olho', 'aria-hidden': 'true' }),
+        h('h1', { class: 'capa__titulo', html: s.title || 'Live\ntécnica' })
+      ]));
+
+      if (s.footer) {
+        caixa.appendChild(h('div', { class: 'capa__rodape', html: s.footer, anim: true }));
+      }
+
+      return caixa;
     }
   };
 

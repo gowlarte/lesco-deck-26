@@ -989,11 +989,37 @@ As medidas do CSS são as do arquivo do designer, no palco de 1920 × 1080:
 onde há um número solto, ele saiu de um `transform` ou de um `x`/`y` da
 prancheta, não de um ajuste a olho.
 
-**O desenho da capa é raster.** Grade pontilhada, quatro wireframes
-isométricos e os campos com rótulos são 438 linhas de vetor que não mudam de
-uma live para outra — vieram rasterizados para `img/marca/capa-arte.webp`. O
-que muda (título, lista de projetos, nome e ficha de cada obra) continua no
+**O desenho da capa é raster, em duas camadas.** Grade pontilhada e os quatro
+wireframes são 438 linhas de vetor que não mudam de uma live para outra, e
+vieram rasterizados da prancheta — mas separados:
+
+```
+img/marca/capa-grade.webp        o chão sage e a grade tracejada
+img/marca/capa-wireframes.webp   os desenhos em traço, com alfa
+```
+
+O que muda (título, lista de projetos, nome e ficha de cada obra) continua no
 `deck.js`.
+
+### O campo que segue o cursor
+
+Na prancheta, cada wireframe tem um campo claro com o nome do sistema,
+chapado no desenho. Na capa do deck ele some do estado parado e vira
+interação: **cada região de grade tracejada é uma área sensível**; o cursor
+entrando ali acende o campo, que anda junto com o mouse e fica preso aos
+limites da região.
+
+O campo entra **entre as duas camadas**. É por isso que o contraste aparece
+sem nada mudar de cor: o traço do wireframe continua branco, e quem muda é o
+chão atrás dele. A camada de cima não recebe mouse, senão o desenho roubaria
+o hover da área.
+
+As quatro regiões estão em `ZONAS`, no `template.js`, em pixels de palco. As
+três primeiras são os `clipPath` do arquivo do designer; a quarta não tem
+clip e foi medida pela extensão das próprias linhas tracejadas.
+
+No PDF a capa sai no estado parado, sem campo nenhum — no papel não há
+cursor.
 
 **Dois pesos novos.** O template usa Neue Machina Ultralight no sumário e
 Ultrabold na capa; os arquivos vieram do MOTION-STATION para
