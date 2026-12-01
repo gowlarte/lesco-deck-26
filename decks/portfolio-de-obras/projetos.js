@@ -100,6 +100,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "50×25 e 40×45",
       cor: "Red Cedar e Tasmania Oak",
+      observacao: "Os brises fazem como uma segunda pele, e atuam também como revestimento em partes das áreas comuns do clube. O forro 40x45 foi instalado entre vigas no sentido longitudinal, com intenção de criar amplitude para o direcionamento das terças",
       origem: "ARTESANO - PR - LONDRINA - 50X25 RED CEDAR E 40X45 TASMANIA OAK - BRISE",
       pecas: [
         { src: "img/artesano/01.webp", alt: "Obra Artesano, Londrina · PR — brise 50×25 e 40×45 na cor Red Cedar e Tasmania Oak (1)", w: 1280, h: 960 },
@@ -111,11 +112,12 @@ window.PORTFOLIO = {
     {
       id: "casa-nor",
       nome: "Casa Nor",
-      cidade: "",
+      cidade: "Brasília",
       uf: "DF",
       produto: "brise",
       perfil: "100×50, 124×20 e 150×22",
       cor: "Red Cedar e Ipê",
+      observacao: "Os revestimentos na base inferior foram criados para soltar o volume do forro da edificação, tratando o revestimentos como volumes arquitetônicos. Os brises coloridos de tonalidades diferentes e espaçamentos diferentes amplificam a sensação de que o pé direito do andar é maior, em função da fixação totalmente oculta internamente ao brise.",
       origem: "CASA NOR - DF - 100X50 RED CEDAR E IPÊ, 124X20 E 150X22 RED CEDAR - BRISE\\SITE",
       pecas: [
         { src: "img/casa-nor/01.webp", alt: "Obra Casa Nor, DF — brise 100×50, 124×20 e 150×22 na cor Red Cedar e Ipê (1)", w: 1708, h: 2560 },
@@ -127,11 +129,12 @@ window.PORTFOLIO = {
     {
       id: "decathlon-tiete",
       nome: "Decathlon Tietê",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
       perfil: "75×25 e 50×25",
       cor: "Red Cedar",
+      observacao: "O espaçamento de larguras diferentes concede ao projeto uma identidade para as lojas, diferente da formatação padrão de mesma largura, e mesmo espaçamento.",
       origem: "DECATHLON TIETÊ - SP - 75X25 E 50X25 - RED CEDAR - BRISE",
       pecas: [
         { src: "img/decathlon-tiete/01.webp", alt: "Obra Decathlon Tietê, SP — brise 75×25 e 50×25 na cor Red Cedar (1)", w: 1600, h: 1200 },
@@ -143,11 +146,12 @@ window.PORTFOLIO = {
     {
       id: "dual-international-school",
       nome: "Dual International School",
-      cidade: "",
+      cidade: "Florianópolis",
       uf: "SC",
       produto: "brise",
       perfil: "75×25",
       cor: "Red Cedar",
+      observacao: "A paginação da escola foi pensada de maneira que possa transmitir movimento através da maneira que os revestimentos são instalados. A obra inteira conta com o mesmo perfil, e o mesmo espaçamento, o que traz movimento é o posicionamento dos perfis.",
       origem: "DUAL INTERNATIONAL SCHOOL - SC - 75X25 - RED CEDAR - BRISE",
       pecas: [
         { src: "img/dual-international-school/01.webp", alt: "Obra Dual International School, SC — brise 75×25 na cor Red Cedar (1)", w: 1920, h: 1080 },
