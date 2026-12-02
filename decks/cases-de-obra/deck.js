@@ -130,11 +130,12 @@ window.DECK = {
     },
 
     {
-      layout: 'specs',
+      layout: 'ficha',
       label: 'Decathlon — ficha técnica',
       notes: 'Ficha curta. O que importa aqui é a combinação de dois perfis na mesma fachada: 75×25 e 50×25 alternados dão ritmo sem trocar de material. Área e prazo ainda não estão fechados — se alguém perguntar, dizer que levantamos depois.',
-      eyebrow: '01 · Decathlon Tietê',
-      title: 'Ficha técnica',
+      num: 1,
+      title: 'Decathlon\nTietê',
+      uf: 'SP',
       rows: [
         ['Local', 'São Paulo, SP'],
         ['Aplicação', 'Brise de fachada'],
@@ -143,9 +144,13 @@ window.DECK = {
         ['Sistema', 'Lesco + ModularKit'],
         ['Área', 'a confirmar']
       ],
-      figure: 'img/decathlon/letreiro.webp',
-      figureAlt: 'Letreiro da Decathlon aplicado sobre o brise de madeira',
-      destaques: ['Dois perfis na mesma fachada', 'Fachada vista da marginal']
+      foto: 'img/decathlon/letreiro.webp',
+      fotoAlt: 'Letreiro da Decathlon aplicado sobre o brise de madeira',
+      sistema: 'img/decathlon/ficha/sistema.svg',
+      sistemaAlt: 'Desenho explodido do sistema: brises montados no perfil porta-painel',
+      fachada: 'img/decathlon/ficha/fachada.svg',
+      fachadaAlt: 'Elevação da fachada da loja Decathlon Tietê, em traço',
+      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
     },
 
     {
@@ -218,11 +223,12 @@ window.DECK = {
     },
 
     {
-      layout: 'specs',
+      layout: 'ficha',
       label: 'Leben — ficha técnica',
       notes: 'A tipologia está marcada como a confirmar de propósito: o caminho da pasta traz perfil e cor, não a aplicação. Antes da live, fechar com a Engenharia se entra como brise ou revestimento — a foto sugere brise, mas foto não define produto.',
-      eyebrow: '02 · Leben 225',
-      title: 'Ficha técnica',
+      num: 2,
+      title: 'Leben\n225',
+      uf: 'DF',
       rows: [
         ['Local', 'Distrito Federal'],
         ['Aplicação', 'a confirmar'],
@@ -231,9 +237,9 @@ window.DECK = {
         ['Geometria', 'Fachada curva, lâminas verticais'],
         ['Área', 'a confirmar']
       ],
-      figure: 'img/leben/corredor.webp',
-      figureAlt: 'Corredor entre as lâminas verticais da fachada curva',
-      destaques: ['Lâmina de 150×50', 'Curva resolvida no espaçamento']
+      foto: 'img/leben/corredor.webp',
+      fotoAlt: 'Corredor entre as lâminas verticais da fachada curva',
+      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
     },
 
     {
@@ -293,11 +299,12 @@ window.DECK = {
     },
 
     {
-      layout: 'specs',
+      layout: 'ficha',
       label: 'Biotique — ficha técnica',
       notes: 'Obra com visita 360 publicada no site: quinze ambientes. Se alguém pedir para ver um ambiente específico na live, o link do portfólio resolve — mas o slide 360 aqui já traz dois deles.',
-      eyebrow: '03 · Biotique',
-      title: 'Ficha técnica',
+      num: 3,
+      title: 'Biotique',
+      uf: 'SP',
       rows: [
         ['Local', 'São Paulo, SP'],
         ['Ano', '2026'],
@@ -306,9 +313,9 @@ window.DECK = {
         ['Cor', 'Oak'],
         ['Visita 360', '15 ambientes']
       ],
-      figure: 'img/biotique/curva.webp',
-      figureAlt: 'Corredor curvo revestido em madeira ecológica',
-      destaques: ['Áreas comuns inteiras', 'Visita 360 no site']
+      foto: 'img/biotique/curva.webp',
+      fotoAlt: 'Corredor curvo revestido em madeira ecológica',
+      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
     },
 
     {
@@ -394,11 +401,12 @@ window.DECK = {
     },
 
     {
-      layout: 'specs',
+      layout: 'ficha',
       label: 'Curitiba — ficha técnica',
       notes: 'Duas aplicações na mesma casa: muxarabi na fachada e deck no piso externo, os dois em Red Cedar. Mesma cor, texturas diferentes — vale apontar isso quando chegar nas fotos do pátio.',
-      eyebrow: '04 · Residencial Curitiba',
-      title: 'Ficha técnica',
+      num: 4,
+      title: 'Residencial\nCuritiba',
+      uf: 'PR',
       rows: [
         ['Local', 'Curitiba, PR'],
         ['Ano', '2026'],
@@ -407,9 +415,9 @@ window.DECK = {
         ['Perfil', 'Muxarabi 30×60'],
         ['Cor', 'Red Cedar']
       ],
-      figure: 'img/curitiba/muxarabi.webp',
-      figureAlt: 'Muxarabi 30×60 em madeira ecológica, visto de perto',
-      destaques: ['Muxarabi e deck na mesma obra', 'Visita 360 no site']
+      foto: 'img/curitiba/muxarabi.webp',
+      fotoAlt: 'Muxarabi 30×60 em madeira ecológica, visto de perto',
+      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
     },
 
     {
@@ -491,11 +499,12 @@ window.DECK = {
     },
 
     {
-      layout: 'specs',
+      layout: 'ficha',
       label: 'Maringá — ficha técnica',
       notes: 'Ficha com pendência assumida: perfil e cor estão como a confirmar porque o caminho da pasta diz "material a confirmar". Antes da live, fechar isso com a Engenharia — é a única ficha incompleta da apresentação e alguém vai perguntar.',
-      eyebrow: '05 · Residencial Maringá',
-      title: 'Ficha técnica',
+      num: 5,
+      title: 'Residencial\nMaringá',
+      uf: 'PR',
       rows: [
         ['Local', 'Maringá, PR'],
         ['Ano', '2026'],
@@ -504,9 +513,9 @@ window.DECK = {
         ['Perfil', 'a confirmar'],
         ['Cor', 'a confirmar']
       ],
-      figure: 'img/maringa/parede.webp',
-      figureAlt: 'Parede externa revestida em madeira ecológica',
-      destaques: ['Brise que gira', 'Visita 360 no site']
+      foto: 'img/maringa/parede.webp',
+      fotoAlt: 'Parede externa revestida em madeira ecológica',
+      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
     },
 
     {

@@ -1,0 +1,1082 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756.5 138.73">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3 {
+        fill: none;
+        stroke: #edf2ed;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: .5px;
+      }
+
+      .cls-2 {
+        opacity: .81;
+      }
+
+      .cls-3 {
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <g id="Camada_1-2" data-name="Camada 1">
+    <g>
+      <g id="LWPOLYLINE">
+        <polygon class="cls-2" points="272.65 28.57 40 28.57 40 83.44 272.65 83.44 272.65 28.57 272.65 28.57"/>
+      </g>
+      <g id="LWPOLYLINE-2" data-name="LWPOLYLINE">
+        <polyline class="cls-2" points="44.55 1.37 44.55 28.57 271.67 28.57 272.65 28.57 272.65 136.96 693 136.96 693 105.74 728.69 105.74 728.69 136.96 734.04 136.96 734.04 117.78 743.85 117.78 743.85 136.96 748.31 136.96 748.31 56.68 682.56 56.68 682.56 1.37 44.55 1.37"/>
+      </g>
+      <g id="LWPOLYLINE-3" data-name="LWPOLYLINE">
+        <polyline class="cls-2" points="44.55 136.96 44.55 83.44 272.65 83.44 272.65 136.96 233.85 136.96 233.85 101.99 197.27 101.99 197.27 136.96 180.32 136.96 180.32 101.99 143.75 101.99 143.75 136.96 118.95 136.96 118.95 117.78 109.85 117.78 109.85 136.96 44.55 136.96"/>
+      </g>
+      <g id="LWPOLYLINE-4" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="40" y="81.66" width="232.65" height="1.78"/>
+      </g>
+      <g id="SPLINE">
+        <polygon class="cls-1" points="186.38 53.26 180.85 53.26 180.85 47.17 176.74 47.17 176.74 63.13 180.85 63.13 180.85 56.7 186.38 56.7 186.38 63.13 190.48 63.13 190.48 47.17 186.38 47.17 186.38 53.26"/>
+      </g>
+      <g id="SPLINE-2" data-name="SPLINE">
+        <polygon class="cls-1" points="195.77 47.17 191.67 47.17 191.67 63.13 201.96 63.13 201.96 59.68 195.77 59.68 195.77 47.17"/>
+      </g>
+      <g id="SPLINE-3" data-name="SPLINE">
+        <polygon class="cls-1" points="163.56 50.63 167.59 50.63 167.59 63.13 171.69 63.13 171.69 50.63 175.72 50.63 175.72 47.17 163.56 47.17 163.56 50.63"/>
+      </g>
+      <g id="SPLINE-4" data-name="SPLINE">
+        <path class="cls-1" d="M209.65,59.78c-2.37,0-3.87-1.58-3.87-4.63s1.5-4.63,3.87-4.63,3.86,1.59,3.86,4.63S212.03,59.78,209.65,59.78Z"/>
+      </g>
+      <g id="SPLINE-5" data-name="SPLINE">
+        <path class="cls-1" d="M209.65,46.85c-4.82,0-8.06,3.27-8.06,8.3s3.24,8.3,8.06,8.3,8.06-3.27,8.06-8.3S214.48,46.85,209.65,46.85Z"/>
+      </g>
+      <g id="SPLINE-6" data-name="SPLINE">
+        <path class="cls-1" d="M118.06,59.67h-1.83v-9.04h1.83c2.38,0,3.71,1.67,3.71,4.52S120.44,59.67,118.06,59.67Z"/>
+      </g>
+      <g id="SPLINE-7" data-name="SPLINE">
+        <path class="cls-1" d="M118.12,47.17h-6v15.96h6c4.76,0,7.82-3.13,7.82-7.98S122.88,47.17,118.12,47.17Z"/>
+      </g>
+      <g id="SPLINE-8" data-name="SPLINE">
+        <polygon class="cls-1" points="158.45 57.03 154.84 57.03 158.45 51.16 158.45 57.03"/>
+      </g>
+      <g id="SPLINE-9" data-name="SPLINE">
+        <path class="cls-1" d="M151.05,56.26c-1.56,2.48-3.08,3.52-5.03,3.52-2.53,0-4-1.78-4-4.87,0-2.93,1.36-4.39,3.44-4.39,1.38,0,2.52.62,2.88,2.67h4.1c-.44-3.91-2.94-6.34-6.93-6.34-4.63,0-7.67,3.27-7.67,8.29s3.04,8.31,8.05,8.31c3.27,0,5.49-1.36,6.96-3.21h5.6v2.89h4.08v-15.96h-5.79L151.05,56.26Z"/>
+      </g>
+      <g id="SPLINE-10" data-name="SPLINE">
+        <polygon class="cls-1" points="126.88 63.13 137.67 63.13 137.67 59.67 130.98 59.67 130.98 56.76 136.9 56.76 136.9 53.53 130.98 53.53 130.98 50.63 137.67 50.63 137.67 47.17 126.88 47.17 126.88 63.13"/>
+      </g>
+      <g id="LWPOLYLINE-5" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="126.88" y="47.17" width="10.79" height="15.96"/>
+      </g>
+      <g id="SPLINE-11" data-name="SPLINE">
+        <polygon class="cls-1" points="126.88 63.13 137.67 63.13 137.67 59.67 130.98 59.67 130.98 56.76 136.9 56.76 136.9 53.53 130.98 53.53 130.98 50.63 137.67 50.63 137.67 47.17 126.88 47.17 126.88 63.13"/>
+      </g>
+      <g id="SPLINE-12" data-name="SPLINE">
+        <path class="cls-1" d="M151.05,56.26c-1.56,2.48-3.08,3.52-5.03,3.52-2.53,0-4-1.78-4-4.87,0-2.93,1.36-4.39,3.44-4.39,1.38,0,2.52.62,2.88,2.67h4.1c-.44-3.91-2.94-6.34-6.93-6.34-4.63,0-7.67,3.27-7.67,8.29s3.04,8.31,8.05,8.31c3.27,0,5.49-1.36,6.96-3.21h5.6v2.89h4.08v-15.96h-5.79L151.05,56.26Z"/>
+      </g>
+      <g id="SPLINE-13" data-name="SPLINE">
+        <polygon class="cls-1" points="158.45 57.03 154.84 57.03 158.45 51.16 158.45 57.03"/>
+      </g>
+      <g id="SPLINE-14" data-name="SPLINE">
+        <path class="cls-1" d="M118.12,47.17h-6v15.96h6c4.76,0,7.82-3.13,7.82-7.98S122.88,47.17,118.12,47.17Z"/>
+      </g>
+      <g id="SPLINE-15" data-name="SPLINE">
+        <path class="cls-1" d="M118.06,59.67h-1.83v-9.04h1.83c2.38,0,3.71,1.67,3.71,4.52S120.44,59.67,118.06,59.67Z"/>
+      </g>
+      <g id="SPLINE-16" data-name="SPLINE">
+        <path class="cls-1" d="M209.65,46.85c-4.82,0-8.06,3.27-8.06,8.3s3.24,8.3,8.06,8.3,8.06-3.27,8.06-8.3S214.48,46.85,209.65,46.85Z"/>
+      </g>
+      <g id="SPLINE-17" data-name="SPLINE">
+        <path class="cls-1" d="M209.65,59.78c-2.37,0-3.87-1.58-3.87-4.63s1.5-4.63,3.87-4.63,3.86,1.59,3.86,4.63S212.03,59.78,209.65,59.78Z"/>
+      </g>
+      <g id="SPLINE-18" data-name="SPLINE">
+        <polygon class="cls-1" points="163.56 50.63 167.59 50.63 167.59 63.13 171.69 63.13 171.69 50.63 175.72 50.63 175.72 47.17 163.56 47.17 163.56 50.63"/>
+      </g>
+      <g id="SPLINE-19" data-name="SPLINE">
+        <polygon class="cls-1" points="195.77 47.17 191.67 47.17 191.67 63.13 201.96 63.13 201.96 59.68 195.77 59.68 195.77 47.17"/>
+      </g>
+      <g id="SPLINE-20" data-name="SPLINE">
+        <polygon class="cls-1" points="186.38 53.26 180.85 53.26 180.85 47.17 176.74 47.17 176.74 63.13 180.85 63.13 180.85 56.7 186.38 56.7 186.38 63.13 190.48 63.13 190.48 47.17 186.38 47.17 186.38 53.26"/>
+      </g>
+      <g id="SPLINE-21" data-name="SPLINE">
+        <path class="cls-1" d="M151.05,56.26c-1.56,2.48-3.08,3.52-5.03,3.52-2.53,0-4-1.78-4-4.87,0-2.93,1.36-4.39,3.44-4.39,1.38,0,2.52.62,2.88,2.67h4.1c-.44-3.91-2.94-6.34-6.93-6.34-4.63,0-7.67,3.27-7.67,8.29s3.04,8.31,8.05,8.31c3.27,0,5.49-1.36,6.96-3.21h5.6v2.89h4.08v-15.96h-5.79L151.05,56.26Z"/>
+      </g>
+      <g id="SPLINE-22" data-name="SPLINE">
+        <polygon class="cls-1" points="158.45 57.03 154.84 57.03 158.45 51.16 158.45 57.03"/>
+      </g>
+      <g id="SPLINE-23" data-name="SPLINE">
+        <path class="cls-1" d="M118.12,47.17h-6v15.96h6c4.76,0,7.82-3.13,7.82-7.98S122.88,47.17,118.12,47.17Z"/>
+      </g>
+      <g id="SPLINE-24" data-name="SPLINE">
+        <path class="cls-1" d="M118.06,59.67h-1.83v-9.04h1.83c2.38,0,3.71,1.67,3.71,4.52S120.44,59.67,118.06,59.67Z"/>
+      </g>
+      <g id="SPLINE-25" data-name="SPLINE">
+        <path class="cls-1" d="M209.65,46.85c-4.82,0-8.06,3.27-8.06,8.3s3.24,8.3,8.06,8.3,8.06-3.27,8.06-8.3S214.48,46.85,209.65,46.85Z"/>
+      </g>
+      <g id="SPLINE-26" data-name="SPLINE">
+        <path class="cls-1" d="M209.65,59.78c-2.37,0-3.87-1.58-3.87-4.63s1.5-4.63,3.87-4.63,3.86,1.59,3.86,4.63S212.03,59.78,209.65,59.78Z"/>
+      </g>
+      <g id="SPLINE-27" data-name="SPLINE">
+        <polygon class="cls-1" points="163.56 50.63 167.59 50.63 167.59 63.13 171.69 63.13 171.69 50.63 175.72 50.63 175.72 47.17 163.56 47.17 163.56 50.63"/>
+      </g>
+      <g id="SPLINE-28" data-name="SPLINE">
+        <polygon class="cls-1" points="195.77 47.17 191.67 47.17 191.67 63.13 201.96 63.13 201.96 59.68 195.77 59.68 195.77 47.17"/>
+      </g>
+      <g id="SPLINE-29" data-name="SPLINE">
+        <polygon class="cls-1" points="186.38 53.26 180.85 53.26 180.85 47.17 176.74 47.17 176.74 63.13 180.85 63.13 180.85 56.7 186.38 56.7 186.38 63.13 190.48 63.13 190.48 47.17 186.38 47.17 186.38 53.26"/>
+      </g>
+      <g id="HATCH">
+        <path class="cls-3" d="M100.54,43.75c-8.92,0-20,9.22-20,16.87,0,3.94,3.03,5.94,7.03,5.94,2.94,0,6.5-1.08,9.94-3.15v-15.25c-.92,1.56-5.22,7.88-8.68,11.24-1.76,1.72-3.16,2.46-4.36,2.46-1.35,0-1.99-.91-1.99-2.27,0-6.18,10.4-14.21,17.29-14.21,2.84,0,4.67,1.25,4.67,3.7,0,2.25-1.52,5.06-4.12,7.66v4.72c4.53-3.58,7.24-8.14,7.24-11.83C107.56,45.75,104.54,43.75,100.54,43.75Z"/>
+      </g>
+      <g id="SPLINE-30" data-name="SPLINE">
+        <path class="cls-1" d="M100.54,43.75c-8.92,0-20,9.22-20,16.87,0,3.94,3.03,5.94,7.03,5.94,2.94,0,6.5-1.08,9.94-3.15v-15.25c-.92,1.56-5.22,7.88-8.68,11.24-1.76,1.72-3.16,2.46-4.36,2.46-1.35,0-1.99-.91-1.99-2.27,0-6.18,10.4-14.21,17.29-14.21,2.84,0,4.67,1.25,4.67,3.7,0,2.25-1.52,5.06-4.12,7.66v4.72c4.53-3.58,7.24-8.14,7.24-11.83C107.56,45.75,104.54,43.75,100.54,43.75Z"/>
+      </g>
+      <g id="SPLINE-31" data-name="SPLINE">
+        <polygon class="cls-1" points="228.19 47.17 228.19 55.96 222.9 47.17 218.65 47.17 218.65 63.13 222.61 63.13 222.61 53.98 228.12 63.13 232.16 63.13 232.16 47.17 228.19 47.17"/>
+      </g>
+      <g id="SPLINE-32" data-name="SPLINE">
+        <polygon class="cls-1" points="228.19 47.17 228.19 55.96 222.9 47.17 218.65 47.17 218.65 63.13 222.61 63.13 222.61 53.98 228.12 63.13 232.16 63.13 232.16 47.17 228.19 47.17"/>
+      </g>
+      <g id="SPLINE-33" data-name="SPLINE">
+        <polygon class="cls-1" points="228.19 47.17 228.19 55.96 222.9 47.17 218.65 47.17 218.65 63.13 222.61 63.13 222.61 53.98 228.12 63.13 232.16 63.13 232.16 47.17 228.19 47.17"/>
+      </g>
+      <g id="HATCH-2" data-name="HATCH">
+        <polygon class="cls-3" points="44.55 136.96 44.55 83.44 272.65 83.44 272.65 136.96 233.85 136.96 233.85 101.99 197.27 101.99 197.27 136.96 180.32 136.96 180.32 101.99 143.75 101.99 143.75 136.96 118.95 136.96 118.95 117.78 109.85 117.78 109.85 136.96 44.55 136.96"/>
+      </g>
+      <g id="HATCH-3" data-name="HATCH">
+        <polygon class="cls-3" points="44.55 1.37 44.55 28.57 271.67 28.57 272.65 28.57 272.65 136.96 693 136.96 693 105.74 728.69 105.74 728.69 136.96 734.04 136.96 734.04 117.78 743.85 117.78 743.85 136.96 748.31 136.96 748.31 56.68 682.56 56.68 682.56 1.37 44.55 1.37"/>
+      </g>
+      <g id="LWPOLYLINE-6" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="44.55 28.57 44.55 1.37 682.56 1.37 682.56 136.96 233.85 136.96 233.85 101.99 197.27 101.99 197.27 136.96 180.32 136.96 180.32 101.99 143.75 101.99 143.75 136.96 44.55 136.96 44.55 83.44"/>
+      </g>
+      <g id="LINE">
+        <line class="cls-1" x1="47.22" y1="136.96" x2="682.56" y2="136.96"/>
+      </g>
+      <g id="LINE-2" data-name="LINE">
+        <line class="cls-1" x1="44.55" y1="1.37" x2="682.56" y2="1.37"/>
+      </g>
+      <g id="LWPOLYLINE-7" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="108.96 83.44 108.96 136.96 105.39 136.96 105.39 83.44"/>
+      </g>
+      <g id="LWPOLYLINE-8" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="105.39 28.57 105.39 1.37 108.96 1.37 108.96 28.57"/>
+      </g>
+      <g id="LINE-3" data-name="LINE">
+        <line class="cls-1" x1="47.22" y1="136.96" x2="682.56" y2="136.96"/>
+      </g>
+      <g id="LWPOLYLINE-9" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="153.78 128.98 161.36 128.98 161.36 126.3 153.78 126.3 153.78 128.98"/>
+      </g>
+      <g id="LWPOLYLINE-10" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="153.78 125.63 161.36 125.63 161.36 117.11 153.78 117.11 153.78 125.63"/>
+      </g>
+      <g id="LINE-4" data-name="LINE">
+        <line class="cls-1" x1="153.11" y1="116.45" x2="153.11" y2="136.96"/>
+      </g>
+      <g id="LINE-5" data-name="LINE">
+        <line class="cls-1" x1="153.11" y1="116.45" x2="170.95" y2="116.45"/>
+      </g>
+      <g id="LINE-6" data-name="LINE">
+        <line class="cls-1" x1="162.03" y1="116.45" x2="162.03" y2="136.96"/>
+      </g>
+      <g id="LWPOLYLINE-11" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="154.05" y="126.57" width="7.05" height="2.14"/>
+      </g>
+      <g id="LWPOLYLINE-12" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="154.05" y="117.38" width="7.05" height="7.98"/>
+      </g>
+      <g id="LWPOLYLINE-13" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="153.78" y="129.65" width="7.58" height="6.65"/>
+      </g>
+      <g id="LWPOLYLINE-14" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="154.05" y="129.92" width="7.05" height="6.11"/>
+      </g>
+      <g id="LWPOLYLINE-15" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="170.29 128.98 162.7 128.98 162.7 126.3 170.29 126.3 170.29 128.98"/>
+      </g>
+      <g id="LWPOLYLINE-16" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="170.29 125.63 162.7 125.63 162.7 117.11 170.29 117.11 170.29 125.63"/>
+      </g>
+      <g id="LWPOLYLINE-17" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="162.97" y="126.57" width="7.05" height="2.14"/>
+      </g>
+      <g id="LWPOLYLINE-18" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="162.97" y="117.38" width="7.05" height="7.98"/>
+      </g>
+      <g id="LINE-7" data-name="LINE">
+        <line class="cls-1" x1="164.18" y1="124.3" x2="168.87" y2="124.3"/>
+      </g>
+      <g id="LINE-8" data-name="LINE">
+        <line class="cls-1" x1="168.87" y1="124.3" x2="167.64" y2="123.7"/>
+      </g>
+      <g id="LINE-9" data-name="LINE">
+        <line class="cls-1" x1="168.87" y1="124.3" x2="167.64" y2="124.9"/>
+      </g>
+      <g id="LWPOLYLINE-19" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="162.7" y="129.65" width="7.58" height="6.65"/>
+      </g>
+      <g id="LWPOLYLINE-20" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="162.97" y="129.92" width="7.05" height="6.11"/>
+      </g>
+      <g id="LWPOLYLINE-21" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="162.97" y="126.81" width="7.05" height="1.66"/>
+      </g>
+      <g id="LWPOLYLINE-22" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="154.05" y="126.81" width="7.05" height="1.66"/>
+      </g>
+      <g id="LINE-10" data-name="LINE">
+        <line class="cls-1" x1="170.95" y1="116.45" x2="170.95" y2="136.96"/>
+      </g>
+      <g id="LWPOLYLINE-23" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="144.41 116.45 152.44 116.45 152.44 136.29 144.41 136.29 144.41 116.45"/>
+      </g>
+      <g id="LWPOLYLINE-24" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="144.68" y="116.71" width="7.49" height="19.31"/>
+      </g>
+      <g id="LWPOLYLINE-25" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="171.62 116.45 179.65 116.45 179.65 136.29 171.62 136.29 171.62 116.45"/>
+      </g>
+      <g id="LWPOLYLINE-26" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="171.89" y="116.71" width="7.49" height="19.31"/>
+      </g>
+      <g id="LWPOLYLINE-27" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="144.68" y="127.2" width="7.76" height=".89"/>
+      </g>
+      <g id="LWPOLYLINE-28" data-name="LWPOLYLINE">
+        <line class="cls-1" x1="180.32" y1="136.96" x2="180.32" y2="115.78"/>
+      </g>
+      <g id="LWPOLYLINE-29" data-name="LWPOLYLINE">
+        <line class="cls-1" x1="143.75" y1="115.78" x2="143.75" y2="136.96"/>
+      </g>
+      <g id="LWPOLYLINE-30" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="144.41" y="106.86" width="35.24" height="8.92"/>
+      </g>
+      <g id="LWPOLYLINE-31" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="162.39 107.12 179.39 107.12 179.39 115.51 162.39 115.51"/>
+      </g>
+      <g id="LWPOLYLINE-32" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="161.68 115.51 144.68 115.51 144.68 107.12 161.68 107.12"/>
+      </g>
+      <g id="LWPOLYLINE-33" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="180.32 115.78 180.32 106.19 143.75 106.19 143.75 115.78"/>
+      </g>
+      <g id="LINE-11" data-name="LINE">
+        <line class="cls-1" x1="161.68" y1="115.78" x2="161.68" y2="106.86"/>
+      </g>
+      <g id="LINE-12" data-name="LINE">
+        <line class="cls-1" x1="162.39" y1="115.78" x2="162.39" y2="106.86"/>
+      </g>
+      <g id="LWPOLYLINE-34" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="351.16" y="1.37" width="3.57" height="135.6"/>
+      </g>
+      <g id="LWPOLYLINE-35" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="354.72" y="92.36" width="78.5" height="7.14"/>
+      </g>
+      <g id="LWPOLYLINE-36" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="436.79" y="92.36" width="78.5" height="7.14"/>
+      </g>
+      <g id="LINE-13" data-name="LINE">
+        <line class="cls-1" x1="47.22" y1="136.96" x2=".25" y2="136.96"/>
+      </g>
+      <g id="LINE-14" data-name="LINE">
+        <line class="cls-1" x1="682.56" y1="136.96" x2="692.21" y2="136.96"/>
+      </g>
+      <g id="LWPOLYLINE-37" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="679" y="1.37" width="3.57" height="135.6"/>
+      </g>
+      <g id="LWPOLYLINE-38" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="597.37 1.37 600.94 1.37 600.94 1.37 600.94 136.96 600.94 136.96 597.37 136.96 597.37 136.96 597.37 1.37"/>
+      </g>
+      <g id="LWPOLYLINE-39" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="518.87 136.96 515.3 136.96 515.3 136.96 515.3 1.37 515.3 1.37 518.87 1.37 518.87 1.37 518.87 136.96"/>
+      </g>
+      <g id="LWPOLYLINE-40" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="436.79 136.96 433.23 136.96 433.23 136.96 433.23 1.37 433.23 1.37 436.79 1.37 436.79 1.37 436.79 136.96"/>
+      </g>
+      <g id="LWPOLYLINE-41" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="351.16 1.37 354.72 1.37 354.72 1.37 354.72 136.96 354.72 136.96 351.16 136.96 351.16 136.96 351.16 1.37"/>
+      </g>
+      <g id="LWPOLYLINE-42" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="269.08 28.57 269.08 1.37 269.08 1.37 272.65 1.37 272.65 1.37 272.65 136.96 272.65 136.96 269.08 136.96 269.08 136.96 269.08 83.44"/>
+      </g>
+      <g id="LWPOLYLINE-43" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="600.94 99.5 679 99.5 679 99.5 679 92.36 679 92.36 600.94 92.36 600.94 92.36 600.94 99.5"/>
+      </g>
+      <g id="LWPOLYLINE-44" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="679 47.75 600.94 47.75 600.94 47.75 600.94 54.89 600.94 54.89 679 54.89"/>
+      </g>
+      <g id="LWPOLYLINE-45" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="518.87 99.5 597.37 99.5 597.37 99.5 597.37 92.36 597.37 92.36 518.87 92.36 518.87 92.36 518.87 99.5"/>
+      </g>
+      <g id="LWPOLYLINE-46" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="597.37 54.89 518.87 54.89 518.87 54.89 518.87 47.75 518.87 47.75 597.37 47.75"/>
+      </g>
+      <g id="LWPOLYLINE-47" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="515.3 54.89 436.79 54.89 436.79 54.89 436.79 47.75 436.79 47.75 515.3 47.75"/>
+      </g>
+      <g id="LWPOLYLINE-48" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="515.3 99.5 436.79 99.5 436.79 99.5 436.79 92.36 436.79 92.36 515.3 92.36 515.3 92.36 515.3 99.5"/>
+      </g>
+      <g id="LWPOLYLINE-49" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="433.23 99.5 354.72 99.5 354.72 99.5 354.72 92.36 354.72 92.36 433.23 92.36 433.23 92.36 433.23 99.5"/>
+      </g>
+      <g id="LWPOLYLINE-50" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="433.23 47.75 354.72 47.75 354.72 47.75 354.72 54.89 354.72 54.89 433.23 54.89"/>
+      </g>
+      <g id="LWPOLYLINE-51" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="351.16 99.5 272.65 99.5 272.65 99.5 272.65 92.36 272.65 92.36 351.16 92.36 351.16 92.36 351.16 99.5"/>
+      </g>
+      <g id="LWPOLYLINE-52" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="351.16 47.75 272.65 47.75 272.65 47.75 272.65 54.89 272.65 54.89 351.16 54.89"/>
+      </g>
+      <g id="LWPOLYLINE-53" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="49.9 92.36 105.39 92.36 105.39 92.36 105.39 99.5 105.39 99.5 49.9 99.5 49.9 99.5 49.9 92.36"/>
+      </g>
+      <g id="LWPOLYLINE-54" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="108.96 92.36 187.01 92.36 187.01 92.36 187.01 99.5 187.01 99.5 108.96 99.5 108.96 99.5 108.96 92.36"/>
+      </g>
+      <g id="LWPOLYLINE-55" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="190.58 92.36 269.08 92.36 269.08 92.36 269.08 99.5 269.08 99.5 190.58 99.5 190.58 99.5 190.58 92.36"/>
+      </g>
+      <g id="HATCH-4" data-name="HATCH">
+        <rect class="cls-1" x="693" y="105.74" width="35.68" height="31.22"/>
+        <path class="cls-1" d="M693,108.19h35.69M693,111.02h35.69M693,113.85h35.69M693,116.68h35.69M693,119.52h35.69M693,122.35h35.69M693,125.18h35.69M693,128.01h35.69M693,130.84h35.69M693,133.68h35.69M693,136.51h35.69M693,106.77h.38M694.09,106.77h1.41M696.21,106.77h1.42M698.34,106.77h1.41M700.46,106.77h1.42M702.58,106.77h1.42M704.71,106.77h1.41M706.83,106.77h1.42M708.96,106.77h1.41M711.08,106.77h1.42M713.21,106.77h1.41M715.33,106.77h1.42M717.45,106.77h1.42M719.58,106.77h1.41M721.7,106.77h1.42M723.83,106.77h1.41M725.95,106.77h1.42M728.08,106.77h.61M693,109.6h.38M694.09,109.6h1.41M696.21,109.6h1.42M698.34,109.6h1.41M700.46,109.6h1.42M702.58,109.6h1.42M704.71,109.6h1.41M706.83,109.6h1.42M708.96,109.6h1.41M711.08,109.6h1.42M713.21,109.6h1.41M715.33,109.6h1.42M717.45,109.6h1.42M719.58,109.6h1.41M721.7,109.6h1.42M723.83,109.6h1.41M725.95,109.6h1.42M728.08,109.6h.61M693,112.43h.38M694.09,112.43h1.41M696.21,112.43h1.42M698.34,112.43h1.41M700.46,112.43h1.42M702.58,112.43h1.42M704.71,112.43h1.41M706.83,112.43h1.42M708.96,112.43h1.41M711.08,112.43h1.42M713.21,112.43h1.41M715.33,112.43h1.42M717.45,112.43h1.42M719.58,112.43h1.41M721.7,112.43h1.42M723.83,112.43h1.41M725.95,112.43h1.42M728.08,112.43h.61M693,115.27h.38M694.09,115.27h1.41M696.21,115.27h1.42M698.34,115.27h1.41M700.46,115.27h1.42M702.58,115.27h1.42M704.71,115.27h1.41M706.83,115.27h1.42M708.96,115.27h1.41M711.08,115.27h1.42M713.21,115.27h1.41M715.33,115.27h1.42M717.45,115.27h1.42M719.58,115.27h1.41M721.7,115.27h1.42M723.83,115.27h1.41M725.95,115.27h1.42M728.08,115.27h.61M693,118.1h.38M694.09,118.1h1.41M696.21,118.1h1.42M698.34,118.1h1.41M700.46,118.1h1.42M702.58,118.1h1.42M704.71,118.1h1.41M706.83,118.1h1.42M708.96,118.1h1.41M711.08,118.1h1.42M713.21,118.1h1.41M715.33,118.1h1.42M717.45,118.1h1.42M719.58,118.1h1.41M721.7,118.1h1.42M723.83,118.1h1.41M725.95,118.1h1.42M728.08,118.1h.61M693,120.93h.38M694.09,120.93h1.41M696.21,120.93h1.42M698.34,120.93h1.41M700.46,120.93h1.42M702.58,120.93h1.42M704.71,120.93h1.41M706.83,120.93h1.42M708.96,120.93h1.41M711.08,120.93h1.42M713.21,120.93h1.41M715.33,120.93h1.42M717.45,120.93h1.42M719.58,120.93h1.41M721.7,120.93h1.42M723.83,120.93h1.41M725.95,120.93h1.42M728.08,120.93h.61M693,123.76h.38M694.09,123.76h1.41M696.21,123.76h1.42M698.34,123.76h1.41M700.46,123.76h1.42M702.58,123.76h1.42M704.71,123.76h1.41M706.83,123.76h1.42M708.96,123.76h1.41M711.08,123.76h1.42M713.21,123.76h1.41M715.33,123.76h1.42M717.45,123.76h1.42M719.58,123.76h1.41M721.7,123.76h1.42M723.83,123.76h1.41M725.95,123.76h1.42M728.08,123.76h.61M693,126.6h.38M694.09,126.6h1.41M696.21,126.6h1.42M698.34,126.6h1.41M700.46,126.6h1.42M702.58,126.6h1.42M704.71,126.6h1.41M706.83,126.6h1.42M708.96,126.6h1.41M711.08,126.6h1.42M713.21,126.6h1.41M715.33,126.6h1.42M717.45,126.6h1.42M719.58,126.6h1.41M721.7,126.6h1.42M723.83,126.6h1.41M725.95,126.6h1.42M728.08,126.6h.61M693,129.43h.38M694.09,129.43h1.41M696.21,129.43h1.42M698.34,129.43h1.41M700.46,129.43h1.42M702.58,129.43h1.42M704.71,129.43h1.41M706.83,129.43h1.42M708.96,129.43h1.41M711.08,129.43h1.42M713.21,129.43h1.41M715.33,129.43h1.42M717.45,129.43h1.42M719.58,129.43h1.41M721.7,129.43h1.42M723.83,129.43h1.41M725.95,129.43h1.42M728.08,129.43h.61M693,132.26h.38M694.09,132.26h1.41M696.21,132.26h1.42M698.34,132.26h1.41M700.46,132.26h1.42M702.58,132.26h1.42M704.71,132.26h1.41M706.83,132.26h1.42M708.96,132.26h1.41M711.08,132.26h1.42M713.21,132.26h1.41M715.33,132.26h1.42M717.45,132.26h1.42M719.58,132.26h1.41M721.7,132.26h1.42M723.83,132.26h1.41M725.95,132.26h1.42M728.08,132.26h.61M693,135.09h.38M694.09,135.09h1.41M696.21,135.09h1.42M698.34,135.09h1.41M700.46,135.09h1.42M702.58,135.09h1.42M704.71,135.09h1.41M706.83,135.09h1.42M708.96,135.09h1.41M711.08,135.09h1.42M713.21,135.09h1.41M715.33,135.09h1.42M717.45,135.09h1.42M719.58,135.09h1.41M721.7,135.09h1.42M723.83,135.09h1.41M725.95,135.09h1.42M728.08,135.09h.61"/>
+      </g>
+      <g id="LWPOLYLINE-56" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="682.56 56.68 744.75 56.68 744.75 56.68 744.75 136.96 744.75 136.96 682.56 136.96 682.56 136.96 682.56 56.68"/>
+      </g>
+      <g id="LINE-15" data-name="LINE">
+        <line class="cls-1" x1="756.25" y1="138.48" x2="748.31" y2="138.48"/>
+      </g>
+      <g id="LINE-16" data-name="LINE">
+        <line class="cls-1" x1="692.21" y1="138.48" x2="748.31" y2="138.48"/>
+      </g>
+      <g id="LWPOLYLINE-57" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="190.58 83.44 190.58 136.96 187.01 136.96 187.01 83.44"/>
+      </g>
+      <g id="LWPOLYLINE-58" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="187.01 28.57 187.01 1.37 190.58 1.37 190.58 28.57"/>
+      </g>
+      <g id="LWPOLYLINE-59" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="49.9 83.44 49.9 136.96 44.55 136.96 44.55 83.44"/>
+      </g>
+      <g id="LWPOLYLINE-60" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="44.55 28.57 44.55 1.37 49.9 1.37 49.9 28.57"/>
+      </g>
+      <g id="LINE-17" data-name="LINE">
+        <line class="cls-1" x1="155.19" y1="124.3" x2="156.42" y2="124.9"/>
+      </g>
+      <g id="LINE-18" data-name="LINE">
+        <line class="cls-1" x1="159.88" y1="124.3" x2="155.19" y2="124.3"/>
+      </g>
+      <g id="LINE-19" data-name="LINE">
+        <line class="cls-1" x1="155.19" y1="124.3" x2="156.42" y2="123.7"/>
+      </g>
+      <g id="LWPOLYLINE-61" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="143.75" y="101.99" width="36.58" height="4.19"/>
+      </g>
+      <g id="LWPOLYLINE-62" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="207.31 128.98 214.89 128.98 214.89 126.3 207.31 126.3 207.31 128.98"/>
+      </g>
+      <g id="LWPOLYLINE-63" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="207.31 125.63 214.89 125.63 214.89 117.11 207.31 117.11 207.31 125.63"/>
+      </g>
+      <g id="LINE-20" data-name="LINE">
+        <line class="cls-1" x1="206.64" y1="116.45" x2="206.64" y2="136.96"/>
+      </g>
+      <g id="LINE-21" data-name="LINE">
+        <line class="cls-1" x1="206.64" y1="116.45" x2="224.48" y2="116.45"/>
+      </g>
+      <g id="LINE-22" data-name="LINE">
+        <line class="cls-1" x1="215.56" y1="116.45" x2="215.56" y2="136.96"/>
+      </g>
+      <g id="LWPOLYLINE-64" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="207.58" y="126.57" width="7.05" height="2.14"/>
+      </g>
+      <g id="LWPOLYLINE-65" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="207.58" y="117.38" width="7.05" height="7.98"/>
+      </g>
+      <g id="LWPOLYLINE-66" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="207.31" y="129.65" width="7.58" height="6.65"/>
+      </g>
+      <g id="LWPOLYLINE-67" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="207.58" y="129.92" width="7.05" height="6.11"/>
+      </g>
+      <g id="LWPOLYLINE-68" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="223.81 128.98 216.23 128.98 216.23 126.3 223.81 126.3 223.81 128.98"/>
+      </g>
+      <g id="LWPOLYLINE-69" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="223.81 125.63 216.23 125.63 216.23 117.11 223.81 117.11 223.81 125.63"/>
+      </g>
+      <g id="LWPOLYLINE-70" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="216.5" y="126.57" width="7.05" height="2.14"/>
+      </g>
+      <g id="LWPOLYLINE-71" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="216.5" y="117.38" width="7.05" height="7.98"/>
+      </g>
+      <g id="LINE-23" data-name="LINE">
+        <line class="cls-1" x1="217.71" y1="124.3" x2="222.4" y2="124.3"/>
+      </g>
+      <g id="LINE-24" data-name="LINE">
+        <line class="cls-1" x1="222.4" y1="124.3" x2="221.17" y2="123.7"/>
+      </g>
+      <g id="LINE-25" data-name="LINE">
+        <line class="cls-1" x1="222.4" y1="124.3" x2="221.17" y2="124.9"/>
+      </g>
+      <g id="LINE-26" data-name="LINE">
+        <line class="cls-1" x1="208.72" y1="124.3" x2="209.95" y2="123.7"/>
+      </g>
+      <g id="LWPOLYLINE-72" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="216.5" y="129.92" width="7.05" height="6.11"/>
+      </g>
+      <g id="LWPOLYLINE-73" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="216.23" y="129.65" width="7.58" height="6.65"/>
+      </g>
+      <g id="LWPOLYLINE-74" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="216.5" y="126.81" width="7.05" height="1.66"/>
+      </g>
+      <g id="LWPOLYLINE-75" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="207.58" y="126.81" width="7.05" height="1.66"/>
+      </g>
+      <g id="LINE-27" data-name="LINE">
+        <line class="cls-1" x1="224.48" y1="116.45" x2="224.48" y2="136.96"/>
+      </g>
+      <g id="LWPOLYLINE-76" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="197.94 116.45 205.97 116.45 205.97 136.29 197.94 136.29 197.94 116.45"/>
+      </g>
+      <g id="LWPOLYLINE-77" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="198.21" y="116.71" width="7.49" height="19.31"/>
+      </g>
+      <g id="LWPOLYLINE-78" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="225.15 116.45 233.18 116.45 233.18 136.29 225.15 136.29 225.15 116.45"/>
+      </g>
+      <g id="LWPOLYLINE-79" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="225.42" y="116.71" width="7.49" height="19.31"/>
+      </g>
+      <g id="LWPOLYLINE-80" data-name="LWPOLYLINE">
+        <line class="cls-1" x1="233.85" y1="136.96" x2="233.85" y2="115.78"/>
+      </g>
+      <g id="LWPOLYLINE-81" data-name="LWPOLYLINE">
+        <line class="cls-1" x1="197.27" y1="115.78" x2="197.27" y2="136.96"/>
+      </g>
+      <g id="LWPOLYLINE-82" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="197.94" y="106.86" width="35.24" height="8.92"/>
+      </g>
+      <g id="LWPOLYLINE-83" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="215.92 107.12 232.91 107.12 232.91 115.51 215.92 115.51"/>
+      </g>
+      <g id="LWPOLYLINE-84" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="215.2 115.51 198.21 115.51 198.21 107.12 215.2 107.12"/>
+      </g>
+      <g id="LWPOLYLINE-85" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="233.85 115.78 233.85 106.19 197.27 106.19 197.27 115.78"/>
+      </g>
+      <g id="LINE-28" data-name="LINE">
+        <line class="cls-1" x1="213.41" y1="124.3" x2="208.72" y2="124.3"/>
+      </g>
+      <g id="LINE-29" data-name="LINE">
+        <line class="cls-1" x1="208.72" y1="124.3" x2="209.95" y2="124.9"/>
+      </g>
+      <g id="LWPOLYLINE-86" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="197.27" y="101.99" width="36.58" height="4.19"/>
+      </g>
+      <g id="LWPOLYLINE-87" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="171.62" y="127.2" width="7.76" height=".89"/>
+      </g>
+      <g id="LWPOLYLINE-88" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="198.21" y="127.2" width="7.76" height=".89"/>
+      </g>
+      <g id="LWPOLYLINE-89" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="225.15" y="127.2" width="7.76" height=".89"/>
+      </g>
+      <g id="LWPOLYLINE-90" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="494.12" y="101.28" width="185.33" height="35.68"/>
+      </g>
+      <g id="LWPOLYLINE-91" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="693 136.96 693 105.74 728.69 105.74 728.69 136.96"/>
+      </g>
+      <g id="LINE-30" data-name="LINE">
+        <line class="cls-1" x1="692.21" y1="138.48" x2=".25" y2="138.48"/>
+      </g>
+      <g id="LWPOLYLINE-92" data-name="LWPOLYLINE">
+        <polygon class="cls-1" points="682.56 99.5 744.75 99.5 744.75 99.5 744.75 92.36 744.75 92.36 682.56 92.36 682.56 92.36 682.56 99.5"/>
+      </g>
+      <g id="LINE-31" data-name="LINE">
+        <line class="cls-1" x1="744.75" y1="91.47" x2="682.56" y2="91.47"/>
+      </g>
+      <g id="LINE-32" data-name="LINE">
+        <line class="cls-1" x1="744.75" y1="91.83" x2="682.56" y2="91.83"/>
+      </g>
+      <g id="LINE-33" data-name="LINE">
+        <line class="cls-1" x1="744.75" y1="93.72" x2="682.56" y2="93.72"/>
+      </g>
+      <g id="LINE-34" data-name="LINE">
+        <line class="cls-1" x1="744.75" y1="94.15" x2="682.56" y2="94.15"/>
+      </g>
+      <g id="LINE-35" data-name="LINE">
+        <line class="cls-1" x1="744.75" y1="98.34" x2="682.56" y2="98.34"/>
+      </g>
+      <g id="LINE-36" data-name="LINE">
+        <line class="cls-1" x1="744.75" y1="98.78" x2="682.56" y2="98.78"/>
+      </g>
+      <g id="LINE-37" data-name="LINE">
+        <line class="cls-1" x1="744.75" y1="100.3" x2="682.56" y2="100.3"/>
+      </g>
+      <g id="LWPOLYLINE-93" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="143.75" y="101.99" width="36.58" height="34.97"/>
+      </g>
+      <g id="LWPOLYLINE-94" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="197.27" y="101.99" width="36.58" height="34.97"/>
+      </g>
+      <g id="LINE-38" data-name="LINE">
+        <line class="cls-1" x1="44.55" y1="1.37" x2="682.56" y2="1.37"/>
+      </g>
+      <g id="WIPEOUT">
+        <polyline class="cls-1" points="40 28.57 272.65 28.57 272.65 83.44 40 83.44 40 28.57 40 28.57"/>
+      </g>
+      <g id="LINE-39" data-name="LINE">
+        <line class="cls-1" x1="742.7" y1="127.82" x2="742.83" y2="127.82"/>
+      </g>
+      <g id="LINE-40" data-name="LINE">
+        <line class="cls-1" x1="742.7" y1="126.48" x2="743.06" y2="126.48"/>
+      </g>
+      <g id="LINE-41" data-name="LINE">
+        <line class="cls-1" x1="743.1" y1="126.53" x2="743.1" y2="127.78"/>
+      </g>
+      <g id="LINE-42" data-name="LINE">
+        <line class="cls-1" x1="742.66" y1="126.53" x2="742.66" y2="127.78"/>
+      </g>
+      <g id="ARC">
+        <path class="cls-1" d="M742.7,126.48s-.04.02-.04.05"/>
+      </g>
+      <g id="ARC-2" data-name="ARC">
+        <path class="cls-1" d="M743.06,127.82s.04-.02.04-.04"/>
+      </g>
+      <g id="ARC-3" data-name="ARC">
+        <path class="cls-1" d="M743.1,126.53s-.02-.05-.04-.05"/>
+      </g>
+      <g id="ARC-4" data-name="ARC">
+        <path class="cls-1" d="M742.66,127.78s.02.04.04.04"/>
+      </g>
+      <g id="LINE-43" data-name="LINE">
+        <line class="cls-1" x1="742.92" y1="127.06" x2="742.92" y2="128.09"/>
+      </g>
+      <g id="LINE-44" data-name="LINE">
+        <line class="cls-1" x1="742.83" y1="127.06" x2="742.83" y2="127.86"/>
+      </g>
+      <g id="LINE-45" data-name="LINE">
+        <line class="cls-1" x1="735.24" y1="127.95" x2="742.74" y2="127.95"/>
+      </g>
+      <g id="LINE-46" data-name="LINE">
+        <line class="cls-1" x1="735.15" y1="128.18" x2="742.83" y2="128.18"/>
+      </g>
+      <g id="LINE-47" data-name="LINE">
+        <line class="cls-1" x1="742.83" y1="127.06" x2="742.92" y2="127.06"/>
+      </g>
+      <g id="ARC-5" data-name="ARC">
+        <path class="cls-1" d="M742.83,128.18s.09-.04.09-.09"/>
+      </g>
+      <g id="ARC-6" data-name="ARC">
+        <path class="cls-1" d="M742.74,127.95s.09-.04.09-.09"/>
+      </g>
+      <g id="LINE-48" data-name="LINE">
+        <line class="cls-1" x1="742.92" y1="127.82" x2="743.06" y2="127.82"/>
+      </g>
+      <g id="LINE-49" data-name="LINE">
+        <line class="cls-1" x1="735.28" y1="127.82" x2="735.15" y2="127.82"/>
+      </g>
+      <g id="ARC-7" data-name="ARC">
+        <path class="cls-1" d="M735.28,127.82s.05-.02.05-.04"/>
+      </g>
+      <g id="ARC-8" data-name="ARC">
+        <path class="cls-1" d="M734.88,127.78s.02.04.04.04"/>
+      </g>
+      <g id="LINE-50" data-name="LINE">
+        <line class="cls-1" x1="735.33" y1="126.53" x2="735.33" y2="127.78"/>
+      </g>
+      <g id="ARC-9" data-name="ARC">
+        <path class="cls-1" d="M735.06,128.09s.04.09.09.09"/>
+      </g>
+      <g id="LINE-51" data-name="LINE">
+        <line class="cls-1" x1="735.06" y1="127.82" x2="734.92" y2="127.82"/>
+      </g>
+      <g id="LINE-52" data-name="LINE">
+        <line class="cls-1" x1="734.88" y1="126.53" x2="734.88" y2="127.78"/>
+      </g>
+      <g id="LINE-53" data-name="LINE">
+        <line class="cls-1" x1="735.28" y1="126.48" x2="734.92" y2="126.48"/>
+      </g>
+      <g id="ARC-10" data-name="ARC">
+        <path class="cls-1" d="M734.92,126.48s-.04.02-.04.05"/>
+      </g>
+      <g id="ARC-11" data-name="ARC">
+        <path class="cls-1" d="M735.33,126.53s-.02-.05-.05-.05"/>
+      </g>
+      <g id="LINE-54" data-name="LINE">
+        <line class="cls-1" x1="735.15" y1="127.06" x2="735.06" y2="127.06"/>
+      </g>
+      <g id="ARC-12" data-name="ARC">
+        <path class="cls-1" d="M735.15,127.86s.04.09.09.09"/>
+      </g>
+      <g id="LINE-55" data-name="LINE">
+        <line class="cls-1" x1="735.15" y1="127.06" x2="735.15" y2="127.86"/>
+      </g>
+      <g id="LINE-56" data-name="LINE">
+        <line class="cls-1" x1="735.06" y1="127.06" x2="735.06" y2="128.09"/>
+      </g>
+      <g id="LWPOLYLINE-95" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="734.04 136.96 734.04 117.78 743.85 117.78 743.85 136.96"/>
+      </g>
+      <g id="LWPOLYLINE-96" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="734.4 136.96 734.4 118.14 743.5 118.14 743.5 136.96"/>
+      </g>
+      <g id="LWPOLYLINE-97" data-name="LWPOLYLINE">
+        <polyline class="cls-1" points="743.5 118.14 734.4 127.55 743.5 136.96"/>
+      </g>
+      <g id="LINE-57" data-name="LINE">
+        <line class="cls-1" x1="109.85" y1="136.96" x2="109.85" y2="117.78"/>
+      </g>
+      <g id="LINE-58" data-name="LINE">
+        <line class="cls-1" x1="109.85" y1="117.78" x2="118.95" y2="117.78"/>
+      </g>
+      <g id="LINE-59" data-name="LINE">
+        <line class="cls-1" x1="110.74" y1="136.96" x2="110.74" y2="118.85"/>
+      </g>
+      <g id="LINE-60" data-name="LINE">
+        <line class="cls-1" x1="118.05" y1="136.96" x2="118.05" y2="126.74"/>
+      </g>
+      <g id="LINE-61" data-name="LINE">
+        <line class="cls-1" x1="110.74" y1="118.85" x2="118.05" y2="118.85"/>
+      </g>
+      <g id="LINE-62" data-name="LINE">
+        <line class="cls-1" x1="118.95" y1="117.78" x2="118.95" y2="136.96"/>
+      </g>
+      <g id="CIRCLE">
+        <circle class="cls-1" cx="117.76" cy="128.74" r=".22"/>
+      </g>
+      <g id="LINE-63" data-name="LINE">
+        <line class="cls-1" x1="117.67" y1="128.65" x2="117.67" y2="128.83"/>
+      </g>
+      <g id="LINE-64" data-name="LINE">
+        <line class="cls-1" x1="117.85" y1="128.65" x2="117.85" y2="128.83"/>
+      </g>
+      <g id="LINE-65" data-name="LINE">
+        <line class="cls-1" x1="117.8" y1="128.87" x2="117.71" y2="128.87"/>
+      </g>
+      <g id="ARC-13" data-name="ARC">
+        <path class="cls-1" d="M117.8,128.87s.05-.02.05-.04"/>
+      </g>
+      <g id="ARC-14" data-name="ARC">
+        <path class="cls-1" d="M117.67,128.83s.02.04.04.04"/>
+      </g>
+      <g id="LINE-66" data-name="LINE">
+        <line class="cls-1" x1="117.8" y1="128.6" x2="117.71" y2="128.6"/>
+      </g>
+      <g id="ARC-15" data-name="ARC">
+        <path class="cls-1" d="M117.85,128.65s-.02-.05-.05-.05"/>
+      </g>
+      <g id="ARC-16" data-name="ARC">
+        <path class="cls-1" d="M117.71,128.6s-.04.02-.04.05"/>
+      </g>
+      <g id="LINE-67" data-name="LINE">
+        <line class="cls-1" x1="118.05" y1="136.96" x2="110.74" y2="136.96"/>
+      </g>
+      <g id="LINE-68" data-name="LINE">
+        <line class="cls-1" x1="118.05" y1="126.74" x2="118.05" y2="118.85"/>
+      </g>
+      <g id="LWPOLYLINE-98" data-name="LWPOLYLINE">
+        <path class="cls-1" d="M117.85,127.32v.97s-.02.05-.05.05h-.09s-.04-.02-.04-.05v-.97s0,0,0,0h.08s0,0,0,0c0,0,0,0,.01,0h.08S117.85,127.31,117.85,127.32Z"/>
+      </g>
+      <g id="LWPOLYLINE-99" data-name="LWPOLYLINE">
+        <path class="cls-1" d="M118.01,126.74s.04-.02.04-.04v-.49s-.02-.05-.04-.05h-.98s0,0,0,0v.58s0,0,0,0H118.01Z"/>
+      </g>
+      <g id="LWPOLYLINE-100" data-name="LWPOLYLINE">
+        <circle class="cls-1" cx="117.61" cy="126.63" r=".04"/>
+      </g>
+      <g id="HATCH-5" data-name="HATCH">
+        <rect class="cls-1" x="494.12" y="101.28" width="185.33" height="35.68"/>
+        <path class="cls-1" d="M494.12,104.37l3.08-3.09M494.12,107.57l6.29-6.29M494.12,110.78l9.49-9.5M494.12,113.98l12.69-12.7M494.12,117.18l15.9-15.9M494.12,120.39l19.1-19.11M494.12,123.59l22.31-22.31M494.12,126.8l25.51-25.52M494.12,130l28.72-28.72M494.12,133.21l31.92-31.93M494.12,136.41l35.13-35.13M496.77,136.96l35.68-35.68M499.97,136.96l35.69-35.68M503.18,136.96l35.68-35.68M506.38,136.96l35.68-35.68M509.59,136.96l35.68-35.68M512.79,136.96l35.68-35.68M515.99,136.96l35.69-35.68M519.2,136.96l35.68-35.68M522.4,136.96l35.69-35.68M525.61,136.96l35.68-35.68M528.81,136.96l35.69-35.68M532.02,136.96l35.68-35.68M535.22,136.96l35.69-35.68M538.43,136.96l35.68-35.68M541.63,136.96l35.68-35.68M544.83,136.96l35.69-35.68M548.04,136.96l35.68-35.68M551.24,136.96l35.69-35.68M554.45,136.96l35.68-35.68M557.65,136.96l35.69-35.68M560.86,136.96l35.68-35.68M564.06,136.96l35.69-35.68M567.27,136.96l35.68-35.68M570.47,136.96l35.68-35.68M573.68,136.96l35.68-35.68M576.88,136.96l35.68-35.68M580.08,136.96l35.69-35.68M583.29,136.96l35.68-35.68M586.49,136.96l35.69-35.68M589.7,136.96l35.68-35.68M592.9,136.96l35.69-35.68M596.11,136.96l35.68-35.68M599.31,136.96l35.69-35.68M602.52,136.96l35.68-35.68M605.72,136.96l35.68-35.68M608.92,136.96l35.69-35.68M612.13,136.96l35.68-35.68M615.33,136.96l35.69-35.68M618.54,136.96l35.68-35.68M621.74,136.96l35.69-35.68M624.95,136.96l35.68-35.68M628.15,136.96l35.69-35.68M631.36,136.96l35.68-35.68M634.56,136.96l35.68-35.68M637.77,136.96l35.68-35.68M640.97,136.96l35.68-35.68M644.17,136.96l35.27-35.26M647.38,136.96l32.06-32.06M650.58,136.96l28.86-28.85M653.79,136.96l25.65-25.65M656.99,136.96l22.45-22.44M660.2,136.96l19.24-19.24M663.4,136.96l16.04-16.04M666.61,136.96l12.83-12.83M669.81,136.96l9.63-9.63M673.01,136.96l6.43-6.42M676.22,136.96l3.22-3.22M679.42,136.96l.02-.01M494.14,136.96l-.02-.02M497.34,136.96l-3.22-3.22M500.55,136.96l-6.43-6.43M503.75,136.96l-9.63-9.63M506.96,136.96l-12.84-12.84M510.16,136.96l-16.04-16.04M513.37,136.96l-19.25-19.25M516.57,136.96l-22.45-22.45M519.78,136.96l-25.66-25.66M522.98,136.96l-28.86-28.86M526.18,136.96l-32.06-32.07M529.39,136.96l-35.27-35.27M532.59,136.96l-35.68-35.68M535.8,136.96l-35.69-35.68M539,136.96l-35.68-35.68M542.21,136.96l-35.69-35.68M545.41,136.96l-35.68-35.68M548.62,136.96l-35.69-35.68M551.82,136.96l-35.68-35.68M555.02,136.96l-35.68-35.68M558.23,136.96l-35.68-35.68M561.43,136.96l-35.68-35.68M564.64,136.96l-35.69-35.68M567.84,136.96l-35.68-35.68M571.05,136.96l-35.69-35.68M574.25,136.96l-35.68-35.68M577.46,136.96l-35.69-35.68M580.66,136.96l-35.68-35.68M583.87,136.96l-35.69-35.68M587.07,136.96l-35.68-35.68M590.27,136.96l-35.68-35.68M593.48,136.96l-35.68-35.68M596.68,136.96l-35.68-35.68M599.89,136.96l-35.69-35.68M603.09,136.96l-35.68-35.68M606.3,136.96l-35.69-35.68M609.5,136.96l-35.68-35.68M612.71,136.96l-35.69-35.68M615.91,136.96l-35.68-35.68M619.12,136.96l-35.69-35.68M622.32,136.96l-35.68-35.68M625.52,136.96l-35.68-35.68M628.73,136.96l-35.69-35.68M631.93,136.96l-35.68-35.68M635.14,136.96l-35.69-35.68M638.34,136.96l-35.68-35.68M641.55,136.96l-35.69-35.68M644.75,136.96l-35.68-35.68M647.96,136.96l-35.69-35.68M651.16,136.96l-35.68-35.68M654.36,136.96l-35.68-35.68M657.57,136.96l-35.68-35.68M660.77,136.96l-35.68-35.68M663.98,136.96l-35.69-35.68M667.18,136.96l-35.68-35.68M670.39,136.96l-35.69-35.68M673.59,136.96l-35.68-35.68M676.8,136.96l-35.69-35.68M679.44,136.4l-35.12-35.12M679.44,133.2l-31.92-31.92M679.44,130l-28.71-28.72M679.44,126.79l-25.51-25.51M679.44,123.59l-22.31-22.31M679.44,120.38l-19.1-19.1M679.44,117.18l-15.9-15.9M679.44,113.97l-12.69-12.69M679.44,110.77l-9.49-9.49M679.44,107.56l-6.28-6.28M679.44,104.36l-3.08-3.08"/>
+      </g>
+      <g id="LWPOLYLINE-101" data-name="LWPOLYLINE">
+        <rect class="cls-1" x="40" y="81.66" width="232.65" height="1.78"/>
+      </g>
+      <g id="LWPOLYLINE-102" data-name="LWPOLYLINE">
+        <line class="cls-1" x1=".25" y1="136.96" x2="752.25" y2="136.96"/>
+      </g>
+      <g id="LINE-69" data-name="LINE">
+        <line class="cls-1" x1="215.2" y1="115.78" x2="215.2" y2="106.86"/>
+      </g>
+      <g id="LINE-70" data-name="LINE">
+        <line class="cls-1" x1="215.92" y1="115.78" x2="215.92" y2="106.86"/>
+      </g>
+      <g id="HATCH-6" data-name="HATCH">
+        <rect class="cls-1" x="40" y="28.57" width="232.65" height="53.08"/>
+        <path class="cls-1" d="M41.22,81.66V28.57M42.63,81.66V28.57M44.05,81.66V28.57M45.47,81.66V28.57M46.88,81.66V28.57M48.3,81.66V28.57M49.71,81.66V28.57M51.13,81.66V28.57M52.55,81.66V28.57M53.96,81.66V28.57M55.38,81.66V28.57M56.79,81.66V28.57M58.21,81.66V28.57M59.63,81.66V28.57M61.04,81.66V28.57M62.46,81.66V28.57M63.88,81.66V28.57M65.29,81.66V28.57M66.71,81.66V28.57M68.12,81.66V28.57M69.54,81.66V28.57M70.96,81.66V28.57M72.37,81.66V28.57M73.79,81.66V28.57M75.21,81.66V28.57M76.62,81.66V28.57M78.04,81.66V28.57M79.45,81.66V28.57M80.87,81.66V28.57M82.29,81.66V28.57M83.7,81.66V28.57M85.12,81.66V28.57M86.54,81.66V28.57M87.95,81.66V28.57M89.37,81.66V28.57M90.78,81.66V28.57M92.2,81.66V28.57M93.62,81.66V28.57M95.03,81.66V28.57M96.45,81.66V28.57M97.86,81.66V28.57M99.28,81.66V28.57M100.7,81.66V28.57M102.11,81.66V28.57M103.53,81.66V28.57M104.95,81.66V28.57M106.36,81.66V28.57M107.78,81.66V28.57M109.19,81.66V28.57M110.61,81.66V28.57M112.03,81.66V28.57M113.44,81.66V28.57M114.86,81.66V28.57M116.28,81.66V28.57M117.69,81.66V28.57M119.11,81.66V28.57M120.52,81.66V28.57M121.94,81.66V28.57M123.36,81.66V28.57M124.77,81.66V28.57M126.19,81.66V28.57M127.6,81.66V28.57M129.02,81.66V28.57M130.44,81.66V28.57M131.85,81.66V28.57M133.27,81.66V28.57M134.69,81.66V28.57M136.1,81.66V28.57M137.52,81.66V28.57M138.93,81.66V28.57M140.35,81.66V28.57M141.77,81.66V28.57M143.18,81.66V28.57M144.6,81.66V28.57M146.02,81.66V28.57M147.43,81.66V28.57M148.85,81.66V28.57M150.26,81.66V28.57M151.68,81.66V28.57M153.1,81.66V28.57M154.51,81.66V28.57M155.93,81.66V28.57M157.35,81.66V28.57M158.76,81.66V28.57M160.18,81.66V28.57M161.59,81.66V28.57M163.01,81.66V28.57M164.43,81.66V28.57M165.84,81.66V28.57M167.26,81.66V28.57M168.67,81.66V28.57M170.09,81.66V28.57M171.51,81.66V28.57M172.92,81.66V28.57M174.34,81.66V28.57M175.76,81.66V28.57M177.17,81.66V28.57M178.59,81.66V28.57M180,81.66V28.57M181.42,81.66V28.57M182.84,81.66V28.57M184.25,81.66V28.57M185.67,81.66V28.57M187.09,81.66V28.57M188.5,81.66V28.57M189.92,81.66V28.57M191.33,81.66V28.57M192.75,81.66V28.57M194.17,81.66V28.57M195.58,81.66V28.57M197,81.66V28.57M198.42,81.66V28.57M199.83,81.66V28.57M201.25,81.66V28.57M202.66,81.66V28.57M204.08,81.66V28.57M205.5,81.66V28.57M206.91,81.66V28.57M208.33,81.66V28.57M209.74,81.66V28.57M211.16,81.66V28.57M212.58,81.66V28.57M213.99,81.66V28.57M215.41,81.66V28.57M216.83,81.66V28.57M218.24,81.66V28.57M219.66,81.66V28.57M221.07,81.66V28.57M222.49,81.66V28.57M223.91,81.66V28.57M225.32,81.66V28.57M226.74,81.66V28.57M228.16,81.66V28.57M229.57,81.66V28.57M230.99,81.66V28.57M232.4,81.66V28.57M233.82,81.66V28.57M235.24,81.66V28.57M236.65,81.66V28.57M238.07,81.66V28.57M239.49,81.66V28.57M240.9,81.66V28.57M242.32,81.66V28.57M243.73,81.66V28.57M245.15,81.66V28.57M246.57,81.66V28.57M247.98,81.66V28.57M249.4,81.66V28.57M250.81,81.66V28.57M252.23,81.66V28.57M253.65,81.66V28.57M255.06,81.66V28.57M256.48,81.66V28.57M257.9,81.66V28.57M259.31,81.66V28.57M260.73,81.66V28.57M262.14,81.66V28.57M263.56,81.66V28.57M264.98,81.66V28.57M266.39,81.66V28.57M267.81,81.66V28.57M269.23,81.66V28.57M270.64,81.66V28.57M272.06,81.66V28.57"/>
+      </g>
+      <g id="HATCH-7" data-name="HATCH">
+        <rect class="cls-1" x="40" y="81.66" width="232.65" height="1.78"/>
+      </g>
+      <g id="DIMENSION">
+        <g id="LINE-71" data-name="LINE">
+          <line class="cls-1" x1="637.71" y1="1.37" x2="637.6" y2="1.37"/>
+        </g>
+        <g id="LINE-72" data-name="LINE">
+          <line class="cls-1" x1="641.48" y1="136.96" x2="637.6" y2="136.96"/>
+        </g>
+        <g id="LINE-73" data-name="LINE">
+          <line class="cls-1" x1="638.72" y1=".25" x2="638.72" y2="138.08"/>
+        </g>
+      </g>
+      <g id="HATCH-8" data-name="HATCH">
+        <polygon class="cls-3" points="146.35 112.42 146.35 112.42 146.35 112.24 146.31 112.24 146.31 112.42 146.35 112.42 146.35 112.42"/>
+      </g>
+      <g id="HATCH-9" data-name="HATCH">
+        <polygon class="cls-3" points="146.27 112.42 146.31 112.42 146.31 112.24 146.27 112.24 146.27 112.42 146.27 112.42 146.27 112.42"/>
+      </g>
+      <g id="HATCH-10" data-name="HATCH">
+        <polygon class="cls-3" points="160.45 112.42 160.45 112.42 160.45 112.24 160.41 112.24 160.41 112.42 160.45 112.42 160.45 112.42"/>
+      </g>
+      <g id="HATCH-11" data-name="HATCH">
+        <polygon class="cls-3" points="160.36 112.42 160.41 112.42 160.41 112.24 160.36 112.24 160.36 112.39 160.36 112.42"/>
+      </g>
+      <g id="HATCH-12" data-name="HATCH">
+        <polygon class="cls-3" points="153.4 112.42 153.4 112.42 153.4 112.24 153.36 112.24 153.36 112.42 153.4 112.42 153.4 112.42"/>
+      </g>
+      <g id="HATCH-13" data-name="HATCH">
+        <polygon class="cls-3" points="153.31 112.42 153.36 112.42 153.36 112.24 153.31 112.24 153.31 112.39 153.31 112.42"/>
+      </g>
+      <g id="LINE-74" data-name="LINE">
+        <line class="cls-1" x1="146.35" y1="112.42" x2="146.35" y2="112.24"/>
+      </g>
+      <g id="LINE-75" data-name="LINE">
+        <line class="cls-1" x1="146.27" y1="112.24" x2="146.27" y2="112.42"/>
+      </g>
+      <g id="LINE-76" data-name="LINE">
+        <line class="cls-1" x1="146.35" y1="112.24" x2="146.31" y2="112.24"/>
+      </g>
+      <g id="LINE-77" data-name="LINE">
+        <line class="cls-1" x1="146.31" y1="112.24" x2="146.27" y2="112.24"/>
+      </g>
+      <g id="LINE-78" data-name="LINE">
+        <line class="cls-1" x1="160.45" y1="112.42" x2="160.45" y2="112.24"/>
+      </g>
+      <g id="LINE-79" data-name="LINE">
+        <line class="cls-1" x1="160.36" y1="112.24" x2="160.36" y2="112.42"/>
+      </g>
+      <g id="LINE-80" data-name="LINE">
+        <line class="cls-1" x1="160.45" y1="112.24" x2="160.41" y2="112.24"/>
+      </g>
+      <g id="LINE-81" data-name="LINE">
+        <line class="cls-1" x1="160.41" y1="112.24" x2="160.36" y2="112.24"/>
+      </g>
+      <g id="LINE-82" data-name="LINE">
+        <line class="cls-1" x1="146.32" y1="112.24" x2="146.32" y2="107.12"/>
+      </g>
+      <g id="LINE-83" data-name="LINE">
+        <line class="cls-1" x1="146.3" y1="107.12" x2="146.3" y2="112.24"/>
+      </g>
+      <g id="LINE-84" data-name="LINE">
+        <line class="cls-1" x1="160.42" y1="112.24" x2="160.42" y2="107.12"/>
+      </g>
+      <g id="LINE-85" data-name="LINE">
+        <line class="cls-1" x1="160.39" y1="107.12" x2="160.39" y2="112.24"/>
+      </g>
+      <g id="HATCH-14" data-name="HATCH">
+        <polygon class="cls-1" points="145.69 113.76 161.03 113.76 161.03 112.42 145.69 112.42 145.69 113.06 145.69 113.76"/>
+        <path class="cls-1" d="M146.34,113.76v-1.34M147.01,113.76v-1.34M147.68,113.76v-1.34M148.35,113.76v-1.34M149.02,113.76v-1.34M149.69,113.76v-1.34M150.35,113.76v-1.34M151.02,113.76v-1.34M151.69,113.76v-1.34M152.36,113.76v-1.34M153.03,113.76v-1.34M153.7,113.76v-1.34M154.37,113.76v-1.34M155.04,113.76v-1.34M155.71,113.76v-1.34M156.38,113.76v-1.34M157.05,113.76v-1.34M157.71,113.76v-1.34M158.38,113.76v-1.34M159.05,113.76v-1.34M159.72,113.76v-1.34M160.39,113.76v-1.34"/>
+      </g>
+      <g id="LINE-86" data-name="LINE">
+        <line class="cls-1" x1="145.69" y1="112.42" x2="161.03" y2="112.42"/>
+      </g>
+      <g id="LINE-87" data-name="LINE">
+        <line class="cls-1" x1="161.03" y1="113.76" x2="145.69" y2="113.76"/>
+      </g>
+      <g id="LINE-88" data-name="LINE">
+        <line class="cls-1" x1="145.69" y1="113.76" x2="145.69" y2="112.42"/>
+      </g>
+      <g id="LINE-89" data-name="LINE">
+        <line class="cls-1" x1="161.03" y1="113.76" x2="161.03" y2="112.42"/>
+      </g>
+      <g id="LINE-90" data-name="LINE">
+        <line class="cls-1" x1="153.4" y1="112.42" x2="153.4" y2="112.24"/>
+      </g>
+      <g id="LINE-91" data-name="LINE">
+        <line class="cls-1" x1="153.31" y1="112.24" x2="153.31" y2="112.42"/>
+      </g>
+      <g id="LINE-92" data-name="LINE">
+        <line class="cls-1" x1="153.4" y1="112.24" x2="153.36" y2="112.24"/>
+      </g>
+      <g id="LINE-93" data-name="LINE">
+        <line class="cls-1" x1="153.36" y1="112.24" x2="153.31" y2="112.24"/>
+      </g>
+      <g id="LINE-94" data-name="LINE">
+        <line class="cls-1" x1="153.37" y1="112.24" x2="153.37" y2="107.12"/>
+      </g>
+      <g id="LINE-95" data-name="LINE">
+        <line class="cls-1" x1="153.34" y1="107.12" x2="153.34" y2="112.24"/>
+      </g>
+      <g id="HATCH-15" data-name="HATCH">
+        <polygon class="cls-3" points="163.7 112.42 163.71 112.42 163.7 112.24 163.66 112.24 163.66 112.42 163.7 112.42 163.7 112.42"/>
+      </g>
+      <g id="HATCH-16" data-name="HATCH">
+        <polygon class="cls-3" points="163.63 112.42 163.66 112.42 163.66 112.24 163.62 112.24 163.62 112.42 163.62 112.42 163.63 112.42"/>
+      </g>
+      <g id="HATCH-17" data-name="HATCH">
+        <polygon class="cls-3" points="177.8 112.42 177.8 112.42 177.8 112.24 177.76 112.24 177.76 112.42 177.8 112.42 177.8 112.42"/>
+      </g>
+      <g id="HATCH-18" data-name="HATCH">
+        <polygon class="cls-3" points="177.71 112.42 177.76 112.42 177.76 112.24 177.71 112.24 177.71 112.39 177.71 112.42"/>
+      </g>
+      <g id="HATCH-19" data-name="HATCH">
+        <polygon class="cls-3" points="170.75 112.42 170.75 112.42 170.75 112.24 170.71 112.24 170.71 112.42 170.75 112.42 170.75 112.42"/>
+      </g>
+      <g id="HATCH-20" data-name="HATCH">
+        <polygon class="cls-3" points="170.66 112.42 170.71 112.42 170.71 112.24 170.66 112.24 170.66 112.39 170.66 112.42"/>
+      </g>
+      <g id="LINE-96" data-name="LINE">
+        <line class="cls-1" x1="163.71" y1="112.42" x2="163.71" y2="112.24"/>
+      </g>
+      <g id="LINE-97" data-name="LINE">
+        <line class="cls-1" x1="163.62" y1="112.24" x2="163.62" y2="112.42"/>
+      </g>
+      <g id="LINE-98" data-name="LINE">
+        <line class="cls-1" x1="163.71" y1="112.24" x2="163.66" y2="112.24"/>
+      </g>
+      <g id="LINE-99" data-name="LINE">
+        <line class="cls-1" x1="163.66" y1="112.24" x2="163.62" y2="112.24"/>
+      </g>
+      <g id="LINE-100" data-name="LINE">
+        <line class="cls-1" x1="177.8" y1="112.42" x2="177.8" y2="112.24"/>
+      </g>
+      <g id="LINE-101" data-name="LINE">
+        <line class="cls-1" x1="177.71" y1="112.24" x2="177.71" y2="112.42"/>
+      </g>
+      <g id="LINE-102" data-name="LINE">
+        <line class="cls-1" x1="177.8" y1="112.24" x2="177.76" y2="112.24"/>
+      </g>
+      <g id="LINE-103" data-name="LINE">
+        <line class="cls-1" x1="177.76" y1="112.24" x2="177.71" y2="112.24"/>
+      </g>
+      <g id="LINE-104" data-name="LINE">
+        <line class="cls-1" x1="163.68" y1="112.24" x2="163.68" y2="107.12"/>
+      </g>
+      <g id="LINE-105" data-name="LINE">
+        <line class="cls-1" x1="163.65" y1="107.12" x2="163.65" y2="112.24"/>
+      </g>
+      <g id="LINE-106" data-name="LINE">
+        <line class="cls-1" x1="177.77" y1="112.24" x2="177.77" y2="107.12"/>
+      </g>
+      <g id="LINE-107" data-name="LINE">
+        <line class="cls-1" x1="177.74" y1="107.12" x2="177.74" y2="112.24"/>
+      </g>
+      <g id="HATCH-21" data-name="HATCH">
+        <polygon class="cls-1" points="163.04 113.76 178.38 113.76 178.38 112.42 163.04 112.42 163.04 113.06 163.04 113.76"/>
+        <path class="cls-1" d="M163.69,113.76v-1.34M164.36,113.76v-1.34M165.03,113.76v-1.34M165.7,113.76v-1.34M166.37,113.76v-1.34M167.04,113.76v-1.34M167.71,113.76v-1.34M168.38,113.76v-1.34M169.04,113.76v-1.34M169.71,113.76v-1.34M170.38,113.76v-1.34M171.05,113.76v-1.34M171.72,113.76v-1.34M172.39,113.76v-1.34M173.06,113.76v-1.34M173.73,113.76v-1.34M174.4,113.76v-1.34M175.07,113.76v-1.34M175.74,113.76v-1.34M176.4,113.76v-1.34M177.07,113.76v-1.34M177.74,113.76v-1.34"/>
+      </g>
+      <g id="LINE-108" data-name="LINE">
+        <line class="cls-1" x1="163.04" y1="112.42" x2="178.38" y2="112.42"/>
+      </g>
+      <g id="LINE-109" data-name="LINE">
+        <line class="cls-1" x1="178.38" y1="113.76" x2="163.04" y2="113.76"/>
+      </g>
+      <g id="LINE-110" data-name="LINE">
+        <line class="cls-1" x1="163.04" y1="113.76" x2="163.04" y2="112.42"/>
+      </g>
+      <g id="LINE-111" data-name="LINE">
+        <line class="cls-1" x1="178.38" y1="113.76" x2="178.38" y2="112.42"/>
+      </g>
+      <g id="LINE-112" data-name="LINE">
+        <line class="cls-1" x1="170.75" y1="112.42" x2="170.75" y2="112.24"/>
+      </g>
+      <g id="LINE-113" data-name="LINE">
+        <line class="cls-1" x1="170.66" y1="112.24" x2="170.66" y2="112.42"/>
+      </g>
+      <g id="LINE-114" data-name="LINE">
+        <line class="cls-1" x1="170.75" y1="112.24" x2="170.71" y2="112.24"/>
+      </g>
+      <g id="LINE-115" data-name="LINE">
+        <line class="cls-1" x1="170.71" y1="112.24" x2="170.66" y2="112.24"/>
+      </g>
+      <g id="LINE-116" data-name="LINE">
+        <line class="cls-1" x1="170.72" y1="112.24" x2="170.72" y2="107.12"/>
+      </g>
+      <g id="LINE-117" data-name="LINE">
+        <line class="cls-1" x1="170.7" y1="107.12" x2="170.7" y2="112.24"/>
+      </g>
+      <g id="HATCH-22" data-name="HATCH">
+        <polygon class="cls-3" points="199.88 112.42 199.88 112.42 199.88 112.24 199.84 112.24 199.84 112.42 199.88 112.42 199.88 112.42"/>
+      </g>
+      <g id="HATCH-23" data-name="HATCH">
+        <polygon class="cls-3" points="199.8 112.42 199.84 112.42 199.84 112.24 199.79 112.24 199.79 112.42 199.8 112.42 199.8 112.42"/>
+      </g>
+      <g id="HATCH-24" data-name="HATCH">
+        <polygon class="cls-3" points="213.98 112.42 213.98 112.42 213.98 112.24 213.93 112.24 213.93 112.42 213.98 112.42 213.98 112.42"/>
+      </g>
+      <g id="HATCH-25" data-name="HATCH">
+        <polygon class="cls-3" points="213.89 112.42 213.93 112.42 213.93 112.24 213.89 112.24 213.89 112.39 213.89 112.42"/>
+      </g>
+      <g id="HATCH-26" data-name="HATCH">
+        <polygon class="cls-3" points="206.93 112.42 206.93 112.42 206.93 112.24 206.89 112.24 206.89 112.42 206.93 112.42 206.93 112.42"/>
+      </g>
+      <g id="HATCH-27" data-name="HATCH">
+        <polygon class="cls-3" points="206.84 112.42 206.89 112.42 206.89 112.24 206.84 112.24 206.84 112.39 206.84 112.42"/>
+      </g>
+      <g id="LINE-118" data-name="LINE">
+        <line class="cls-1" x1="199.88" y1="112.42" x2="199.88" y2="112.24"/>
+      </g>
+      <g id="LINE-119" data-name="LINE">
+        <line class="cls-1" x1="199.79" y1="112.24" x2="199.79" y2="112.42"/>
+      </g>
+      <g id="LINE-120" data-name="LINE">
+        <line class="cls-1" x1="199.88" y1="112.24" x2="199.84" y2="112.24"/>
+      </g>
+      <g id="LINE-121" data-name="LINE">
+        <line class="cls-1" x1="199.84" y1="112.24" x2="199.79" y2="112.24"/>
+      </g>
+      <g id="LINE-122" data-name="LINE">
+        <line class="cls-1" x1="213.98" y1="112.42" x2="213.98" y2="112.24"/>
+      </g>
+      <g id="LINE-123" data-name="LINE">
+        <line class="cls-1" x1="213.89" y1="112.24" x2="213.89" y2="112.42"/>
+      </g>
+      <g id="LINE-124" data-name="LINE">
+        <line class="cls-1" x1="213.98" y1="112.24" x2="213.93" y2="112.24"/>
+      </g>
+      <g id="LINE-125" data-name="LINE">
+        <line class="cls-1" x1="213.93" y1="112.24" x2="213.89" y2="112.24"/>
+      </g>
+      <g id="LINE-126" data-name="LINE">
+        <line class="cls-1" x1="199.85" y1="112.24" x2="199.85" y2="107.12"/>
+      </g>
+      <g id="LINE-127" data-name="LINE">
+        <line class="cls-1" x1="199.82" y1="107.12" x2="199.82" y2="112.24"/>
+      </g>
+      <g id="LINE-128" data-name="LINE">
+        <line class="cls-1" x1="213.95" y1="112.24" x2="213.95" y2="107.12"/>
+      </g>
+      <g id="LINE-129" data-name="LINE">
+        <line class="cls-1" x1="213.92" y1="107.12" x2="213.92" y2="112.24"/>
+      </g>
+      <g id="HATCH-28" data-name="HATCH">
+        <polygon class="cls-1" points="199.21 113.76 214.56 113.76 214.56 112.42 199.21 112.42 199.21 113.06 199.21 113.76"/>
+        <path class="cls-1" d="M199.87,113.76v-1.34M200.54,113.76v-1.34M201.21,113.76v-1.34M201.88,113.76v-1.34M202.54,113.76v-1.34M203.21,113.76v-1.34M203.88,113.76v-1.34M204.55,113.76v-1.34M205.22,113.76v-1.34M205.89,113.76v-1.34M206.56,113.76v-1.34M207.23,113.76v-1.34M207.9,113.76v-1.34M208.57,113.76v-1.34M209.23,113.76v-1.34M209.9,113.76v-1.34M210.57,113.76v-1.34M211.24,113.76v-1.34M211.91,113.76v-1.34M212.58,113.76v-1.34M213.25,113.76v-1.34M213.92,113.76v-1.34"/>
+      </g>
+      <g id="LINE-130" data-name="LINE">
+        <line class="cls-1" x1="199.21" y1="112.42" x2="214.56" y2="112.42"/>
+      </g>
+      <g id="LINE-131" data-name="LINE">
+        <line class="cls-1" x1="214.56" y1="113.76" x2="199.21" y2="113.76"/>
+      </g>
+      <g id="LINE-132" data-name="LINE">
+        <line class="cls-1" x1="199.21" y1="113.76" x2="199.21" y2="112.42"/>
+      </g>
+      <g id="LINE-133" data-name="LINE">
+        <line class="cls-1" x1="214.56" y1="113.76" x2="214.56" y2="112.42"/>
+      </g>
+      <g id="LINE-134" data-name="LINE">
+        <line class="cls-1" x1="206.93" y1="112.42" x2="206.93" y2="112.24"/>
+      </g>
+      <g id="LINE-135" data-name="LINE">
+        <line class="cls-1" x1="206.84" y1="112.24" x2="206.84" y2="112.42"/>
+      </g>
+      <g id="LINE-136" data-name="LINE">
+        <line class="cls-1" x1="206.93" y1="112.24" x2="206.89" y2="112.24"/>
+      </g>
+      <g id="LINE-137" data-name="LINE">
+        <line class="cls-1" x1="206.89" y1="112.24" x2="206.84" y2="112.24"/>
+      </g>
+      <g id="LINE-138" data-name="LINE">
+        <line class="cls-1" x1="206.9" y1="112.24" x2="206.9" y2="107.12"/>
+      </g>
+      <g id="LINE-139" data-name="LINE">
+        <line class="cls-1" x1="206.87" y1="107.12" x2="206.87" y2="112.24"/>
+      </g>
+      <g id="HATCH-29" data-name="HATCH">
+        <polygon class="cls-3" points="217.23 112.42 217.23 112.42 217.23 112.24 217.19 112.24 217.19 112.42 217.23 112.42 217.23 112.42"/>
+      </g>
+      <g id="HATCH-30" data-name="HATCH">
+        <polygon class="cls-3" points="217.15 112.42 217.19 112.42 217.19 112.24 217.14 112.24 217.15 112.42 217.15 112.42 217.15 112.42"/>
+      </g>
+      <g id="HATCH-31" data-name="HATCH">
+        <polygon class="cls-3" points="231.33 112.42 231.33 112.42 231.33 112.24 231.28 112.24 231.28 112.42 231.33 112.42 231.33 112.42"/>
+      </g>
+      <g id="HATCH-32" data-name="HATCH">
+        <polygon class="cls-3" points="231.24 112.42 231.28 112.42 231.28 112.24 231.24 112.24 231.24 112.39 231.24 112.42"/>
+      </g>
+      <g id="HATCH-33" data-name="HATCH">
+        <polygon class="cls-3" points="224.28 112.42 224.28 112.42 224.28 112.24 224.24 112.24 224.24 112.42 224.28 112.42 224.28 112.42"/>
+      </g>
+      <g id="HATCH-34" data-name="HATCH">
+        <polygon class="cls-3" points="224.19 112.42 224.24 112.42 224.24 112.24 224.19 112.24 224.19 112.39 224.19 112.42"/>
+      </g>
+      <g id="LINE-140" data-name="LINE">
+        <line class="cls-1" x1="217.23" y1="112.42" x2="217.23" y2="112.24"/>
+      </g>
+      <g id="LINE-141" data-name="LINE">
+        <line class="cls-1" x1="217.14" y1="112.24" x2="217.14" y2="112.42"/>
+      </g>
+      <g id="LINE-142" data-name="LINE">
+        <line class="cls-1" x1="217.23" y1="112.24" x2="217.19" y2="112.24"/>
+      </g>
+      <g id="LINE-143" data-name="LINE">
+        <line class="cls-1" x1="217.19" y1="112.24" x2="217.14" y2="112.24"/>
+      </g>
+      <g id="LINE-144" data-name="LINE">
+        <line class="cls-1" x1="231.33" y1="112.42" x2="231.33" y2="112.24"/>
+      </g>
+      <g id="LINE-145" data-name="LINE">
+        <line class="cls-1" x1="231.24" y1="112.24" x2="231.24" y2="112.42"/>
+      </g>
+      <g id="LINE-146" data-name="LINE">
+        <line class="cls-1" x1="231.33" y1="112.24" x2="231.28" y2="112.24"/>
+      </g>
+      <g id="LINE-147" data-name="LINE">
+        <line class="cls-1" x1="231.28" y1="112.24" x2="231.24" y2="112.24"/>
+      </g>
+      <g id="LINE-148" data-name="LINE">
+        <line class="cls-1" x1="217.2" y1="112.24" x2="217.2" y2="107.12"/>
+      </g>
+      <g id="LINE-149" data-name="LINE">
+        <line class="cls-1" x1="217.18" y1="107.12" x2="217.18" y2="112.24"/>
+      </g>
+      <g id="LINE-150" data-name="LINE">
+        <line class="cls-1" x1="231.3" y1="112.24" x2="231.3" y2="107.12"/>
+      </g>
+      <g id="LINE-151" data-name="LINE">
+        <line class="cls-1" x1="231.27" y1="107.12" x2="231.27" y2="112.24"/>
+      </g>
+      <g id="HATCH-35" data-name="HATCH">
+        <polygon class="cls-1" points="216.57 113.76 231.91 113.76 231.91 112.42 216.57 112.42 216.57 113.06 216.57 113.76"/>
+        <path class="cls-1" d="M217.22,113.76v-1.34M217.89,113.76v-1.34M218.56,113.76v-1.34M219.23,113.76v-1.34M219.9,113.76v-1.34M220.56,113.76v-1.34M221.23,113.76v-1.34M221.9,113.76v-1.34M222.57,113.76v-1.34M223.24,113.76v-1.34M223.91,113.76v-1.34M224.58,113.76v-1.34M225.25,113.76v-1.34M225.92,113.76v-1.34M226.59,113.76v-1.34M227.26,113.76v-1.34M227.92,113.76v-1.34M228.59,113.76v-1.34M229.26,113.76v-1.34M229.93,113.76v-1.34M230.6,113.76v-1.34M231.27,113.76v-1.34"/>
+      </g>
+      <g id="LINE-152" data-name="LINE">
+        <line class="cls-1" x1="216.57" y1="112.42" x2="231.91" y2="112.42"/>
+      </g>
+      <g id="LINE-153" data-name="LINE">
+        <line class="cls-1" x1="231.91" y1="113.76" x2="216.57" y2="113.76"/>
+      </g>
+      <g id="LINE-154" data-name="LINE">
+        <line class="cls-1" x1="216.57" y1="113.76" x2="216.57" y2="112.42"/>
+      </g>
+      <g id="LINE-155" data-name="LINE">
+        <line class="cls-1" x1="231.91" y1="113.76" x2="231.91" y2="112.42"/>
+      </g>
+      <g id="LINE-156" data-name="LINE">
+        <line class="cls-1" x1="224.28" y1="112.42" x2="224.28" y2="112.24"/>
+      </g>
+      <g id="LINE-157" data-name="LINE">
+        <line class="cls-1" x1="224.19" y1="112.24" x2="224.19" y2="112.42"/>
+      </g>
+      <g id="LINE-158" data-name="LINE">
+        <line class="cls-1" x1="224.28" y1="112.24" x2="224.24" y2="112.24"/>
+      </g>
+      <g id="LINE-159" data-name="LINE">
+        <line class="cls-1" x1="224.24" y1="112.24" x2="224.19" y2="112.24"/>
+      </g>
+      <g id="LINE-160" data-name="LINE">
+        <line class="cls-1" x1="224.25" y1="112.24" x2="224.25" y2="107.12"/>
+      </g>
+      <g id="LINE-161" data-name="LINE">
+        <line class="cls-1" x1="224.22" y1="107.12" x2="224.22" y2="112.24"/>
+      </g>
+    </g>
+  </g>
+</svg>

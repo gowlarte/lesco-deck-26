@@ -1,0 +1,217 @@
+/* ---------------------------------------------------------------------------
+   A ficha técnica de cada obra — prancheta assets/slide-exemplo.svg.
+
+   Todas as medidas são as do arquivo do designer, no palco de 1920 × 1080.
+   Ver o cabeçalho de ficha.js.
+   --------------------------------------------------------------------------- */
+
+.l-ficha {
+  --ficha-chao: #edf2ed;
+  --ficha-tinta: #4b534b;
+
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: var(--ficha-chao);
+  color: var(--ficha-tinta);
+  overflow: hidden;
+}
+
+.l-ficha > * { position: absolute; }
+
+/* ---- Banda escura do pé, a linha da foto ao mapa ---------------------- */
+
+.ficha__banda,
+.ficha__ligacao {
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+.ficha__banda path { fill: var(--ficha-tinta); }
+
+.ficha__ligacao { z-index: 3; }
+.ficha__ligacao line { stroke: var(--ficha-tinta); stroke-width: 1; }
+
+/* ---- Cabeça ------------------------------------------------------------ */
+
+.ficha__cabeca {
+  left: 94.5px;
+  top: 138px;
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.ficha__num {
+  width: 129.4px;               /* 223.9 − 94.5: o nome começa onde começa */
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 300;
+  font-size: 60px;
+  line-height: 86.4px;
+  position: relative;
+  top: -8.4px;                  /* baseline do número 8 px acima da do nome */
+}
+
+.ficha__nome {
+  margin: 0;
+  max-width: 660px;
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 86.4px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: pre-line;
+}
+
+/* ---- Linhas da ficha --------------------------------------------------- */
+
+.ficha__linhas {
+  left: 112.9px;
+  top: 365px;
+  width: 560px;
+}
+
+.ficha__linha {
+  display: grid;
+  grid-template-columns: 205.6px 1fr;   /* 318.5 − 112.9 */
+  align-items: center;
+  height: var(--passo, 71.1px);
+}
+
+.ficha__rotulo {
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 200;
+  font-size: 18.8px;
+  position: relative;
+  top: -6px;                    /* o rótulo assenta acima da baseline do valor */
+}
+
+.ficha__valor {
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 300;
+  font-size: 32.3px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Valor ainda não confirmado — fica visivelmente pendente. */
+.ficha__valor.is-pendente {
+  color: var(--terra, #ba7154);
+  font-style: italic;
+}
+
+/* ---- Quadros ----------------------------------------------------------- */
+
+.ficha__quadro,
+.ficha__mapa,
+.ficha__foto {
+  background: var(--ficha-chao);
+  border: 1px solid var(--ficha-tinta);
+  overflow: hidden;
+}
+
+.ficha__mapa {
+  left: 1149.5px;
+  top: 99.2px;
+  width: 633.2px;
+  height: 688px;
+  z-index: 1;
+}
+
+.ficha__brasil {
+  position: absolute;
+  width: 618.19px;
+  height: 560.25px;
+  /* left/top vêm do JS: o mapa não está centrado no quadro, está onde o
+     designer pôs. Descontamos a borda de 1 px. */
+  margin: -1px 0 0 -1px;
+}
+
+.ficha__brasil path {
+  fill: none;
+  stroke: var(--ficha-tinta);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  fill-rule: evenodd;
+}
+
+.ficha__brasil path.is-obra { fill: var(--ficha-tinta); }
+
+.ficha__foto {
+  left: 915.1px;
+  top: 182.7px;
+  width: 428.8px;
+  height: 438.6px;
+  z-index: 2;
+}
+
+.ficha__foto img,
+.ficha__perfil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ficha__sistema {
+  left: 92.7px;
+  top: 747.7px;
+  width: 528px;
+  height: 265.8px;
+}
+
+/* O vetor do sistema fica onde estava na prancheta: 54 px da borda
+   esquerda, 27 do topo, alinhado à esquerda. */
+.ficha__sistema img {
+  position: absolute;
+  inset: 26.7px 53.8px;
+  width: calc(100% - 107.6px);
+  height: calc(100% - 53.4px);
+  object-fit: contain;
+  object-position: left center;
+}
+
+.ficha__perfil {
+  top: 747.7px;
+  width: 188.7px;
+  height: 193px;
+}
+
+.ficha__perfil--1 { left: 693.3px; }
+.ficha__perfil--2 { left: 882px; border-left: 0; width: 188.7px; }
+
+/* O quadro que ainda não tem desenho mostra o nome do que falta. */
+.ficha__falta {
+  position: absolute;
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 18px;
+  text-transform: uppercase;
+  white-space: pre-line;
+}
+
+.ficha__perfil .ficha__falta { left: 20px; top: 84px; }
+.ficha__sistema .ficha__falta { left: 20px; top: 50%; transform: translateY(-50%); }
+.ficha__foto .ficha__falta { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* ---- Filete e fachada -------------------------------------------------- */
+
+.ficha__filete {
+  left: 693.3px;
+  top: 940.2px;
+  width: 440.1px;               /* até o pé da fachada, em 1133.4 */
+  height: 1px;
+  background: var(--terra, #ba7154);
+}
+
+.ficha__fachada {
+  left: 1093.45px;
+  top: 901.13px;
+  width: 756.5px;
+  height: 138.73px;
+}
