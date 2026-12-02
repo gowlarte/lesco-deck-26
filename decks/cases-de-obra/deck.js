@@ -97,6 +97,96 @@ window.DECK = {
       alt: 'Wireframes dos sistemas Lesco: brises, muxarabi, pivotantes e instalação'
     },
 
+    /* ===================================================================
+       A MARCA — antes das obras
+
+       Cinco slides vestidos com os elementos das pranchetas da identidade
+       (assets/SVG): o manifesto, a ponte entre projeto e obra, as linhas
+       do portfólio, o material e a inteligência de arquitetura e
+       engenharia. Os layouts estão em marca.js e camadas.js.
+
+       O logo continua fora: só aparece na revelação, no fim.
+       =================================================================== */
+
+    {
+      layout: 'manifesto',
+      label: 'A marca — manifesto',
+      notes: 'Primeiro slide depois da capa. Ler a frase grande devagar e não ler a coluna da direita — ela fica para quem está assistindo. O ponto: a Lesco foi pioneira em WPC no Brasil e compete por precisão, não por preço. Não falar em marca nova nem em logo: isso é o fim da live.',
+      eyebrow: 'O manifesto\nda marca',
+      title: 'Não\ncompetimos\npor preço.\nCompetimos\npor precisão.',
+      paragrafos: [
+        'Cada projeto nasce de um gesto — uma linha traçada, uma curva pensada, uma estrutura calculada para permanecer. Acreditamos que a arquitetura não deve apenas impressionar no presente, mas sustentar sua relevância no tempo.',
+        'Somos pioneiros em WPC no Brasil, o que nos coloca em uma posição de muita responsabilidade.',
+        'Responsabilidade com a forma.\nCom a durabilidade.\nCom a natureza.\nCom o futuro.',
+        'Nossa matéria é tecnologia aplicada à estética. Nossa entrega é permanência.',
+        'Não vendemos revestimentos.\nParticipamos da construção de legados.'
+      ]
+    },
+
+    {
+      layout: 'ponte',
+      label: 'A marca — ponte entre projeto e obra',
+      notes: 'As quatro bandas atravessam a tela: cada uma é uma frente que uma obra precisa juntar. A Lesco está no meio delas — conversa com o arquiteto na especificação, com a engenharia no executivo, com a construtora no cronograma, e forma quem instala. É essa ligação que as cinco obras de hoje vão mostrar.',
+      eyebrow: 'A Lesco',
+      title: 'A ponte entre\no projeto e a obra',
+      sub: 'Produto, sistema e formação de quem instala, num grupo só.',
+      frentes: [
+        { nome: 'Arquitetura', texto: 'O desenho e a especificação' },
+        { nome: 'Engenharia',  texto: 'Projeto executivo, fixação e espaçamento' },
+        { nome: 'Obra',        texto: 'Construtora e cronograma' },
+        { nome: 'Instalação',  texto: 'Parceiro homologado, formado pela Lesco' }
+      ]
+    },
+
+    {
+      layout: 'linhas',
+      label: 'A marca — as linhas do portfólio',
+      notes: 'Rápido: cinco linhas, um material só. Não entrar em perfil e cor aqui — cada obra da live mostra uma delas aplicada. Brise na Decathlon, forro e revestimento no Biotique, muxarabi e deck em Curitiba.',
+      eyebrow: 'Portfólio Lesco',
+      title: 'Cinco linhas,\num só material',
+      sub: 'Madeira ecológica em todas: o mesmo compósito, sem manutenção, com 10 anos de garantia contra desbotamento, empenamento e trincas.',
+      items: [
+        { nome: 'Brise',        texto: 'Controla sol e vista na fachada.',           src: 'img/decathlon/fachada.webp', focal: '50% 55%', alt: 'Brise de madeira ecológica na fachada da Decathlon Tietê' },
+        { nome: 'Revestimento', texto: 'Fachadas e paredes, por dentro e por fora.',  src: 'img/biotique/hall.webp',     alt: 'Hall revestido em madeira ecológica' },
+        { nome: 'Forro',        texto: 'O mesmo perfil levado para o teto.',          src: 'img/biotique/fitness.webp',  alt: 'Forro em madeira ecológica na academia do Biotique' },
+        { nome: 'Deck',         texto: 'Piso externo, em volta de piscina e jardim.', src: 'img/curitiba/deck.webp',     alt: 'Deck em madeira ecológica' },
+        { nome: 'Muxarabi',     texto: 'A trama que filtra luz e olhar.',             src: 'img/curitiba/muxarabi.webp', alt: 'Muxarabi em madeira ecológica' }
+      ]
+    },
+
+    {
+      layout: 'camadas',
+      label: 'A marca — o material em camadas',
+      notes: 'O infográfico da apresentação Decathlon. O bloco entra fechado e se abre sozinho. COMO USAR AO VIVO: apontar uma camada apaga as outras; a bolinha numerada abre o quadro com o texto. O ponto: o que o cliente vê como madeira é um perfil extrudado em camadas — a face não é pintura, é material. Fechar na barra: 55% pó de madeira, 35% HDPE, 10% aditivos.',
+      eyebrow: 'O material',
+      produto: 'Madeira ecológica Lesco',
+      svg: 'camadas-revestimento',
+      alt: 'O perfil de revestimento aberto em quatro camadas, em vista isométrica',
+      composicao: [
+        { pct: 55, nome: 'pó de madeira', cor: '#ba9e7b', texto: '#5d4f3e' },
+        { pct: 35, nome: 'HDPE',          cor: '#ba7154', texto: '#efbeaa' },
+        { pct: 10, nome: 'aditivos',      cor: '#d9d9d9', texto: '#3a3a3a' }
+      ]
+    },
+
+    {
+      layout: 'inteligencia',
+      label: 'A marca — inteligência de arquitetura e engenharia',
+      notes: 'O diferencial que já está em prática: entregar o produto com o conhecimento de como instalá-lo. O espaçamento sai do projeto executivo, não da decisão do instalador em obra — é o que faz construtoras diferentes entregarem a mesma fachada. Ponte para o sumário: as cinco obras a seguir passaram por esse caminho.',
+      eyebrow: 'Inteligência de arquitetura e engenharia',
+      title: 'O que vai para a\nobra sai pronto\ndo projeto',
+      sub: 'A execução é do parceiro homologado. O sistema, o cálculo e a formação de quem executa são da Lesco.',
+      desenho: 'img/decathlon/ficha/sistema.svg',
+      desenhoAlt: 'Desenho explodido do sistema porta-painel com os brises',
+      legenda: 'Sistema porta-painel · Lesco + ModularKit',
+      etapas: [
+        { nome: 'Especificação',         texto: 'Perfil, cor e paginação definidos junto com o arquiteto.' },
+        { nome: 'Projeto executivo',     texto: 'A engenharia fixa espaçamento e fixação antes da obra.' },
+        { nome: 'Sistema de instalação', texto: 'O painel é montado no chão e sobe com as posições marcadas.' },
+        { nome: 'Execução homologada',   texto: 'Parceiro formado pela Lesco e 10 anos de garantia.' }
+      ]
+    },
+
     {
       layout: 'sumario',
       label: 'As cinco obras',

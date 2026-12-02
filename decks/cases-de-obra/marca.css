@@ -1,0 +1,368 @@
+/* ---------------------------------------------------------------------------
+   A introdução da marca — ver o cabeçalho de marca.js.
+
+   Medidas das pranchetas da identidade, no palco de 1920 × 1080. As cores
+   são as do manual, as mesmas de identidade.css; repetidas aqui como
+   número porque cada uma tem lugar fixo na prancheta.
+   --------------------------------------------------------------------------- */
+
+.l-manifesto,
+.l-ponte,
+.l-linhas,
+.l-intel {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.l-manifesto > *,
+.l-ponte > *,
+.l-linhas > *,
+.l-intel > * { position: absolute; }
+
+.manifesto__tracos,
+.ponte__bandas {
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: visible;
+}
+
+/* O rótulo pequeno em caixa alta, comum a três dos quatro slides. */
+.ponte__eyebrow,
+.linhas__eyebrow,
+.intel__eyebrow {
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+
+.ponte__titulo,
+.linhas__titulo,
+.intel__titulo {
+  margin: 0;
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 72px;
+  letter-spacing: 0.02em;
+  white-space: pre-line;
+}
+
+/* =====================================================================
+   manifesto · Prancheta 26
+   ===================================================================== */
+
+.l-manifesto { background: #303030; color: #d8d8d8; }
+
+.manifesto__tracos path {
+  fill: none;
+  stroke: #a85968;
+  stroke-width: 1;
+}
+
+.manifesto__rotulo {
+  left: 184px;
+  top: 178px;
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 40px;
+  color: #efbeaa;
+  text-transform: uppercase;
+  white-space: pre-line;
+  max-width: 300px;
+}
+
+/* A frase grande assenta sobre as bandas, como na prancheta: a última linha
+   termina perto da banda fina de baixo. */
+.manifesto__frase {
+  left: 612px;
+  bottom: 150px;
+  margin: 0;
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 800;
+  font-size: 72px;
+  line-height: 78px;
+  color: #d8d8d8;
+  text-transform: uppercase;
+  white-space: pre-line;
+}
+
+.manifesto__texto {
+  left: 1235px;
+  top: 118px;
+  width: 400px;
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 200;
+  font-size: 21px;
+  line-height: 25px;
+  color: #d8d8d8;
+}
+
+.manifesto__texto p { margin: 0 0 25px; white-space: pre-line; }
+
+/* =====================================================================
+   ponte · elementos-tela.svg
+   ===================================================================== */
+
+.l-ponte { background: #4b534b; color: #edf2ed; }
+
+.banda--verde { fill: #d8e2d7; }
+.banda--terra { fill: #ba7154; }
+.banda--areia { fill: #d6c5b0; }
+.banda--azul  { fill: #aabbc6; }
+
+.ponte__cabeca { left: 60px; top: 78px; width: 900px; }
+.ponte__eyebrow { color: #c0c9bf; margin-bottom: 20px; }
+.ponte__titulo { color: #edf2ed; }
+
+.ponte__sub {
+  margin: 18px 0 0;
+  max-width: 760px;
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 200;
+  font-size: 22px;
+  line-height: 30px;
+  color: #d8e2d7;
+}
+
+.ponte__rotulo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ponte__nome {
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 48px;
+}
+
+.ponte__apoio {
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+
+.ponte__rotulo--verde { color: #4b534b; }
+.ponte__rotulo--terra { color: #fffbf3; }
+.ponte__rotulo--terra .ponte__apoio { color: #efdcc5; }
+
+/* A areia é baixa e a azul é fio: nas duas o nome e o apoio vão lado a
+   lado, na mesma linha de base. */
+.ponte__rotulo--areia,
+.ponte__rotulo--azul {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 28px;
+}
+
+.ponte__rotulo--areia { color: #5d4f3e; }
+.ponte__rotulo--areia .ponte__nome { font-size: 40px; }
+
+.ponte__rotulo--azul { color: #aabbc6; }
+.ponte__rotulo--azul .ponte__nome { font-size: 34px; }
+.ponte__rotulo--azul .ponte__apoio { color: #c0c9bf; }
+
+/* As bandas atravessam a tela da esquerda para a direita, uma depois da
+   outra; os rótulos entram quando elas param. */
+.slide.is-current .ponte__bandas path {
+  animation: ponte-banda 1200ms var(--ease-out, ease-out) both;
+  animation-delay: calc(250ms + var(--i) * 150ms);
+}
+
+@keyframes ponte-banda {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.slide.is-current .ponte__rotulo {
+  animation: ponte-rotulo 600ms var(--ease-out, ease-out) both;
+  animation-delay: calc(1100ms + var(--i) * 140ms);
+}
+
+@keyframes ponte-rotulo {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.is-export .ponte__bandas path,
+.is-export .ponte__rotulo { animation: none; clip-path: none; opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.is-current .ponte__bandas path,
+  .slide.is-current .ponte__rotulo { animation: none; }
+}
+
+/* =====================================================================
+   linhas · o portfólio
+   ===================================================================== */
+
+.l-linhas { background: #edf2ed; color: #4b534b; }
+
+.linhas__cabeca { left: 92px; top: 92px; }
+.linhas__eyebrow { color: #76726c; }
+
+.linhas__sub {
+  left: 1150px;
+  top: 150px;
+  width: 678px;
+  margin: 0;
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 200;
+  font-size: 24px;
+  line-height: 34px;
+}
+
+.linhas__grade {
+  left: 92px;
+  top: 340px;
+  width: 1736px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+/* A barra de cor em cima da foto é a família da paleta daquela linha. */
+.linhas__foto {
+  height: 480px;
+  border-top: 10px solid var(--cor);
+  overflow: hidden;
+  background: #d8e2d7;
+}
+
+.linhas__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.linhas__num {
+  margin-top: 26px;
+  font-family: 'Object Sans', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: var(--cor);
+}
+
+.linhas__nome {
+  margin-top: 6px;
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 46px;
+}
+
+.linhas__texto {
+  margin-top: 10px;
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 200;
+  font-size: 21px;
+  line-height: 29px;
+}
+
+/* =====================================================================
+   inteligencia · do projeto à obra
+   ===================================================================== */
+
+.l-intel { background: #edf2ed; color: #4b534b; }
+
+.intel__cabeca { left: 92px; top: 92px; width: 820px; }
+.intel__eyebrow { color: #76726c; }
+
+.intel__sub {
+  margin: 30px 0 0;
+  max-width: 720px;
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 200;
+  font-size: 24px;
+  line-height: 34px;
+}
+
+/* O quadro do desenho, em filete, como os quadros da ficha técnica. */
+.intel__desenho {
+  left: 1000px;
+  top: 99px;
+  width: 828px;
+  height: 560px;
+  margin: 0;
+  border: 1px solid #4b534b;
+}
+
+.intel__desenho img {
+  position: absolute;
+  inset: 50px 70px 70px;
+  width: calc(100% - 140px);
+  height: calc(100% - 120px);
+  object-fit: contain;
+}
+
+.intel__desenho figcaption {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  font-family: 'Neue Machina', sans-serif;
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.intel__filete {
+  left: 92px;
+  top: 800px;
+  width: 1736px;
+  height: 1px;
+  background: #ba7154;
+}
+
+.intel__etapas {
+  left: 92px;
+  top: 780px;
+  width: 1736px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+
+.intel__etapa { position: relative; padding-top: 52px; }
+
+.intel__ponto {
+  position: absolute;
+  left: 0;
+  top: 13.5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ba7154;
+}
+
+.intel__num {
+  font-family: 'Object Sans', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: #ba7154;
+}
+
+.intel__nome {
+  margin-top: 8px;
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 40px;
+}
+
+.intel__texto {
+  margin-top: 14px;
+  font-family: 'Object Sans', sans-serif;
+  font-weight: 200;
+  font-size: 21px;
+  line-height: 29px;
+}
