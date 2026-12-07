@@ -59,23 +59,6 @@ window.PORTFOLIO = {
   /* As obras. */
   obras: [
     {
-      id: "arena-handebol",
-      nome: "Arena Handebol",
-      cidade: "Rio de Janeiro",
-      uf: "RJ",
-      produto: "brise",
-      perfil: "Geração Panel",
-      cor: "Merbau",
-      observacao: "Projetada para ser desmontada e montada após o término das olimpíadas. Sistema de fixação é diferente dos tradicionais hoje vendidos. os brises eram como um perfil C fechado, e na linearidade por trás era engatado a estrutura de alumínio já vindo de fábrica.",
-      origem: "ARENA HANDEBOL - RJ - RIO DE JANEIRO - GERAÇÃO PANEL - BRISE\\IMAGENS EM ALTA",
-      pecas: [
-        { src: "img/arena-handebol/01.webp", alt: "Obra Arena Handebol, Rio de Janeiro · RJ — brise Geração Panel (1)", w: 2560, h: 1706 },
-        { src: "img/arena-handebol/02.webp", alt: "Obra Arena Handebol, Rio de Janeiro · RJ — brise Geração Panel (2)", w: 2560, h: 1706 },
-        { src: "img/arena-handebol/03.webp", alt: "Obra Arena Handebol, Rio de Janeiro · RJ — brise Geração Panel (3)", w: 2560, h: 1706 }
-      ]
-    },
-
-    {
       id: "artefacto-ck",
       nome: "Artefacto CK",
       cidade: "Itajaí",
@@ -83,7 +66,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "100×50",
       cor: "Teak",
-      observacao: "Instalado com face de 50mm, cria se uma profundidade superior a da face, dando volume para a fachada e robustez. Projetado com perfis grandes em função da altura do observador. Criado na face inferior o corte em 45 graus pra dar acabamento.",
+      observacao: "Instalado com face de 50mm, cria se uma profundidade superior a da face, dando volume para a fachada e robustez. Projetado com perfis grandes em função da altura do observador. Criado na face inferior o corte em 45 graus pra dar acabamento ao volume.",
       nota: "A pasta e quase toda registro de obra, com plataforma elevatoria em quadro",
       origem: "ARTEFACTO CK - SC - 100X50 - TEAK - BRISE",
       pecas: [
@@ -100,7 +83,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "50×25 e 40×45",
       cor: "Red Cedar e Tasmania Oak",
-      observacao: "Os brises fazem como uma segunda pele, e atuam também como revestimento em partes das áreas comuns do clube. O forro 40x45 foi instalado entre vigas no sentido longitudinal, com intenção de criar amplitude para o direcionamento das terças",
+      observacao: "Os brises atuam como pele principal da edificação. Também atuam como revestimentos em partes das áreas comuns do clube. Os forros foram instalados entre vigas no sentido longitudinal, com intenção de criar amplitude para o direcionamento das terças.",
       origem: "ARTESANO - PR - LONDRINA - 50X25 RED CEDAR E 40X45 TASMANIA OAK - BRISE",
       pecas: [
         { src: "img/artesano/01.webp", alt: "Obra Artesano, Londrina · PR — brise 50×25 e 40×45 na cor Red Cedar e Tasmania Oak (1)", w: 1280, h: 960 },
@@ -134,12 +117,29 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "75×25 e 50×25",
       cor: "Red Cedar",
-      observacao: "O espaçamento de larguras diferentes concede ao projeto uma identidade para as lojas, diferente da formatação padrão de mesma largura, e mesmo espaçamento.",
+      observacao: "O espaçamento de larguras diferentes concede ao projeto uma identidade para as lojas, diferente da formatação padrão de ripado de mesma largura, e mesmo espaçamento.",
       origem: "DECATHLON TIETÊ - SP - 75X25 E 50X25 - RED CEDAR - BRISE",
       pecas: [
         { src: "img/decathlon-tiete/01.webp", alt: "Obra Decathlon Tietê, SP — brise 75×25 e 50×25 na cor Red Cedar (1)", w: 1600, h: 1200 },
         { src: "img/decathlon-tiete/02.webp", alt: "Obra Decathlon Tietê, SP — brise 75×25 e 50×25 na cor Red Cedar (2)", w: 1440, h: 1080 },
         { src: "img/decathlon-tiete/03.webp", alt: "Obra Decathlon Tietê, SP — brise 75×25 e 50×25 na cor Red Cedar (3)", w: 1200, h: 1600 }
+      ]
+    },
+
+    {
+      id: "arena-handebol",
+      nome: "Arena Handebol",
+      cidade: "Rio de Janeiro",
+      uf: "RJ",
+      produto: "brise",
+      perfil: "Geração Panel",
+      cor: "Merbau",
+      observacao: "Projetada para ser desmontada e montada após o término das olimpíadas, após 8 anos foi reinstalada em 4 diferentes escolas no Rio de Janeiro.",
+      origem: "ARENA HANDEBOL - RJ - RIO DE JANEIRO - GERAÇÃO PANEL - BRISE\\IMAGENS EM ALTA",
+      pecas: [
+        { src: "img/arena-handebol/01.webp", alt: "Obra Arena Handebol, Rio de Janeiro · RJ — brise Geração Panel (1)", w: 2560, h: 1706 },
+        { src: "img/arena-handebol/02.webp", alt: "Obra Arena Handebol, Rio de Janeiro · RJ — brise Geração Panel (2)", w: 2560, h: 1706 },
+        { src: "img/arena-handebol/03.webp", alt: "Obra Arena Handebol, Rio de Janeiro · RJ — brise Geração Panel (3)", w: 2560, h: 1706 }
       ]
     },
 
@@ -168,7 +168,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "50×50 Classic",
       cor: "Teka",
-      observacao: "Fixados por fora da laje, a intenção é aumentar a sensação de altura externa do pé direito, trazendo mais altura a edificação.",
+      observacao: "Fixados por fora da laje, os brises aumentam a sensação de altura externa do pé direito, trazendo mais altura a edificação.",
       nota: "Fotos de celular, de longe; o brise mal se le",
       origem: "ELMO - LUX BOULEVARD - DF - 50X50 CLASSIC - TEKA - BRISE",
       pecas: [
@@ -184,7 +184,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "Geração Panel · Brise e Revestimento",
       cor: "Tasmania Oak",
-      observacao: "A intenção aqui é que a madeira faça o papel de revestimento de toda a fachada. a instalação da mescla entre revestimentos e brises mostra como essa composição pode ser aplicada para deixar uma imagem mais leve do que apenas um paredão.",
+      observacao: "Aqui, nosso material faz o papel de revestimento de toda a fachada. A instalação da mescla entre revestimentos e brises mostra como essa composição deixa uma imagem mais leve para o volume.",
       origem: "ESCOLA CRISTO REI - SP - GERAÇÃO PANEL - BRISE E REVESTIMENTO",
       pecas: [
         { src: "img/escola-cristo-rei/01.webp", alt: "Obra Escola Cristo Rei, SP — brise Geração Panel · brise e revestimento (1)", w: 1819, h: 1000 },
@@ -201,7 +201,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "25×25, 100×50 e 170×12",
       cor: "Teak e Golden Oak",
-      observacao: "Aqui os brises foram utilizados para criar privacidade nas circulações, sem que a vista seja fechada. A circulação de toda a lateral ser vazada e a nível do observador, é muito utilizada quando falamos de escalas residenciais juntamente com a utilização de perfis menores. O perfil 25x25 normalmente é utilizado quando falamos de instalações próximas a visão de quem transita.",
+      observacao: "Os brises foram utilizados para criar privacidade nas circulações, sem que a vista seja fechada. A circulação de toda a lateral ser vazada e a nível do observador, é muito utilizada quando falamos de escalas residenciais juntamente com a utilização de perfis menores.",
       nota: "Trocado para a pasta da obra: a subpasta SITE so tinha exportacao de 1000 px",
       origem: "PÁTIO ESTALEIRO - SC - BRISE 25X25 E 100X50 COR TEAK E 170X12 COR GOLDEN OAK\\SITE",
       pecas: [
@@ -213,13 +213,13 @@ window.PORTFOLIO = {
 
     {
       id: "residencial-leandro",
-      nome: "Residencial Leandro",
+      nome: "Residencial ",
       cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
       perfil: "25×50 e 50×50 · deck 150×22",
       cor: "Oak",
-      observacao: "Novamente, perfis menores fazendo a composição térrea, ao nível do observador.",
+      observacao: "Perfis finos e esbeltos fazendo a composição térrea, ao nível do observador.",
       origem: "RESIDENCIAL LEANDRO - SP - BRISE 25X50, 50X50 E DECK 150X22 - OAK",
       pecas: [
         { src: "img/residencial-leandro/01.webp", alt: "Obra Residencial Leandro, SP — brise 25×50 e 50×50 · deck 150×22 na cor Oak (1)", w: 1200, h: 1600 },
@@ -271,7 +271,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "250×50",
       cor: "Teak",
-      observacao: "Criado para trazer movimento de DNA para a clínica. Alma de aço interna, e os brises são seccionados e rotacionados na fixação para trazer esse movimento.",
+      observacao: "Criado para trazer movimento de DNA para a clínica, instalados com alma de aço interna. Os brises são seccionados e rotacionados na fixação para trazer esse movimento.",
       sugestao: "brise",
       origem: "EKOS SAÚDE INTEGRATIVA CAMPECHE - SC - 250X50 - TEAK\\FOTOS EKOS CAMPECHE - LESCO-20250707T144555Z-1-001\\FOTOS EKOS CAMPECHE - LESCO - BRISE",
       pecas: [
@@ -325,7 +325,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "150×50",
       cor: "Teak",
-      observacao: "Retrofit, afastando 60cm da alvenaria, criando uma segunda pele moderna, também com perfis mais profundos instalados na fachada e robustos, garantindo a escala de shopping.",
+      observacao: "Retrofit, afastando 60cm da alvenaria, criando uma segunda pele moderna, também com perfis mais profundos instalados na fachada e robustos, garantindo a escala de monumento.",
       sugestao: "revestimento",
       origem: "PLAZA POLO SHOPPING - SP - 150X50 - TEAK",
       pecas: [
@@ -343,7 +343,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "124×20 e 50×25",
       cor: "Oak",
-      observacao: "Nosso material atuando como volume da edificação, e onde precisamos de permeabilidade visual, utilizamos os brises para ficar com a sensação mais leve na fachada.",
+      observacao: "Nosso material atuando como volume da edificação, e onde precisamos de permeabilidade visual, foram utilizados os brises para ficar com a sensação mais leve na fachada.",
       sugestao: "brise",
       origem: "RESIDENCIAL CACUPÉ - SC - 124X20, 50X25 - OAK",
       pecas: [
@@ -361,7 +361,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "215×30 e 400×50",
       cor: "Tasmania Oak e Red Cedar",
-      observacao: "Novamente, nosso revestimento como volume da edificação, e os brises fazendo o papel de verticalidade dos elementos",
+      observacao: "Nosso revestimento como volume da edificação. Os brises fazendo o papel de verticalidade dos elementos.",
       sugestao: "revestimento",
       origem: "RESIDENCIAL CASA MANSA - RS - 215X30 TASMANIA OAK E 100X50 X 4 (400X50) - RED CEDAR",
       pecas: [
@@ -373,13 +373,13 @@ window.PORTFOLIO = {
 
     {
       id: "residencial-eduardo",
-      nome: "Residencial Eduardo",
+      nome: "Residencial ",
       cidade: "Curitiba",
       uf: "PR",
       produto: "brise",
       perfil: "217×25 e 25×25",
       cor: "Red Cedar",
-      observacao: "Brises menores na escala residencial fazendo a composição do volume.",
+      observacao: "Brises de menor escala, fazendo a composição do volume.",
       sugestao: "brise",
       origem: "RESIDENCIAL EDUARDO - PR - 217X25 E 25X25 - RED CEDAR",
       pecas: [
@@ -391,13 +391,13 @@ window.PORTFOLIO = {
 
     {
       id: "residencial-hanna-conrado",
-      nome: "Residencial Hanna Conrado",
+      nome: "Residencial",
       cidade: "Xangri-lá",
       uf: "RS",
       produto: "brise",
       perfil: "400×35",
       cor: "Walnut",
-      observacao: "Perfis largos para trazer amplitude e elevar o pé direito da residência.",
+      observacao: "Perfis largos e estruturados internamente para trazer amplitude e elevar o pé direito da residência.",
       sugestao: "brise",
       origem: "RESIDENCIAL HANNA CONRADO - RS - 100X35 X 4 = 400X35 - WALNUT",
       pecas: [
@@ -409,13 +409,13 @@ window.PORTFOLIO = {
 
     {
       id: "residencial-milton",
-      nome: "Residencial Milton",
+      nome: "Residencial",
       cidade: "Curitiba",
       uf: "PR",
       produto: "brise",
       perfil: "217×25 e 400×50",
       cor: "Teak",
-      observacao: "Perfis largos para trazer amplitude e elevar o pé direito da residência. Onde tem brises, utilizados para trazer leveza.",
+      observacao: "Perfis largos para trazer amplitude e elevar o pé direito da residência. Em alguns casos, os brises foram utilizados para trazer leveza.",
       sugestao: "brise",
       origem: "RESIDENCIAL MILTON - PR - 217X25 E 400X50 TEAK",
       pecas: [
@@ -433,7 +433,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "Geração Panel",
       cor: "Tasmania Oak",
-      observacao: "Volume principal com nosso material",
+      observacao: "Nosso revestimento como volume da edificação. ",
       sugestao: "revestimento",
       origem: "RESIDENCIAL NH - SP - GERAÇÃO PANEL",
       pecas: [
@@ -451,7 +451,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "25×25",
       cor: "Walnut",
-      observacao: "Volume principal com nosso material",
+      observacao: "Nossos brises como volume da edificação. Brises esbeltos em função da escala do observador.",
       sugestao: "revestimento",
       origem: "RESIDENCIAL UNA - SP - 25X25 - WALNUT\\SITE",
       pecas: [
@@ -505,7 +505,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "100×50",
       cor: "Red Cedar",
-      observacao: "Os perfis foram rotacionados para que os módulos ganhem movimento de acordo com a face escolhida.",
+      observacao: "Os brises foram rotacionados para que os módulos ganhem movimento de acordo com a face escolhida.",
       sugestao: "revestimento",
       nota: "Fotos de celular; so a 2 mostra o produto de perto",
       origem: "VILLA JARDINS - DF - 100X50 - RED CEDAR",
@@ -567,7 +567,7 @@ window.PORTFOLIO = {
 
     {
       id: "fabiano",
-      nome: "Fabiano",
+      nome: "Residencial",
       cidade: "Bagé",
       uf: "RS",
       produto: "revestimento",
@@ -590,7 +590,7 @@ window.PORTFOLIO = {
       produto: "revestimento",
       perfil: "217×25",
       cor: "Red Cedar e Weatherwood",
-      observacao: "O projeto arquitetônico tem por princípio a setorização de um único volume replicado em toda a fachada. Esse volume é segmentado, e nosso revestimento é característica de volume",
+      observacao: "O projeto arquitetônico tem por princípio a setorização de um único volume replicado em toda a fachada. Esse volume é segmentado, e nosso revestimento é característica de volume.",
       origem: "HUB 23 E 45 - DF - 217X25 RED CEDAR E WEATHERWOOD - FORRO",
       pecas: [
         { src: "img/hub-23-e-45/01.webp", alt: "Obra Hub 23 e 45, DF — forro 217×25 na cor Red Cedar e Weatherwood (1)", w: 1410, h: 904 },
@@ -639,7 +639,7 @@ window.PORTFOLIO = {
       produto: "revestimento",
       perfil: "182×15 e 170×12 testeira",
       cor: "Tasmania Oak",
-      observacao: "Ripado foi instalado no sentido longitudinal, para amplificar a sensação de comprimento dos beirais.",
+      observacao: "Forro ripado foi instalado no sentido longitudinal, para amplificar a sensação de comprimento dos beirais.",
       sugestao: "forro",
       nota: "Os melhores quadros trazem carimbo de data no canto; ficaram de fora",
       origem: "NAUTIC - SC - 182X15 E 170X12 TESTEIRA - TASMANIA OAK",
@@ -674,7 +674,7 @@ window.PORTFOLIO = {
       produto: "revestimento",
       perfil: "124×20",
       cor: "Red Cedar",
-      observacao: "Revestimento foi utilizado como moldura para cada uma das lajes e pavimentos, marcando bem a arquitetura horizontal",
+      observacao: "Revestimento foi utilizado como moldura para cada uma das lajes e pavimentos, marcando bem a horizontalidade da obra.",
       sugestao: "forro",
       origem: "PETRA - BA - ALMEIDA CARNEIRO - 124X20 - RED CEDAR",
       pecas: [
@@ -686,7 +686,7 @@ window.PORTFOLIO = {
 
     {
       id: "residencial-juliana",
-      nome: "Residencial Juliana",
+      nome: "Residencial ",
       cidade: "Curitiba",
       uf: "PR",
       produto: "revestimento",
@@ -702,7 +702,7 @@ window.PORTFOLIO = {
 
     {
       id: "mostra-black-2012",
-      nome: "Mostra Black 2012",
+      nome: "Mostra Black ",
       cidade: "São Paulo",
       uf: "SP",
       produto: "deck",
@@ -718,7 +718,7 @@ window.PORTFOLIO = {
 
     {
       id: "residencial-felipe-cama",
-      nome: "Residencial Felipe Cama",
+      nome: "Residencial ",
       cidade: "São Paulo",
       uf: "SP",
       produto: "deck",
@@ -734,13 +734,13 @@ window.PORTFOLIO = {
 
     {
       id: "residencial-valeria",
-      nome: "Residencial Valéria",
+      nome: "Residencial ",
       cidade: "Curitiba",
       uf: "PR",
       produto: "muxarabi",
       perfil: "30×60 · deck",
       cor: "Red Cedar",
-      observacao: "Muxarabis móveis para garantir privacidade do corredor interno. Muxarabis de medidas desiguais para proporcionar estética mais horizontal",
+      observacao: "Muxarabis móveis para garantir privacidade do corredor interno. Muxarabis de medidas desiguais para proporcionar estética horizontal.",
       origem: "RESIDENCIAL VALÉRIA - PR - MUXARABI 30X60 E DECK - RED CEDAR",
       pecas: [
         { src: "img/residencial-valeria/01.webp", alt: "Obra Residencial Valéria, PR — muxarabi 30×60 · deck na cor Red Cedar (1)", w: 900, h: 1600 },
@@ -757,7 +757,7 @@ window.PORTFOLIO = {
       produto: "muxarabi",
       perfil: "25x50 - Muxarabi 100x100",
       cor: "Red Cedar",
-      observacao: "Volume principal do embasamento como elemento arquitetônico diferenciado com a malha de 100x100",
+      observacao: "Volume principal do embasamento como elemento arquitetônico.",
       origem: "SALT - SC - MUXARABI 100X100 - RED CEDAR",
       pecas: [
         { src: "img/salt/01.webp", alt: "Obra Salt, SC — muxarabi 100×100 na cor Red Cedar (1)", w: 1200, h: 1600 },
@@ -768,13 +768,13 @@ window.PORTFOLIO = {
 
     {
       id: "residencial-muxarabi",
-      nome: "Residencial Muxarabi",
+      nome: "Residencial",
       cidade: "São Paulo",
       uf: "SP",
       produto: "muxarabi",
       perfil: "100×100",
       cor: "Red Cedar",
-      observacao: "Volume principal do embasamento como elemento arquitetônico diferenciado com a malha de 100x100",
+      observacao: "Volume principal do embasamento como elemento arquitetônico.",
       sugestao: "muxarabi",
       origem: "RESIDENCIAL MUXARABI - SP - 100X100 - RED CEDAR\\tratadas",
       pecas: [
@@ -792,7 +792,7 @@ window.PORTFOLIO = {
       produto: "forro",
       perfil: "Line 40×45",
       cor: "Tasmania Oak",
-      observacao: "Forro vazado para diminuir a sensação de que o pé direito é baixo, e dar mais amplitude ao local",
+      observacao: "Forro vazado na intenção de diminuir a sensação de que o pé direito é baixo, e dar mais amplitude ao local",
       sugestao: "forro",
       nota: "Capturas de camera 360: distorcem as bordas",
       origem: "NR SPORTS - SP - LINE 40X45 - TASMANIA OAK",
