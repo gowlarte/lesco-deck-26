@@ -500,6 +500,23 @@ window.PORTFOLIO = {
     },
 
     {
+      id: "next-realty-vila-nova",
+      nome: "Next Realty Vila Nova",
+      cidade: "",
+      uf: "SP",
+      produto: "brise",
+      perfil: "Geração Panel",
+      cor: "a confirmar",
+      sugestao: "revestimento",
+      nota: "Rua estreita, fiacao em quase todo quadro",
+      origem: "NEXT REALTY VILA NOVA - SP - GERAÇÃO PANEL",
+      pecas: [
+        { src: "img/next-realty-vila-nova/01.webp", alt: "Obra Next Realty Vila Nova, SP — Geração Panel (1)", w: 1922, h: 2560 },
+        { src: "img/next-realty-vila-nova/02.webp", alt: "Obra Next Realty Vila Nova, SP — Geração Panel (2)", w: 1708, h: 2560 }
+      ]
+    },
+
+    {
       id: "condominio-zenith",
       nome: "Condomínio Zenith",
       cidade: "Curitiba",
@@ -740,23 +757,6 @@ window.PORTFOLIO = {
         { src: "img/residencial-muxarabi/01.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (1)", w: 900, h: 1600 },
         { src: "img/residencial-muxarabi/02.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (2)", w: 900, h: 1600 },
         { src: "img/residencial-muxarabi/03.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (3)", w: 900, h: 1600 }
-      ]
-    },
-
-    {
-      id: "next-realty-vila-nova",
-      nome: "Next Realty Vila Nova",
-      cidade: "",
-      uf: "SP",
-      produto: "",
-      perfil: "Geração Panel",
-      cor: "a confirmar",
-      sugestao: "revestimento",
-      nota: "Rua estreita, fiacao em quase todo quadro",
-      origem: "NEXT REALTY VILA NOVA - SP - GERAÇÃO PANEL",
-      pecas: [
-        { src: "img/next-realty-vila-nova/01.webp", alt: "Obra Next Realty Vila Nova, SP — Geração Panel (1)", w: 1922, h: 2560 },
-        { src: "img/next-realty-vila-nova/02.webp", alt: "Obra Next Realty Vila Nova, SP — Geração Panel (2)", w: 1708, h: 2560 }
       ]
     },
 
