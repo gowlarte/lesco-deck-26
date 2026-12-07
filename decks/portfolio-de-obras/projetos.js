@@ -236,6 +236,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "25×50",
       cor: "Oak",
+      observacao: "A nível do observador, utilizado perfil de 25x50, com 25 de face e 13 de espaçamento, com a profundidade maior para trazer uma ideia mais delicada de ripado. Sistema de cremalheira calandrada e feita sob medida para garantir o espaçamento padrão.",
       sugestao: "revestimento",
       origem: "BIOTIQUE - PORTO FERRAZ - 25x50 - OAK",
       pecas: [
@@ -253,6 +254,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "100×50 Classic",
       cor: "Café e Areia",
+      observacao: "Os brises estruturados internamente fazem o papel de elemento arquitetônico.",
       sugestao: "brise",
       nota: "Obra ainda em terra batida; so uma foto se sustenta",
       origem: "CONSTRUPETRO SERENAR - DF - 100X50 CLASSIC CAFÉ E AREIA",
