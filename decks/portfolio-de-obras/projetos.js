@@ -266,7 +266,7 @@ window.PORTFOLIO = {
       cidade: "Bagé",
       uf: "RS",
       produto: "revestimento",
-      perfil: "170×12 acetinado",
+      perfil: "170×12 Acetinado",
       cor: "Premium Oak",
       origem: "FABIANO - RS - 170X12 ACETINADO - PREMIUM OAK - FORRO",
       pecas: [
@@ -279,7 +279,7 @@ window.PORTFOLIO = {
     {
       id: "hub-23-e-45",
       nome: "Hub 23 e 45",
-      cidade: "",
+      cidade: "Brasília",
       uf: "DF",
       produto: "revestimento",
       perfil: "217×25",
@@ -295,7 +295,7 @@ window.PORTFOLIO = {
     {
       id: "mdgp",
       nome: "MDGP",
-      cidade: "",
+      cidade: "Curitiba",
       uf: "PR",
       produto: "revestimento",
       perfil: "119×12 fosco",
