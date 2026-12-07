@@ -232,7 +232,7 @@ window.PORTFOLIO = {
       id: "biotique",
       nome: "Biotique",
       cidade: "Porto Ferraz",
-      uf: "",
+      uf: "SP",
       produto: "brise",
       perfil: "25×50",
       cor: "Oak",
@@ -248,7 +248,7 @@ window.PORTFOLIO = {
     {
       id: "construpetro-serenar",
       nome: "Construpetro Serenar",
-      cidade: "",
+      cidade: "Brasília",
       uf: "DF",
       produto: "brise",
       perfil: "100×50 Classic",
@@ -264,7 +264,7 @@ window.PORTFOLIO = {
     {
       id: "ekos-campeche",
       nome: "Ekos Saúde Integrativa Campeche",
-      cidade: "",
+      cidade: "Florianópolis",
       uf: "SC",
       produto: "brise",
       perfil: "250×50",
@@ -281,7 +281,7 @@ window.PORTFOLIO = {
     {
       id: "leben-225",
       nome: "Leben 225",
-      cidade: "",
+      cidade: "Brasília",
       uf: "DF",
       produto: "brise",
       perfil: "150×50",
