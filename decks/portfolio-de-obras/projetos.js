@@ -271,6 +271,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "250×50",
       cor: "Teak",
+      observacao: "Criado para trazer movimento de DNA para a clínica. Alma de aço interna, e os brises são seccionados e rotacionados na fixação para trazer esse movimento.",
       sugestao: "brise",
       origem: "EKOS SAÚDE INTEGRATIVA CAMPECHE - SC - 250X50 - TEAK\\FOTOS EKOS CAMPECHE - LESCO-20250707T144555Z-1-001\\FOTOS EKOS CAMPECHE - LESCO - BRISE",
       pecas: [
