@@ -461,6 +461,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "400×50 - Geração Panel",
       cor: "Tasmania Oak",
+      observacao: "Brises pivotantes para garantir movimento da fachada. Volume inteiro em madeira, podendo ser fechado ou aberto de acordo com a privacidade do restaurante.",
       sugestao: "brise",
       origem: "RESTAURANTE BOSSA - SP - 400X50 - TASMANIA OAK",
       pecas: [
@@ -478,6 +479,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "200×50",
       cor: "Oak",
+      observacao: "Para garantir a esbeltez do prédio, os perfis foram instalados com alma de aço internamente, compatibilizado com a estruturação da pele de vidro para garantir que o ponto de fixação dos brises venha do sistema da pele de vidro.",
       sugestao: "brise",
       origem: "VAZ BATEL - PR - 200X50 - OAK\\SITE",
       pecas: [
@@ -495,6 +497,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "100×50",
       cor: "Red Cedar",
+      observacao: "Os perfis foram rotacionados para que os módulos ganhem movimento de acordo com a face escolhida.",
       sugestao: "revestimento",
       nota: "Fotos de celular; so a 2 mostra o produto de perto",
       origem: "VILLA JARDINS - DF - 100X50 - RED CEDAR",
@@ -507,7 +510,7 @@ window.PORTFOLIO = {
     {
       id: "next-realty-vila-nova",
       nome: "Next Realty Vila Nova",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
       perfil: "Geração Panel",
@@ -529,6 +532,7 @@ window.PORTFOLIO = {
       produto: "revestimento",
       perfil: "217×25 e 50×50",
       cor: "Red Cedar",
+      observacao: "Os revestimentos foram utilizados como revestimento de todo o segundo pavimento, criando um novo volume arquitetônico.",
       origem: "CONDOMÍNIO ZENITH - PR - 217X25 E 50X50 - RED CEDAR - REVESTIMENTO\\PNG",
       pecas: [
         { src: "img/condominio-zenith/01.webp", alt: "Obra Condomínio Zenith, PR — revestimento 217×25 e 50×50 na cor Red Cedar (1)", w: 2560, h: 2004 },
@@ -561,6 +565,7 @@ window.PORTFOLIO = {
       produto: "revestimento",
       perfil: "170×12 Acetinado",
       cor: "Premium Oak",
+      observacao: "A inclinação do forro foi projetada para aumentar a amplitude visual das varandas da edificação.",
       origem: "FABIANO - RS - 170X12 ACETINADO - PREMIUM OAK - FORRO",
       pecas: [
         { src: "img/fabiano/01.webp", alt: "Obra Fabiano, RS — forro 170×12 acetinado na cor Premium Oak (1)", w: 1170, h: 1560 },
