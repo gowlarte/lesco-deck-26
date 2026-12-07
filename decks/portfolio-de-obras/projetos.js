@@ -306,6 +306,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "150×50",
       cor: "Red Cedar",
+      observacao: "Os brises foram projetados como elementos arquitetônicos para garantir ritmo visual, proteção solar e mais privacidade aos ambientes.",
       sugestao: "brise",
       origem: "OLIMPYA TECNA - DF - 150X50 - RED CEDAR\\SITE",
       pecas: [
@@ -323,6 +324,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "150×50",
       cor: "Teak",
+      observacao: "Retrofit, afastando 60cm da alvenaria, criando uma segunda pele moderna, também com perfis mais profundos instalados na fachada e robustos, garantindo a escala de shopping.",
       sugestao: "revestimento",
       origem: "PLAZA POLO SHOPPING - SP - 150X50 - TEAK",
       pecas: [
