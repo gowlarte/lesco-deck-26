@@ -191,12 +191,15 @@ window.DECK = {
       layout: 'sumario',
       label: 'As cinco obras',
       notes: 'O caminho da conversa. Dizer que a ordem vai do maior ao mais íntimo: começa numa fachada de 100 metros na marginal e termina dentro de uma casa em Maringá.',
+      /* Os nomes e as aplicações são os que a Engenharia fechou na revisão
+         de 7 de dezembro. Duas obras se chamam só "Residencial": quem as
+         separa é a cidade, na coluna da direita. */
       items: [
-        { name: 'Decathlon Tietê',      apoio: 'Brise em fachada de varejo · São Paulo, SP' },
-        { name: 'Leben 225',            apoio: 'Fachada curva em lâminas verticais · DF' },
-        { name: 'Biotique',             apoio: 'Áreas comuns revestidas · São Paulo, SP' },
-        { name: 'Residencial Curitiba', apoio: 'Muxarabi e deck · Curitiba, PR' },
-        { name: 'Residencial Maringá',  apoio: 'Brise pivotante · Maringá, PR' }
+        { name: 'Decathlon',   apoio: 'Brises · São Paulo, SP' },
+        { name: 'Leben 225',   apoio: 'Brises em ângulo · Brasília, DF' },
+        { name: 'Biotique',    apoio: 'Brises · São Paulo, SP' },
+        { name: 'Residencial', apoio: 'Muxarabi · Curitiba, PR' },
+        { name: 'Residencial', apoio: 'Brise pivotante · Maringá, PR' }
       ]
     },
 
@@ -209,9 +212,9 @@ window.DECK = {
       label: '01 · Decathlon — abertura',
       notes: 'Primeira obra. Varejo tem um problema que residência não tem: a fachada é vista a 80 km/h, da marginal, por quem não vai parar para olhar. O brise precisa ler como um bloco único à distância e continuar correto de perto, no estacionamento.',
       num: 1,
-      title: 'Decathlon Tietê',
+      title: 'Decathlon',
       local: 'São Paulo / SP',
-      ficha: 'Brise · 75×25 e 50×25 · Red Cedar',
+      ficha: 'Brises · 75×25 e 50×25 · Red Cedar',
       src: 'img/decathlon/fachada.webp',
       /* O enquadramento da prancheta: o designer puxou a foto para cima e
          cortou o céu, para a loja ocupar o quadro. */
@@ -222,17 +225,17 @@ window.DECK = {
     {
       layout: 'ficha',
       label: 'Decathlon — ficha técnica',
-      notes: 'Ficha curta. O que importa aqui é a combinação de dois perfis na mesma fachada: 75×25 e 50×25 alternados dão ritmo sem trocar de material. Área e prazo ainda não estão fechados — se alguém perguntar, dizer que levantamos depois.',
+      notes: 'Ficha curta. O que importa aqui é a combinação de dois perfis na mesma fachada: 75×25 e 50×25 alternados dão ritmo sem trocar de material. São 942 m² de fachada.',
       num: 1,
-      title: 'Decathlon\nTietê',
+      title: 'Decathlon',
       uf: 'SP',
       rows: [
         ['Local', 'São Paulo, SP'],
-        ['Aplicação', 'Brise de fachada'],
+        ['Aplicação', 'Brises'],
         ['Perfil', '75×25 e 50×25'],
         ['Cor', 'Red Cedar'],
         ['Sistema', 'Lesco + ModularKit'],
-        ['Área', 'a confirmar']
+        ['Área', '942 m²']
       ],
       foto: 'img/decathlon/letreiro.webp',
       fotoAlt: 'Letreiro da Decathlon aplicado sobre o brise de madeira',
@@ -250,7 +253,7 @@ window.DECK = {
       src: 'img/decathlon/fachada.webp',
       alt: 'Loja Decathlon vista da marginal Tietê, com o volume superior em brise de madeira',
       focal: '50% 48%',
-      eyebrow: 'Decathlon Tietê',
+      eyebrow: 'Decathlon',
       title: 'Um volume só,\nvisto a 80 km/h',
       drift: true
     },
@@ -259,7 +262,7 @@ window.DECK = {
       layout: 'duo',
       label: 'Decathlon — de perto',
       notes: 'As duas escalas da mesma fachada. À esquerda, o encontro do brise com a faixa de vidro; à direita, o letreiro aplicado sobre a madeira. O letreiro é o detalhe que mais gera dúvida em varejo: a marca precisa de fundo contínuo, e é por isso que o espaçamento muda naquele trecho.',
-      eyebrow: 'Decathlon Tietê',
+      eyebrow: 'Decathlon',
       title: 'A mesma fachada,\nduas distâncias',
       media: [
         { src: 'img/decathlon/lateral.webp', alt: 'Fachada lateral com o brise de madeira acima da faixa de vidro', focal: '50% 45%' },
@@ -270,14 +273,31 @@ window.DECK = {
     {
       layout: 'duo',
       label: 'Decathlon — o sistema por trás',
-      notes: 'O que não aparece depois de pronto. A cremalheira recebe os perfis em posições já definidas no projeto executivo — o instalador não decide espaçamento em obra. É isso que faz cinco construtoras diferentes entregarem a mesma fachada. Detalhe completo na apresentação técnica das obras Decathlon.',
-      eyebrow: 'Decathlon Tietê',
+      notes: 'O que não aparece depois de pronto. A cremalheira recebe os perfis em posições já definidas no projeto executivo — o instalador não decide espaçamento em obra. É isso que faz cinco construtoras diferentes entregarem a mesma fachada.',
+      eyebrow: 'Decathlon',
       title: 'O espaçamento\nvem do projeto',
-      sub: 'A cremalheira já chega com as posições marcadas: o painel é montado no chão e sobe pronto.',
+      /* Revisão de 7 de dezembro: o painel é montado na BANCADA, e vai para
+         a fachada já pronto. A versão anterior dizia "montado no chão", o
+         que descreve outra obra. */
+      sub: 'A cremalheira já chega com as posições marcadas: o painel é montado na bancada e instalado pronto.',
       media: [
         { src: 'img/decathlon/tec/cremalheira.webp', alt: 'Perfil porta-painel do tipo cremalheira, que recebe os brises' },
-        { src: 'img/decathlon/tec/paineis.webp', alt: 'Painéis de brise montados antes de subir para a fachada' }
+        { src: 'img/decathlon/tec/porta-painel.webp', alt: 'Painel de brise montado na cremalheira, antes de subir para a fachada' }
       ]
+    },
+
+    {
+      layout: 'detail',
+      label: 'Decathlon — o executivo do painel',
+      notes: 'A prancha que a obra recebe. Mostrar que o quantitativo vem junto: quantos brises de cada seção, quantas cremalheiras de cada tipo e quantos parafusos, por painel. É o que tira a decisão de espaçamento das mãos de quem instala.',
+      eyebrow: 'Decathlon · projeto executivo',
+      title: 'Cada painel\nvem cotado',
+      text: 'O painel tipo 02 mede 525 × 4180 e fecha 2,19 m². A prancha traz a elevação, o quantitativo e as três cremalheiras — superior, básica e inferior — em perspectiva e com as cotas de furação.',
+      media: {
+        src: 'img/decathlon/tec/executivo.webp',
+        alt: 'Prancha do projeto executivo do painel tipo 02, com quantitativo e as três cremalheiras cotadas',
+        draw: true
+      }
     },
 
     {
@@ -288,7 +308,7 @@ window.DECK = {
       alt: 'Loja Decathlon Tietê em operação, vista do outro lado da marginal',
       focal: '50% 50%',
       eyebrow: 'Entregue',
-      title: 'Decathlon Tietê'
+      title: 'Decathlon'
     },
 
     /* ===================================================================
@@ -301,12 +321,14 @@ window.DECK = {
       notes: 'Segunda obra. Aqui a fachada é curva, e curva em madeira é onde a maioria dos projetos trava: ou se aceita o polígono (trechos retos com quina à vista), ou se resolve no espaçamento das lâminas. A Leben resolveu no espaçamento.',
       num: 2,
       title: 'Leben 225',
-      local: 'Distrito Federal',
-      ficha: '150×50 · Red Cedar',
-      /* As fotos da fachada pronta da Leben são todas em pé, de celular:
-         cortadas para um quadro 16:9 elas ampliam quase três vezes e saem
-         moles na projeção. A abertura usa a vista aérea, que é horizontal e
-         mostra o conjunto — a fachada vem nos slides seguintes. */
+      local: 'Brasília / DF',
+      ficha: 'Brises em ângulo · 150×50 · Red Cedar',
+      /* PENDENTE (revisão de 7 de dezembro): a Nataly pediu para trocar
+         esta vista aérea do canteiro por uma foto da fachada pronta, como a
+         que ela mandou no grupo — a curva de brises vista de baixo, em
+         formato deitado. Nenhuma das fotos que temos aqui serve: as três da
+         fachada pronta são em pé, de celular, e cortadas para 16:9 ampliam
+         quase três vezes. Assim que o arquivo chegar, é trocar o `src`. */
       src: 'img/leben/aerea.webp',
       focal: '50% 50%',
       alt: 'Vista aérea do conjunto Leben 225'
@@ -315,17 +337,17 @@ window.DECK = {
     {
       layout: 'ficha',
       label: 'Leben — ficha técnica',
-      notes: 'A tipologia está marcada como a confirmar de propósito: o caminho da pasta traz perfil e cor, não a aplicação. Antes da live, fechar com a Engenharia se entra como brise ou revestimento — a foto sugere brise, mas foto não define produto.',
+      notes: 'Os números vieram da Engenharia na revisão de 7 de dezembro. A área é em metros lineares, e não em metro quadrado: é assim que esta obra foi medida, e o valor na tela diz "ml" de propósito. O desenho do sistema ainda não existe — a Nataly foi pedir.',
       num: 2,
       title: 'Leben\n225',
       uf: 'DF',
       rows: [
-        ['Local', 'Distrito Federal'],
-        ['Aplicação', 'a confirmar'],
+        ['Local', 'Brasília, DF'],
+        ['Aplicação', 'Estrutura de alumínio'],
         ['Perfil', '150×50'],
         ['Cor', 'Red Cedar'],
-        ['Geometria', 'Fachada curva, lâminas verticais'],
-        ['Área', 'a confirmar']
+        ['Geometria', 'Orgânica'],
+        ['Área', '10.487 ml']
       ],
       foto: 'img/leben/corredor.webp',
       fotoAlt: 'Corredor entre as lâminas verticais da fachada curva',
@@ -359,11 +381,19 @@ window.DECK = {
     {
       layout: 'half',
       label: 'Leben — o que a curva exige',
-      notes: 'Slide de conversa, não de foto. O ponto central: numa fachada curva, a peça não muda — o que muda é a distância entre elas. Por isso a mesma lâmina de 150×50 atende raios diferentes sem corte especial e sem peça sob medida.',
+      /* TEXTO PROVISÓRIO — revisão de 7 de dezembro.
+
+         A versão anterior dizia o contrário do que esta obra é: "uma única
+         seção de perfil", "sem peça sob medida", "sem corte em ângulo". A
+         Nataly corrigiu os três pontos — teve corte em ângulo, são duas
+         peças e é sob medida — e ficou de voltar com o texto que quer. O
+         que está aqui é só o fato, sem o argumento: serve para apresentar,
+         mas é dela a palavra final. */
+      notes: 'Slide de conversa, não de foto. ATENÇÃO: texto provisório. A Nataly vai mandar a versão dela; o que está na tela diz o que a obra é (duas peças, corte em ângulo, sob medida) mas ainda não conta por quê.',
       eyebrow: 'Leben 225',
-      title: 'A peça não muda.\nA distância, sim.',
-      text: 'A lâmina é a mesma do começo ao fim da fachada. O que acompanha a curva é o espaçamento entre elas, definido no projeto e repetido na obra. Sem peça sob medida, sem corte em ângulo, sem emenda aparente na dobra.',
-      destaques: ['Uma única seção de perfil', 'Sem peça sob medida'],
+      title: 'A curva orgânica\npediu peça feita',
+      text: 'A geometria não é um raio que se repete: é orgânica, e muda de curvatura ao longo da fachada. Por isso a solução não foi uma peça só — são duas seções, com corte em ângulo, sobre estrutura de alumínio.',
+      destaques: ['Duas peças', 'Corte em ângulo'],
       media: {
         src: 'img/leben/curva.webp',
         alt: 'Detalhe da fachada curva em lâminas verticais',
@@ -382,7 +412,7 @@ window.DECK = {
       num: 3,
       title: 'Biotique',
       local: 'São Paulo / SP',
-      ficha: '25×50 · Oak',
+      ficha: 'Brises · 25×50 · Oak',
       src: 'img/biotique/piscina.webp',
       focal: '50% 50%',
       alt: 'Área da piscina do Biotique, com as fachadas revestidas em madeira ecológica'
@@ -398,7 +428,7 @@ window.DECK = {
       rows: [
         ['Local', 'São Paulo, SP'],
         ['Ano', '2026'],
-        ['Aplicação', 'a confirmar'],
+        ['Aplicação', 'Brises'],
         ['Perfil', '25×50'],
         ['Cor', 'Oak'],
         ['Visita 360', '15 ambientes']
@@ -482,9 +512,9 @@ window.DECK = {
       label: '04 · Curitiba — abertura',
       notes: 'Quarta obra. Projeto da Arquitetare, em Curitiba. O muxarabi 30×60 fecha a fachada inteira voltada para o jardim: filtra sol e olhar sem fechar a vista de dentro. É o tipo de peça que vende sozinha quando o cliente vê de perto.',
       num: 4,
-      title: 'Residencial Curitiba',
+      title: 'Residencial',
       local: 'Curitiba / PR',
-      ficha: 'Muxarabi 30×60 e deck · Red Cedar',
+      ficha: 'Muxarabi · 30×60 · Red Cedar',
       src: 'img/curitiba/jardim.webp',
       focal: '50% 55%',
       alt: 'Casa em Curitiba com fachada em muxarabi de madeira ecológica'
@@ -493,16 +523,18 @@ window.DECK = {
     {
       layout: 'ficha',
       label: 'Curitiba — ficha técnica',
-      notes: 'Duas aplicações na mesma casa: muxarabi na fachada e deck no piso externo, os dois em Red Cedar. Mesma cor, texturas diferentes — vale apontar isso quando chegar nas fotos do pátio.',
+      /* Revisão de 7 de dezembro: a obra entra como muxarabi, só. O deck
+         continua nas fotos do pátio, mas saiu da ficha e do nome. */
+      notes: 'A aplicação é o muxarabi. O deck aparece nas fotos do pátio e pode ser citado de passagem, mas não é o que esta obra veio mostrar.',
       num: 4,
-      title: 'Residencial\nCuritiba',
+      title: 'Residencial',
       uf: 'PR',
       rows: [
         ['Local', 'Curitiba, PR'],
         ['Ano', '2026'],
         ['Arquitetura', 'Arquitetare'],
-        ['Aplicação', 'Muxarabi e deck'],
-        ['Perfil', 'Muxarabi 30×60'],
+        ['Aplicação', 'Muxarabi'],
+        ['Perfil', '30×60'],
         ['Cor', 'Red Cedar']
       ],
       foto: 'img/curitiba/muxarabi.webp',
@@ -517,7 +549,7 @@ window.DECK = {
       src: 'img/curitiba/muxarabi.webp',
       alt: 'Muxarabi 30×60 em madeira ecológica fechando a fachada, junto à porta de entrada',
       focal: '50% 50%',
-      eyebrow: 'Residencial Curitiba',
+      eyebrow: 'Residencial · Curitiba',
       title: 'A trama que filtra\nsol e olhar',
       drift: true
     },
@@ -526,7 +558,7 @@ window.DECK = {
       layout: 'duo',
       label: 'Curitiba — pátio e deck',
       notes: 'A segunda aplicação. O deck Red Cedar encontra o muxarabi da mesma cor: a casa inteira trabalha num tom só, variando textura em vez de cor. Se alguém perguntar sobre manutenção do deck externo, é aqui que entra a garantia de 10 anos.',
-      eyebrow: 'Residencial Curitiba',
+      eyebrow: 'Residencial · Curitiba',
       title: 'Mesma cor,\noutra textura',
       media: [
         { src: 'img/curitiba/patio.webp', alt: 'Pátio da casa com piscina, deck e o muxarabi ao fundo', focal: '50% 50%' },
@@ -568,7 +600,7 @@ window.DECK = {
       alt: 'Casa em Curitiba entregue, vista do jardim, com o muxarabi na fachada',
       focal: '50% 55%',
       eyebrow: 'Entregue',
-      title: 'Residencial Curitiba'
+      title: 'Residencial · Curitiba'
     },
 
     /* ===================================================================
@@ -580,7 +612,7 @@ window.DECK = {
       label: '05 · Maringá — abertura',
       notes: 'Última obra. Projeto da Ao Cubo Arquitetura, em Maringá, conhecida internamente como Casa Marcos Marin. Aqui a madeira é o volume inteiro: a casa se apresenta para a rua como um bloco fechado em madeira, e o brise pivotante é o que decide quanto dela abre.',
       num: 5,
-      title: 'Residencial Maringá',
+      title: 'Residencial',
       local: 'Maringá / PR',
       ficha: 'Brise pivotante · material a confirmar',
       src: 'img/maringa/fachada.webp',
@@ -593,7 +625,7 @@ window.DECK = {
       label: 'Maringá — ficha técnica',
       notes: 'Ficha com pendência assumida: perfil e cor estão como a confirmar porque o caminho da pasta diz "material a confirmar". Antes da live, fechar isso com a Engenharia — é a única ficha incompleta da apresentação e alguém vai perguntar.',
       num: 5,
-      title: 'Residencial\nMaringá',
+      title: 'Residencial',
       uf: 'PR',
       rows: [
         ['Local', 'Maringá, PR'],
@@ -615,7 +647,7 @@ window.DECK = {
       src: 'img/maringa/fachada.webp',
       alt: 'Casa em Maringá vista da rua, com o volume em madeira ecológica fechado',
       focal: '50% 50%',
-      eyebrow: 'Residencial Maringá',
+      eyebrow: 'Residencial · Maringá',
       title: 'Um volume\nfechado para a rua',
       drift: true
     },
@@ -624,7 +656,7 @@ window.DECK = {
       layout: 'duo',
       label: 'Maringá — o outro lado',
       notes: 'O oposto da fachada: nos fundos a casa abre inteira para a piscina. Mesma madeira, mesma linguagem, função invertida — fechar na rua, abrir no pátio. É a leitura que amarra a obra.',
-      eyebrow: 'Residencial Maringá',
+      eyebrow: 'Residencial · Maringá',
       title: 'Fecha na rua,\nabre no pátio',
       media: [
         { src: 'img/maringa/piscina.webp', alt: 'Área da piscina da casa em Maringá, com a parede em madeira', focal: '50% 50%' },
@@ -666,7 +698,7 @@ window.DECK = {
       alt: 'Casa em Maringá entregue, vista do pátio com a piscina',
       focal: '50% 50%',
       eyebrow: 'Entregue',
-      title: 'Residencial Maringá'
+      title: 'Residencial · Maringá'
     },
 
     /* ===================================================================
