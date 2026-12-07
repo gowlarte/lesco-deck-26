@@ -289,6 +289,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "150×50",
       cor: "Red Cedar",
+      observacao: "A metodologia de instalação com as angulações variando de acordo com o movimento da fachada foram conceito de projeto. A intenção é criar variações visuais de acordo com a localização de visualização do empreendimento.",
       sugestao: "brise",
       nota: "Canteiro ainda em terra vermelha no resto do material",
       origem: "LEBEN 225  - DF - 150X50 RED CEDAR",
@@ -342,6 +343,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "124×20 e 50×25",
       cor: "Oak",
+      observacao: "Nosso material atuando como volume da edificação, e onde precisamos de permeabilidade visual, utilizamos os brises para ficar com a sensação mais leve na fachada.",
       sugestao: "brise",
       origem: "RESIDENCIAL CACUPÉ - SC - 124X20, 50X25 - OAK",
       pecas: [
@@ -359,6 +361,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "215×30 e 400×50",
       cor: "Tasmania Oak e Red Cedar",
+      observacao: "Novamente, nosso revestimento como volume da edificação, e os brises fazendo o papel de verticalidade dos elementos",
       sugestao: "revestimento",
       origem: "RESIDENCIAL CASA MANSA - RS - 215X30 TASMANIA OAK E 100X50 X 4 (400X50) - RED CEDAR",
       pecas: [
@@ -376,6 +379,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "217×25 e 25×25",
       cor: "Red Cedar",
+      observacao: "Brises menores na escala residencial fazendo a composição do volume.",
       sugestao: "brise",
       origem: "RESIDENCIAL EDUARDO - PR - 217X25 E 25X25 - RED CEDAR",
       pecas: [
@@ -393,6 +397,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "400×35",
       cor: "Walnut",
+      observacao: "Perfis largos para trazer amplitude e elevar o pé direito da residência.",
       sugestao: "brise",
       origem: "RESIDENCIAL HANNA CONRADO - RS - 100X35 X 4 = 400X35 - WALNUT",
       pecas: [
@@ -410,6 +415,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "217×25 e 400×50",
       cor: "Teak",
+      observacao: "Perfis largos para trazer amplitude e elevar o pé direito da residência. Onde tem brises, utilizados para trazer leveza.",
       sugestao: "brise",
       origem: "RESIDENCIAL MILTON - PR - 217X25 E 400X50 TEAK",
       pecas: [
@@ -427,6 +433,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "Geração Panel",
       cor: "Tasmania Oak",
+      observacao: "Volume principal com nosso material",
       sugestao: "revestimento",
       origem: "RESIDENCIAL NH - SP - GERAÇÃO PANEL",
       pecas: [
@@ -444,6 +451,7 @@ window.PORTFOLIO = {
       produto: "brise",
       perfil: "25×25",
       cor: "Walnut",
+      observacao: "Volume principal com nosso material",
       sugestao: "revestimento",
       origem: "RESIDENCIAL UNA - SP - 25X25 - WALNUT\\SITE",
       pecas: [
@@ -582,6 +590,7 @@ window.PORTFOLIO = {
       produto: "revestimento",
       perfil: "217×25",
       cor: "Red Cedar e Weatherwood",
+      observacao: "O projeto arquitetônico tem por princípio a setorização de um único volume replicado em toda a fachada. Esse volume é segmentado, e nosso revestimento é característica de volume",
       origem: "HUB 23 E 45 - DF - 217X25 RED CEDAR E WEATHERWOOD - FORRO",
       pecas: [
         { src: "img/hub-23-e-45/01.webp", alt: "Obra Hub 23 e 45, DF — forro 217×25 na cor Red Cedar e Weatherwood (1)", w: 1410, h: 904 },
@@ -630,6 +639,7 @@ window.PORTFOLIO = {
       produto: "revestimento",
       perfil: "182×15 e 170×12 testeira",
       cor: "Tasmania Oak",
+      observacao: "Ripado foi instalado no sentido longitudinal, para amplificar a sensação de comprimento dos beirais.",
       sugestao: "forro",
       nota: "Os melhores quadros trazem carimbo de data no canto; ficaram de fora",
       origem: "NAUTIC - SC - 182X15 E 170X12 TESTEIRA - TASMANIA OAK",
@@ -664,6 +674,7 @@ window.PORTFOLIO = {
       produto: "revestimento",
       perfil: "124×20",
       cor: "Red Cedar",
+      observacao: "Revestimento foi utilizado como moldura para cada uma das lajes e pavimentos, marcando bem a arquitetura horizontal",
       sugestao: "forro",
       origem: "PETRA - BA - ALMEIDA CARNEIRO - 124X20 - RED CEDAR",
       pecas: [
@@ -729,6 +740,7 @@ window.PORTFOLIO = {
       produto: "muxarabi",
       perfil: "30×60 · deck",
       cor: "Red Cedar",
+      observacao: "Muxarabis móveis para garantir privacidade do corredor interno. Muxarabis de medidas desiguais para proporcionar estética mais horizontal",
       origem: "RESIDENCIAL VALÉRIA - PR - MUXARABI 30X60 E DECK - RED CEDAR",
       pecas: [
         { src: "img/residencial-valeria/01.webp", alt: "Obra Residencial Valéria, PR — muxarabi 30×60 · deck na cor Red Cedar (1)", w: 900, h: 1600 },
@@ -745,6 +757,7 @@ window.PORTFOLIO = {
       produto: "muxarabi",
       perfil: "25x50 - Muxarabi 100x100",
       cor: "Red Cedar",
+      observacao: "Volume principal do embasamento como elemento arquitetônico diferenciado com a malha de 100x100",
       origem: "SALT - SC - MUXARABI 100X100 - RED CEDAR",
       pecas: [
         { src: "img/salt/01.webp", alt: "Obra Salt, SC — muxarabi 100×100 na cor Red Cedar (1)", w: 1200, h: 1600 },
@@ -761,6 +774,7 @@ window.PORTFOLIO = {
       produto: "muxarabi",
       perfil: "100×100",
       cor: "Red Cedar",
+      observacao: "Volume principal do embasamento como elemento arquitetônico diferenciado com a malha de 100x100",
       sugestao: "muxarabi",
       origem: "RESIDENCIAL MUXARABI - SP - 100X100 - RED CEDAR\\tratadas",
       pecas: [
@@ -778,6 +792,7 @@ window.PORTFOLIO = {
       produto: "forro",
       perfil: "Line 40×45",
       cor: "Tasmania Oak",
+      observacao: "Forro vazado para diminuir a sensação de que o pé direito é baixo, e dar mais amplitude ao local",
       sugestao: "forro",
       nota: "Capturas de camera 360: distorcem as bordas",
       origem: "NR SPORTS - SP - LINE 40X45 - TASMANIA OAK",
