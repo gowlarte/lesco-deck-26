@@ -229,6 +229,277 @@ window.PORTFOLIO = {
     },
 
     {
+      id: "biotique",
+      nome: "Biotique",
+      cidade: "Porto Ferraz",
+      uf: "",
+      produto: "brise",
+      perfil: "25×50",
+      cor: "Oak",
+      sugestao: "revestimento",
+      origem: "BIOTIQUE - PORTO FERRAZ - 25x50 - OAK",
+      pecas: [
+        { src: "img/biotique/01.webp", alt: "Obra Biotique, Porto Ferraz — 25×50 na cor Oak (1)", w: 900, h: 1600 },
+        { src: "img/biotique/02.webp", alt: "Obra Biotique, Porto Ferraz — 25×50 na cor Oak (2)", w: 1200, h: 1600 },
+        { src: "img/biotique/03.webp", alt: "Obra Biotique, Porto Ferraz — 25×50 na cor Oak (3)", w: 1920, h: 1282 }
+      ]
+    },
+
+    {
+      id: "construpetro-serenar",
+      nome: "Construpetro Serenar",
+      cidade: "",
+      uf: "DF",
+      produto: "brise",
+      perfil: "100×50 Classic",
+      cor: "Café e Areia",
+      sugestao: "brise",
+      nota: "Obra ainda em terra batida; so uma foto se sustenta",
+      origem: "CONSTRUPETRO SERENAR - DF - 100X50 CLASSIC CAFÉ E AREIA",
+      pecas: [
+        { src: "img/construpetro-serenar/01.webp", alt: "Obra Construpetro Serenar, DF — 100×50 Classic na cor Café e Areia (1)", w: 960, h: 1280 }
+      ]
+    },
+
+    {
+      id: "ekos-campeche",
+      nome: "Ekos Saúde Integrativa Campeche",
+      cidade: "",
+      uf: "SC",
+      produto: "brise",
+      perfil: "250×50",
+      cor: "Teak",
+      sugestao: "brise",
+      origem: "EKOS SAÚDE INTEGRATIVA CAMPECHE - SC - 250X50 - TEAK\\FOTOS EKOS CAMPECHE - LESCO-20250707T144555Z-1-001\\FOTOS EKOS CAMPECHE - LESCO - BRISE",
+      pecas: [
+        { src: "img/ekos-campeche/01.webp", alt: "Obra Ekos Saúde Integrativa Campeche, SC — 250×50 na cor Teak (1)", w: 1706, h: 2560 },
+        { src: "img/ekos-campeche/02.webp", alt: "Obra Ekos Saúde Integrativa Campeche, SC — 250×50 na cor Teak (2)", w: 2560, h: 1706 },
+        { src: "img/ekos-campeche/03.webp", alt: "Obra Ekos Saúde Integrativa Campeche, SC — 250×50 na cor Teak (3)", w: 1706, h: 2560 }
+      ]
+    },
+
+    {
+      id: "leben-225",
+      nome: "Leben 225",
+      cidade: "",
+      uf: "DF",
+      produto: "brise",
+      perfil: "150×50",
+      cor: "Red Cedar",
+      sugestao: "brise",
+      nota: "Canteiro ainda em terra vermelha no resto do material",
+      origem: "LEBEN 225  - DF - 150X50 RED CEDAR",
+      pecas: [
+        { src: "img/leben-225/01.webp", alt: "Obra Leben 225, DF — 150×50 na cor Red Cedar (1)", w: 720, h: 1600 },
+        { src: "img/leben-225/02.webp", alt: "Obra Leben 225, DF — 150×50 na cor Red Cedar (2)", w: 720, h: 1600 }
+      ]
+    },
+
+    {
+      id: "olimpya-tecna",
+      nome: "Olimpya Tecna",
+      cidade: "",
+      uf: "DF",
+      produto: "brise",
+      perfil: "150×50",
+      cor: "Red Cedar",
+      sugestao: "brise",
+      origem: "OLIMPYA TECNA - DF - 150X50 - RED CEDAR\\SITE",
+      pecas: [
+        { src: "img/olimpya-tecna/01.webp", alt: "Obra Olimpya Tecna, DF — 150×50 na cor Red Cedar (1)", w: 2560, h: 1708 },
+        { src: "img/olimpya-tecna/02.webp", alt: "Obra Olimpya Tecna, DF — 150×50 na cor Red Cedar (2)", w: 2560, h: 1710 },
+        { src: "img/olimpya-tecna/03.webp", alt: "Obra Olimpya Tecna, DF — 150×50 na cor Red Cedar (3)", w: 2560, h: 1708 }
+      ]
+    },
+
+    {
+      id: "plaza-polo-shopping",
+      nome: "Plaza Polo Shopping",
+      cidade: "",
+      uf: "SP",
+      produto: "brise",
+      perfil: "150×50",
+      cor: "Teak",
+      sugestao: "revestimento",
+      origem: "PLAZA POLO SHOPPING - SP - 150X50 - TEAK",
+      pecas: [
+        { src: "img/plaza-polo-shopping/01.webp", alt: "Obra Plaza Polo Shopping, SP — 150×50 na cor Teak (1)", w: 1200, h: 1600 },
+        { src: "img/plaza-polo-shopping/02.webp", alt: "Obra Plaza Polo Shopping, SP — 150×50 na cor Teak (2)", w: 1200, h: 1600 },
+        { src: "img/plaza-polo-shopping/03.webp", alt: "Obra Plaza Polo Shopping, SP — 150×50 na cor Teak (3)", w: 1200, h: 1600 }
+      ]
+    },
+
+    {
+      id: "residencial-cacupe",
+      nome: "Residencial Cacupé",
+      cidade: "",
+      uf: "SC",
+      produto: "brise",
+      perfil: "124×20 e 50×25",
+      cor: "Oak",
+      sugestao: "brise",
+      origem: "RESIDENCIAL CACUPÉ - SC - 124X20, 50X25 - OAK",
+      pecas: [
+        { src: "img/residencial-cacupe/01.webp", alt: "Obra Residencial Cacupé, SC — 124×20 e 50×25 na cor Oak (1)", w: 1706, h: 2560 },
+        { src: "img/residencial-cacupe/02.webp", alt: "Obra Residencial Cacupé, SC — 124×20 e 50×25 na cor Oak (2)", w: 2560, h: 1706 },
+        { src: "img/residencial-cacupe/03.webp", alt: "Obra Residencial Cacupé, SC — 124×20 e 50×25 na cor Oak (3)", w: 1706, h: 2560 }
+      ]
+    },
+
+    {
+      id: "residencial-casa-mansa",
+      nome: "Residencial Casa Mansa",
+      cidade: "",
+      uf: "RS",
+      produto: "brise",
+      perfil: "215×30 e 400×50",
+      cor: "Tasmania Oak e Red Cedar",
+      sugestao: "revestimento",
+      origem: "RESIDENCIAL CASA MANSA - RS - 215X30 TASMANIA OAK E 100X50 X 4 (400X50) - RED CEDAR",
+      pecas: [
+        { src: "img/residencial-casa-mansa/01.webp", alt: "Obra Residencial Casa Mansa, RS — 215×30 e 400×50 na cor Tasmania Oak e Red Cedar (1)", w: 2560, h: 1448 },
+        { src: "img/residencial-casa-mansa/02.webp", alt: "Obra Residencial Casa Mansa, RS — 215×30 e 400×50 na cor Tasmania Oak e Red Cedar (2)", w: 2560, h: 1558 },
+        { src: "img/residencial-casa-mansa/03.webp", alt: "Obra Residencial Casa Mansa, RS — 215×30 e 400×50 na cor Tasmania Oak e Red Cedar (3)", w: 2560, h: 1706 }
+      ]
+    },
+
+    {
+      id: "residencial-eduardo",
+      nome: "Residencial Eduardo",
+      cidade: "",
+      uf: "PR",
+      produto: "brise",
+      perfil: "217×25 e 25×25",
+      cor: "Red Cedar",
+      sugestao: "brise",
+      origem: "RESIDENCIAL EDUARDO - PR - 217X25 E 25X25 - RED CEDAR",
+      pecas: [
+        { src: "img/residencial-eduardo/01.webp", alt: "Obra Residencial Eduardo, PR — 217×25 e 25×25 na cor Red Cedar (1)", w: 900, h: 1600 },
+        { src: "img/residencial-eduardo/02.webp", alt: "Obra Residencial Eduardo, PR — 217×25 e 25×25 na cor Red Cedar (2)", w: 1600, h: 1256 },
+        { src: "img/residencial-eduardo/03.webp", alt: "Obra Residencial Eduardo, PR — 217×25 e 25×25 na cor Red Cedar (3)", w: 852, h: 1600 }
+      ]
+    },
+
+    {
+      id: "residencial-hanna-conrado",
+      nome: "Residencial Hanna Conrado",
+      cidade: "",
+      uf: "RS",
+      produto: "brise",
+      perfil: "400×35",
+      cor: "Walnut",
+      sugestao: "brise",
+      origem: "RESIDENCIAL HANNA CONRADO - RS - 100X35 X 4 = 400X35 - WALNUT",
+      pecas: [
+        { src: "img/residencial-hanna-conrado/01.webp", alt: "Obra Residencial Hanna Conrado, RS — 400×35 na cor Walnut (1)", w: 1200, h: 1599 },
+        { src: "img/residencial-hanna-conrado/02.webp", alt: "Obra Residencial Hanna Conrado, RS — 400×35 na cor Walnut (2)", w: 1922, h: 2560 },
+        { src: "img/residencial-hanna-conrado/03.webp", alt: "Obra Residencial Hanna Conrado, RS — 400×35 na cor Walnut (3)", w: 1922, h: 2560 }
+      ]
+    },
+
+    {
+      id: "residencial-milton",
+      nome: "Residencial Milton",
+      cidade: "",
+      uf: "PR",
+      produto: "brise",
+      perfil: "217×25 e 400×50",
+      cor: "Teak",
+      sugestao: "brise",
+      origem: "RESIDENCIAL MILTON - PR - 217X25 E 400X50 TEAK",
+      pecas: [
+        { src: "img/residencial-milton/01.webp", alt: "Obra Residencial Milton, PR — 217×25 e 400×50 na cor Teak (1)", w: 720, h: 1280 },
+        { src: "img/residencial-milton/02.webp", alt: "Obra Residencial Milton, PR — 217×25 e 400×50 na cor Teak (2)", w: 720, h: 1280 },
+        { src: "img/residencial-milton/03.webp", alt: "Obra Residencial Milton, PR — 217×25 e 400×50 na cor Teak (3)", w: 720, h: 1280 }
+      ]
+    },
+
+    {
+      id: "residencial-nh",
+      nome: "Residencial NH",
+      cidade: "",
+      uf: "SP",
+      produto: "brise",
+      perfil: "Geração Panel",
+      cor: "a confirmar",
+      sugestao: "revestimento",
+      origem: "RESIDENCIAL NH - SP - GERAÇÃO PANEL",
+      pecas: [
+        { src: "img/residencial-nh/01.webp", alt: "Obra Residencial NH, SP — Geração Panel (1)", w: 1500, h: 1000 },
+        { src: "img/residencial-nh/02.webp", alt: "Obra Residencial NH, SP — Geração Panel (2)", w: 1500, h: 1500 },
+        { src: "img/residencial-nh/03.webp", alt: "Obra Residencial NH, SP — Geração Panel (3)", w: 1500, h: 1000 }
+      ]
+    },
+
+    {
+      id: "residencial-una",
+      nome: "Residencial Una",
+      cidade: "",
+      uf: "SP",
+      produto: "brise",
+      perfil: "25×25",
+      cor: "Walnut",
+      sugestao: "revestimento",
+      origem: "RESIDENCIAL UNA - SP - 25X25 - WALNUT\\SITE",
+      pecas: [
+        { src: "img/residencial-una/01.webp", alt: "Obra Residencial Una, SP — 25×25 na cor Walnut (1)", w: 1706, h: 2560 },
+        { src: "img/residencial-una/02.webp", alt: "Obra Residencial Una, SP — 25×25 na cor Walnut (2)", w: 2560, h: 1706 },
+        { src: "img/residencial-una/03.webp", alt: "Obra Residencial Una, SP — 25×25 na cor Walnut (3)", w: 2560, h: 1706 }
+      ]
+    },
+
+    {
+      id: "restaurante-bossa",
+      nome: "Restaurante Bossa",
+      cidade: "",
+      uf: "SP",
+      produto: "brise",
+      perfil: "400×50",
+      cor: "Tasmania Oak",
+      sugestao: "brise",
+      origem: "RESTAURANTE BOSSA - SP - 400X50 - TASMANIA OAK",
+      pecas: [
+        { src: "img/restaurante-bossa/01.webp", alt: "Obra Restaurante Bossa, SP — 400×50 na cor Tasmania Oak (1)", w: 1706, h: 2560 },
+        { src: "img/restaurante-bossa/02.webp", alt: "Obra Restaurante Bossa, SP — 400×50 na cor Tasmania Oak (2)", w: 1706, h: 2560 },
+        { src: "img/restaurante-bossa/03.webp", alt: "Obra Restaurante Bossa, SP — 400×50 na cor Tasmania Oak (3)", w: 1500, h: 1000 }
+      ]
+    },
+
+    {
+      id: "vaz-batel",
+      nome: "Vaz Batel",
+      cidade: "",
+      uf: "PR",
+      produto: "brise",
+      perfil: "200×50",
+      cor: "Oak",
+      sugestao: "brise",
+      origem: "VAZ BATEL - PR - 200X50 - OAK\\SITE",
+      pecas: [
+        { src: "img/vaz-batel/01.webp", alt: "Obra Vaz Batel, PR — 200×50 na cor Oak (1)", w: 2560, h: 1916 },
+        { src: "img/vaz-batel/02.webp", alt: "Obra Vaz Batel, PR — 200×50 na cor Oak (2)", w: 2560, h: 1916 },
+        { src: "img/vaz-batel/03.webp", alt: "Obra Vaz Batel, PR — 200×50 na cor Oak (3)", w: 1500, h: 1124 }
+      ]
+    },
+
+    {
+      id: "villa-jardins",
+      nome: "Villa Jardins",
+      cidade: "",
+      uf: "DF",
+      produto: "brise",
+      perfil: "100×50",
+      cor: "Red Cedar",
+      sugestao: "revestimento",
+      nota: "Fotos de celular; so a 2 mostra o produto de perto",
+      origem: "VILLA JARDINS - DF - 100X50 - RED CEDAR",
+      pecas: [
+        { src: "img/villa-jardins/01.webp", alt: "Obra Villa Jardins, DF — 100×50 na cor Red Cedar (1)", w: 1600, h: 1200 },
+        { src: "img/villa-jardins/02.webp", alt: "Obra Villa Jardins, DF — 100×50 na cor Red Cedar (2)", w: 1600, h: 1200 }
+      ]
+    },
+
+    {
       id: "condominio-zenith",
       nome: "Condomínio Zenith",
       cidade: "Curitiba",
@@ -314,7 +585,7 @@ window.PORTFOLIO = {
       cidade: "São Paulo",
       uf: "SP",
       produto: "revestimento",
-      perfil: "124×20 · brise e forro",
+      perfil: "124×20 ",
       cor: "Oak",
       origem: "JHA CORPORATE BOUTIQUE - SP - 124X20 - OAK - BRISE E FORRO",
       pecas: [
@@ -325,9 +596,76 @@ window.PORTFOLIO = {
     },
 
     {
+      id: "nautic",
+      nome: "Nautic",
+      cidade: "",
+      uf: "SC",
+      produto: "revestimento",
+      perfil: "182×15 e 170×12 testeira",
+      cor: "Tasmania Oak",
+      sugestao: "forro",
+      nota: "Os melhores quadros trazem carimbo de data no canto; ficaram de fora",
+      origem: "NAUTIC - SC - 182X15 E 170X12 TESTEIRA - TASMANIA OAK",
+      pecas: [
+        { src: "img/nautic/01.webp", alt: "Obra Nautic, SC — 182×15 e 170×12 testeira na cor Tasmania Oak (1)", w: 1440, h: 2560 },
+        { src: "img/nautic/02.webp", alt: "Obra Nautic, SC — 182×15 e 170×12 testeira na cor Tasmania Oak (2)", w: 1440, h: 2560 }
+      ]
+    },
+
+    {
+      id: "parque-da-cidade",
+      nome: "Parque da Cidade",
+      cidade: "",
+      uf: "PA",
+      produto: "revestimento",
+      perfil: "184×20",
+      cor: "Red Cedar",
+      sugestao: "forro",
+      origem: "PARQUE DA CIDADE - PA - 184X20 RED CEDAR",
+      pecas: [
+        { src: "img/parque-da-cidade/01.webp", alt: "Obra Parque da Cidade, PA — 184×20 na cor Red Cedar (1)", w: 1600, h: 1200 },
+        { src: "img/parque-da-cidade/02.webp", alt: "Obra Parque da Cidade, PA — 184×20 na cor Red Cedar (2)", w: 1400, h: 934 },
+        { src: "img/parque-da-cidade/03.webp", alt: "Obra Parque da Cidade, PA — 184×20 na cor Red Cedar (3)", w: 1400, h: 934 }
+      ]
+    },
+
+    {
+      id: "petra",
+      nome: "Petra",
+      cidade: "",
+      uf: "BA",
+      produto: "revestimento",
+      perfil: "124×20",
+      cor: "Red Cedar",
+      sugestao: "forro",
+      origem: "PETRA - BA - ALMEIDA CARNEIRO - 124X20 - RED CEDAR",
+      pecas: [
+        { src: "img/petra/01.webp", alt: "Obra Petra, BA — 124×20 na cor Red Cedar (1)", w: 2560, h: 1706 },
+        { src: "img/petra/02.webp", alt: "Obra Petra, BA — 124×20 na cor Red Cedar (2)", w: 2560, h: 1922 },
+        { src: "img/petra/03.webp", alt: "Obra Petra, BA — 124×20 na cor Red Cedar (3)", w: 2560, h: 1820 }
+      ]
+    },
+
+    {
+      id: "residencial-juliana",
+      nome: "Residencial Juliana",
+      cidade: "",
+      uf: "PR",
+      produto: "revestimento",
+      perfil: "217×25 e 25×25",
+      cor: "Teak",
+      sugestao: "revestimento",
+      origem: "RESIDENCIAL JULIANA - PR - 217X25 E 25X25 - TEAK",
+      pecas: [
+        { src: "img/residencial-juliana/01.webp", alt: "Obra Residencial Juliana, PR — 217×25 e 25×25 na cor Teak (1)", w: 1600, h: 900 },
+        { src: "img/residencial-juliana/02.webp", alt: "Obra Residencial Juliana, PR — 217×25 e 25×25 na cor Teak (2)", w: 1200, h: 1600 }
+      ]
+    },
+
+    {
       id: "mostra-black-2012",
       nome: "Mostra Black 2012",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "deck",
       perfil: "Geração Panel",
@@ -343,7 +681,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-felipe-cama",
       nome: "Residencial Felipe Cama",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "deck",
       perfil: "150×22",
@@ -375,10 +713,10 @@ window.PORTFOLIO = {
     {
       id: "salt",
       nome: "Salt",
-      cidade: "",
+      cidade: "Itajaí",
       uf: "SC",
       produto: "muxarabi",
-      perfil: "100×100",
+      perfil: "25x50 - Muxarabi 100x100",
       cor: "Red Cedar",
       origem: "SALT - SC - MUXARABI 100X100 - RED CEDAR",
       pecas: [
@@ -389,86 +727,19 @@ window.PORTFOLIO = {
     },
 
     {
-      id: "biotique",
-      nome: "Biotique",
-      cidade: "Porto Ferraz",
-      uf: "",
-      produto: "",
-      perfil: "25×50",
-      cor: "Oak",
-      sugestao: "revestimento",
-      origem: "BIOTIQUE - PORTO FERRAZ - 25x50 - OAK",
-      pecas: [
-        { src: "img/biotique/01.webp", alt: "Obra Biotique, Porto Ferraz — 25×50 na cor Oak (1)", w: 900, h: 1600 },
-        { src: "img/biotique/02.webp", alt: "Obra Biotique, Porto Ferraz — 25×50 na cor Oak (2)", w: 1200, h: 1600 },
-        { src: "img/biotique/03.webp", alt: "Obra Biotique, Porto Ferraz — 25×50 na cor Oak (3)", w: 1920, h: 1282 }
-      ]
-    },
-
-    {
-      id: "construpetro-serenar",
-      nome: "Construpetro Serenar",
+      id: "residencial-muxarabi",
+      nome: "Residencial Muxarabi",
       cidade: "",
-      uf: "DF",
-      produto: "",
-      perfil: "100×50 Classic",
-      cor: "Café e Areia",
-      sugestao: "brise",
-      nota: "Obra ainda em terra batida; so uma foto se sustenta",
-      origem: "CONSTRUPETRO SERENAR - DF - 100X50 CLASSIC CAFÉ E AREIA",
-      pecas: [
-        { src: "img/construpetro-serenar/01.webp", alt: "Obra Construpetro Serenar, DF — 100×50 Classic na cor Café e Areia (1)", w: 960, h: 1280 }
-      ]
-    },
-
-    {
-      id: "ekos-campeche",
-      nome: "Ekos Saúde Integrativa Campeche",
-      cidade: "",
-      uf: "SC",
-      produto: "",
-      perfil: "250×50",
-      cor: "Teak",
-      sugestao: "brise",
-      origem: "EKOS SAÚDE INTEGRATIVA CAMPECHE - SC - 250X50 - TEAK\\FOTOS EKOS CAMPECHE - LESCO-20250707T144555Z-1-001\\FOTOS EKOS CAMPECHE - LESCO - BRISE",
-      pecas: [
-        { src: "img/ekos-campeche/01.webp", alt: "Obra Ekos Saúde Integrativa Campeche, SC — 250×50 na cor Teak (1)", w: 1706, h: 2560 },
-        { src: "img/ekos-campeche/02.webp", alt: "Obra Ekos Saúde Integrativa Campeche, SC — 250×50 na cor Teak (2)", w: 2560, h: 1706 },
-        { src: "img/ekos-campeche/03.webp", alt: "Obra Ekos Saúde Integrativa Campeche, SC — 250×50 na cor Teak (3)", w: 1706, h: 2560 }
-      ]
-    },
-
-    {
-      id: "leben-225",
-      nome: "Leben 225",
-      cidade: "",
-      uf: "DF",
-      produto: "",
-      perfil: "150×50",
+      uf: "SP",
+      produto: "muxarabi",
+      perfil: "100×100",
       cor: "Red Cedar",
-      sugestao: "brise",
-      nota: "Canteiro ainda em terra vermelha no resto do material",
-      origem: "LEBEN 225  - DF - 150X50 RED CEDAR",
+      sugestao: "muxarabi",
+      origem: "RESIDENCIAL MUXARABI - SP - 100X100 - RED CEDAR\\tratadas",
       pecas: [
-        { src: "img/leben-225/01.webp", alt: "Obra Leben 225, DF — 150×50 na cor Red Cedar (1)", w: 720, h: 1600 },
-        { src: "img/leben-225/02.webp", alt: "Obra Leben 225, DF — 150×50 na cor Red Cedar (2)", w: 720, h: 1600 }
-      ]
-    },
-
-    {
-      id: "nautic",
-      nome: "Nautic",
-      cidade: "",
-      uf: "SC",
-      produto: "",
-      perfil: "182×15 e 170×12 testeira",
-      cor: "Tasmania Oak",
-      sugestao: "forro",
-      nota: "Os melhores quadros trazem carimbo de data no canto; ficaram de fora",
-      origem: "NAUTIC - SC - 182X15 E 170X12 TESTEIRA - TASMANIA OAK",
-      pecas: [
-        { src: "img/nautic/01.webp", alt: "Obra Nautic, SC — 182×15 e 170×12 testeira na cor Tasmania Oak (1)", w: 1440, h: 2560 },
-        { src: "img/nautic/02.webp", alt: "Obra Nautic, SC — 182×15 e 170×12 testeira na cor Tasmania Oak (2)", w: 1440, h: 2560 }
+        { src: "img/residencial-muxarabi/01.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (1)", w: 900, h: 1600 },
+        { src: "img/residencial-muxarabi/02.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (2)", w: 900, h: 1600 },
+        { src: "img/residencial-muxarabi/03.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (3)", w: 900, h: 1600 }
       ]
     },
 
@@ -494,7 +765,7 @@ window.PORTFOLIO = {
       nome: "NR Sports",
       cidade: "",
       uf: "SP",
-      produto: "",
+      produto: "forro",
       perfil: "Line 40×45",
       cor: "Tasmania Oak",
       sugestao: "forro",
@@ -503,277 +774,6 @@ window.PORTFOLIO = {
       pecas: [
         { src: "img/nr-sports/01.webp", alt: "Obra NR Sports, SP — Line 40×45 na cor Tasmania Oak (1)", w: 1200, h: 1600 },
         { src: "img/nr-sports/02.webp", alt: "Obra NR Sports, SP — Line 40×45 na cor Tasmania Oak (2)", w: 960, h: 1280 }
-      ]
-    },
-
-    {
-      id: "olimpya-tecna",
-      nome: "Olimpya Tecna",
-      cidade: "",
-      uf: "DF",
-      produto: "",
-      perfil: "150×50",
-      cor: "Red Cedar",
-      sugestao: "brise",
-      origem: "OLIMPYA TECNA - DF - 150X50 - RED CEDAR\\SITE",
-      pecas: [
-        { src: "img/olimpya-tecna/01.webp", alt: "Obra Olimpya Tecna, DF — 150×50 na cor Red Cedar (1)", w: 2560, h: 1708 },
-        { src: "img/olimpya-tecna/02.webp", alt: "Obra Olimpya Tecna, DF — 150×50 na cor Red Cedar (2)", w: 2560, h: 1710 },
-        { src: "img/olimpya-tecna/03.webp", alt: "Obra Olimpya Tecna, DF — 150×50 na cor Red Cedar (3)", w: 2560, h: 1708 }
-      ]
-    },
-
-    {
-      id: "parque-da-cidade",
-      nome: "Parque da Cidade",
-      cidade: "",
-      uf: "PA",
-      produto: "",
-      perfil: "184×20",
-      cor: "Red Cedar",
-      sugestao: "forro",
-      origem: "PARQUE DA CIDADE - PA - 184X20 RED CEDAR",
-      pecas: [
-        { src: "img/parque-da-cidade/01.webp", alt: "Obra Parque da Cidade, PA — 184×20 na cor Red Cedar (1)", w: 1600, h: 1200 },
-        { src: "img/parque-da-cidade/02.webp", alt: "Obra Parque da Cidade, PA — 184×20 na cor Red Cedar (2)", w: 1400, h: 934 },
-        { src: "img/parque-da-cidade/03.webp", alt: "Obra Parque da Cidade, PA — 184×20 na cor Red Cedar (3)", w: 1400, h: 934 }
-      ]
-    },
-
-    {
-      id: "petra",
-      nome: "Petra",
-      cidade: "",
-      uf: "BA",
-      produto: "",
-      perfil: "124×20",
-      cor: "Red Cedar",
-      sugestao: "forro",
-      origem: "PETRA - BA - ALMEIDA CARNEIRO - 124X20 - RED CEDAR",
-      pecas: [
-        { src: "img/petra/01.webp", alt: "Obra Petra, BA — 124×20 na cor Red Cedar (1)", w: 2560, h: 1706 },
-        { src: "img/petra/02.webp", alt: "Obra Petra, BA — 124×20 na cor Red Cedar (2)", w: 2560, h: 1922 },
-        { src: "img/petra/03.webp", alt: "Obra Petra, BA — 124×20 na cor Red Cedar (3)", w: 2560, h: 1820 }
-      ]
-    },
-
-    {
-      id: "plaza-polo-shopping",
-      nome: "Plaza Polo Shopping",
-      cidade: "",
-      uf: "SP",
-      produto: "",
-      perfil: "150×50",
-      cor: "Teak",
-      sugestao: "revestimento",
-      origem: "PLAZA POLO SHOPPING - SP - 150X50 - TEAK",
-      pecas: [
-        { src: "img/plaza-polo-shopping/01.webp", alt: "Obra Plaza Polo Shopping, SP — 150×50 na cor Teak (1)", w: 1200, h: 1600 },
-        { src: "img/plaza-polo-shopping/02.webp", alt: "Obra Plaza Polo Shopping, SP — 150×50 na cor Teak (2)", w: 1200, h: 1600 },
-        { src: "img/plaza-polo-shopping/03.webp", alt: "Obra Plaza Polo Shopping, SP — 150×50 na cor Teak (3)", w: 1200, h: 1600 }
-      ]
-    },
-
-    {
-      id: "residencial-cacupe",
-      nome: "Residencial Cacupé",
-      cidade: "",
-      uf: "SC",
-      produto: "",
-      perfil: "124×20 e 50×25",
-      cor: "Oak",
-      sugestao: "brise",
-      origem: "RESIDENCIAL CACUPÉ - SC - 124X20, 50X25 - OAK",
-      pecas: [
-        { src: "img/residencial-cacupe/01.webp", alt: "Obra Residencial Cacupé, SC — 124×20 e 50×25 na cor Oak (1)", w: 1706, h: 2560 },
-        { src: "img/residencial-cacupe/02.webp", alt: "Obra Residencial Cacupé, SC — 124×20 e 50×25 na cor Oak (2)", w: 2560, h: 1706 },
-        { src: "img/residencial-cacupe/03.webp", alt: "Obra Residencial Cacupé, SC — 124×20 e 50×25 na cor Oak (3)", w: 1706, h: 2560 }
-      ]
-    },
-
-    {
-      id: "residencial-casa-mansa",
-      nome: "Residencial Casa Mansa",
-      cidade: "",
-      uf: "RS",
-      produto: "",
-      perfil: "215×30 e 400×50",
-      cor: "Tasmania Oak e Red Cedar",
-      sugestao: "revestimento",
-      origem: "RESIDENCIAL CASA MANSA - RS - 215X30 TASMANIA OAK E 100X50 X 4 (400X50) - RED CEDAR",
-      pecas: [
-        { src: "img/residencial-casa-mansa/01.webp", alt: "Obra Residencial Casa Mansa, RS — 215×30 e 400×50 na cor Tasmania Oak e Red Cedar (1)", w: 2560, h: 1448 },
-        { src: "img/residencial-casa-mansa/02.webp", alt: "Obra Residencial Casa Mansa, RS — 215×30 e 400×50 na cor Tasmania Oak e Red Cedar (2)", w: 2560, h: 1558 },
-        { src: "img/residencial-casa-mansa/03.webp", alt: "Obra Residencial Casa Mansa, RS — 215×30 e 400×50 na cor Tasmania Oak e Red Cedar (3)", w: 2560, h: 1706 }
-      ]
-    },
-
-    {
-      id: "residencial-eduardo",
-      nome: "Residencial Eduardo",
-      cidade: "",
-      uf: "PR",
-      produto: "",
-      perfil: "217×25 e 25×25",
-      cor: "Red Cedar",
-      sugestao: "brise",
-      origem: "RESIDENCIAL EDUARDO - PR - 217X25 E 25X25 - RED CEDAR",
-      pecas: [
-        { src: "img/residencial-eduardo/01.webp", alt: "Obra Residencial Eduardo, PR — 217×25 e 25×25 na cor Red Cedar (1)", w: 900, h: 1600 },
-        { src: "img/residencial-eduardo/02.webp", alt: "Obra Residencial Eduardo, PR — 217×25 e 25×25 na cor Red Cedar (2)", w: 1600, h: 1256 },
-        { src: "img/residencial-eduardo/03.webp", alt: "Obra Residencial Eduardo, PR — 217×25 e 25×25 na cor Red Cedar (3)", w: 852, h: 1600 }
-      ]
-    },
-
-    {
-      id: "residencial-hanna-conrado",
-      nome: "Residencial Hanna Conrado",
-      cidade: "",
-      uf: "RS",
-      produto: "",
-      perfil: "400×35",
-      cor: "Walnut",
-      sugestao: "brise",
-      origem: "RESIDENCIAL HANNA CONRADO - RS - 100X35 X 4 = 400X35 - WALNUT",
-      pecas: [
-        { src: "img/residencial-hanna-conrado/01.webp", alt: "Obra Residencial Hanna Conrado, RS — 400×35 na cor Walnut (1)", w: 1200, h: 1599 },
-        { src: "img/residencial-hanna-conrado/02.webp", alt: "Obra Residencial Hanna Conrado, RS — 400×35 na cor Walnut (2)", w: 1922, h: 2560 },
-        { src: "img/residencial-hanna-conrado/03.webp", alt: "Obra Residencial Hanna Conrado, RS — 400×35 na cor Walnut (3)", w: 1922, h: 2560 }
-      ]
-    },
-
-    {
-      id: "residencial-juliana",
-      nome: "Residencial Juliana",
-      cidade: "",
-      uf: "PR",
-      produto: "",
-      perfil: "217×25 e 25×25",
-      cor: "Teak",
-      sugestao: "revestimento",
-      origem: "RESIDENCIAL JULIANA - PR - 217X25 E 25X25 - TEAK",
-      pecas: [
-        { src: "img/residencial-juliana/01.webp", alt: "Obra Residencial Juliana, PR — 217×25 e 25×25 na cor Teak (1)", w: 1600, h: 900 },
-        { src: "img/residencial-juliana/02.webp", alt: "Obra Residencial Juliana, PR — 217×25 e 25×25 na cor Teak (2)", w: 1200, h: 1600 }
-      ]
-    },
-
-    {
-      id: "residencial-milton",
-      nome: "Residencial Milton",
-      cidade: "",
-      uf: "PR",
-      produto: "",
-      perfil: "217×25 e 400×50",
-      cor: "Teak",
-      sugestao: "brise",
-      origem: "RESIDENCIAL MILTON - PR - 217X25 E 400X50 TEAK",
-      pecas: [
-        { src: "img/residencial-milton/01.webp", alt: "Obra Residencial Milton, PR — 217×25 e 400×50 na cor Teak (1)", w: 720, h: 1280 },
-        { src: "img/residencial-milton/02.webp", alt: "Obra Residencial Milton, PR — 217×25 e 400×50 na cor Teak (2)", w: 720, h: 1280 },
-        { src: "img/residencial-milton/03.webp", alt: "Obra Residencial Milton, PR — 217×25 e 400×50 na cor Teak (3)", w: 720, h: 1280 }
-      ]
-    },
-
-    {
-      id: "residencial-muxarabi",
-      nome: "Residencial Muxarabi",
-      cidade: "",
-      uf: "SP",
-      produto: "",
-      perfil: "100×100",
-      cor: "Red Cedar",
-      sugestao: "muxarabi",
-      origem: "RESIDENCIAL MUXARABI - SP - 100X100 - RED CEDAR\\tratadas",
-      pecas: [
-        { src: "img/residencial-muxarabi/01.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (1)", w: 900, h: 1600 },
-        { src: "img/residencial-muxarabi/02.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (2)", w: 900, h: 1600 },
-        { src: "img/residencial-muxarabi/03.webp", alt: "Obra Residencial Muxarabi, SP — 100×100 na cor Red Cedar (3)", w: 900, h: 1600 }
-      ]
-    },
-
-    {
-      id: "residencial-nh",
-      nome: "Residencial NH",
-      cidade: "",
-      uf: "SP",
-      produto: "",
-      perfil: "Geração Panel",
-      cor: "a confirmar",
-      sugestao: "revestimento",
-      origem: "RESIDENCIAL NH - SP - GERAÇÃO PANEL",
-      pecas: [
-        { src: "img/residencial-nh/01.webp", alt: "Obra Residencial NH, SP — Geração Panel (1)", w: 1500, h: 1000 },
-        { src: "img/residencial-nh/02.webp", alt: "Obra Residencial NH, SP — Geração Panel (2)", w: 1500, h: 1500 },
-        { src: "img/residencial-nh/03.webp", alt: "Obra Residencial NH, SP — Geração Panel (3)", w: 1500, h: 1000 }
-      ]
-    },
-
-    {
-      id: "residencial-una",
-      nome: "Residencial Una",
-      cidade: "",
-      uf: "SP",
-      produto: "",
-      perfil: "25×25",
-      cor: "Walnut",
-      sugestao: "revestimento",
-      origem: "RESIDENCIAL UNA - SP - 25X25 - WALNUT\\SITE",
-      pecas: [
-        { src: "img/residencial-una/01.webp", alt: "Obra Residencial Una, SP — 25×25 na cor Walnut (1)", w: 1706, h: 2560 },
-        { src: "img/residencial-una/02.webp", alt: "Obra Residencial Una, SP — 25×25 na cor Walnut (2)", w: 2560, h: 1706 },
-        { src: "img/residencial-una/03.webp", alt: "Obra Residencial Una, SP — 25×25 na cor Walnut (3)", w: 2560, h: 1706 }
-      ]
-    },
-
-    {
-      id: "restaurante-bossa",
-      nome: "Restaurante Bossa",
-      cidade: "",
-      uf: "SP",
-      produto: "",
-      perfil: "400×50",
-      cor: "Tasmania Oak",
-      sugestao: "brise",
-      origem: "RESTAURANTE BOSSA - SP - 400X50 - TASMANIA OAK",
-      pecas: [
-        { src: "img/restaurante-bossa/01.webp", alt: "Obra Restaurante Bossa, SP — 400×50 na cor Tasmania Oak (1)", w: 1706, h: 2560 },
-        { src: "img/restaurante-bossa/02.webp", alt: "Obra Restaurante Bossa, SP — 400×50 na cor Tasmania Oak (2)", w: 1706, h: 2560 },
-        { src: "img/restaurante-bossa/03.webp", alt: "Obra Restaurante Bossa, SP — 400×50 na cor Tasmania Oak (3)", w: 1500, h: 1000 }
-      ]
-    },
-
-    {
-      id: "vaz-batel",
-      nome: "Vaz Batel",
-      cidade: "",
-      uf: "PR",
-      produto: "",
-      perfil: "200×50",
-      cor: "Oak",
-      sugestao: "brise",
-      origem: "VAZ BATEL - PR - 200X50 - OAK\\SITE",
-      pecas: [
-        { src: "img/vaz-batel/01.webp", alt: "Obra Vaz Batel, PR — 200×50 na cor Oak (1)", w: 2560, h: 1916 },
-        { src: "img/vaz-batel/02.webp", alt: "Obra Vaz Batel, PR — 200×50 na cor Oak (2)", w: 2560, h: 1916 },
-        { src: "img/vaz-batel/03.webp", alt: "Obra Vaz Batel, PR — 200×50 na cor Oak (3)", w: 1500, h: 1124 }
-      ]
-    },
-
-    {
-      id: "villa-jardins",
-      nome: "Villa Jardins",
-      cidade: "",
-      uf: "DF",
-      produto: "",
-      perfil: "100×50",
-      cor: "Red Cedar",
-      sugestao: "revestimento",
-      nota: "Fotos de celular; so a 2 mostra o produto de perto",
-      origem: "VILLA JARDINS - DF - 100X50 - RED CEDAR",
-      pecas: [
-        { src: "img/villa-jardins/01.webp", alt: "Obra Villa Jardins, DF — 100×50 na cor Red Cedar (1)", w: 1600, h: 1200 },
-        { src: "img/villa-jardins/02.webp", alt: "Obra Villa Jardins, DF — 100×50 na cor Red Cedar (2)", w: 1600, h: 1200 }
       ]
     }
   ]
