@@ -615,7 +615,7 @@ window.PORTFOLIO = {
     {
       id: "nautic",
       nome: "Nautic",
-      cidade: "",
+      cidade: "Florianópolis",
       uf: "SC",
       produto: "revestimento",
       perfil: "182×15 e 170×12 testeira",
@@ -632,7 +632,7 @@ window.PORTFOLIO = {
     {
       id: "parque-da-cidade",
       nome: "Parque da Cidade",
-      cidade: "",
+      cidade: "Belém",
       uf: "PA",
       produto: "revestimento",
       perfil: "184×20",
@@ -649,7 +649,7 @@ window.PORTFOLIO = {
     {
       id: "petra",
       nome: "Petra",
-      cidade: "",
+      cidade: "Ilhéus",
       uf: "BA",
       produto: "revestimento",
       perfil: "124×20",
@@ -666,7 +666,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-juliana",
       nome: "Residencial Juliana",
-      cidade: "",
+      cidade: "Curitiba",
       uf: "PR",
       produto: "revestimento",
       perfil: "217×25 e 25×25",
@@ -714,7 +714,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-valeria",
       nome: "Residencial Valéria",
-      cidade: "",
+      cidade: "Curitiba",
       uf: "PR",
       produto: "muxarabi",
       perfil: "30×60 · deck",
@@ -746,7 +746,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-muxarabi",
       nome: "Residencial Muxarabi",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "muxarabi",
       perfil: "100×100",
