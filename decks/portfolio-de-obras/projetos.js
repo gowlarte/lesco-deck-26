@@ -231,7 +231,7 @@ window.PORTFOLIO = {
     {
       id: "biotique",
       nome: "Biotique",
-      cidade: "Porto Ferraz",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
       perfil: "25×50",
@@ -298,7 +298,7 @@ window.PORTFOLIO = {
     {
       id: "olimpya-tecna",
       nome: "Olimpya Tecna",
-      cidade: "",
+      cidade: "Brasília",
       uf: "DF",
       produto: "brise",
       perfil: "150×50",
@@ -315,7 +315,7 @@ window.PORTFOLIO = {
     {
       id: "plaza-polo-shopping",
       nome: "Plaza Polo Shopping",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
       perfil: "150×50",
@@ -332,7 +332,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-cacupe",
       nome: "Residencial Cacupé",
-      cidade: "",
+      cidade: "Florianópolis",
       uf: "SC",
       produto: "brise",
       perfil: "124×20 e 50×25",
@@ -349,7 +349,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-casa-mansa",
       nome: "Residencial Casa Mansa",
-      cidade: "",
+      cidade: "Xangri-lá",
       uf: "RS",
       produto: "brise",
       perfil: "215×30 e 400×50",
@@ -366,7 +366,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-eduardo",
       nome: "Residencial Eduardo",
-      cidade: "",
+      cidade: "Curitiba",
       uf: "PR",
       produto: "brise",
       perfil: "217×25 e 25×25",
@@ -383,7 +383,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-hanna-conrado",
       nome: "Residencial Hanna Conrado",
-      cidade: "",
+      cidade: "Xangri-lá",
       uf: "RS",
       produto: "brise",
       perfil: "400×35",
@@ -400,7 +400,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-milton",
       nome: "Residencial Milton",
-      cidade: "",
+      cidade: "Curitiba",
       uf: "PR",
       produto: "brise",
       perfil: "217×25 e 400×50",
@@ -417,11 +417,11 @@ window.PORTFOLIO = {
     {
       id: "residencial-nh",
       nome: "Residencial NH",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
       perfil: "Geração Panel",
-      cor: "a confirmar",
+      cor: "Tasmania Oak",
       sugestao: "revestimento",
       origem: "RESIDENCIAL NH - SP - GERAÇÃO PANEL",
       pecas: [
@@ -434,7 +434,7 @@ window.PORTFOLIO = {
     {
       id: "residencial-una",
       nome: "Residencial Una",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
       perfil: "25×25",
@@ -451,10 +451,10 @@ window.PORTFOLIO = {
     {
       id: "restaurante-bossa",
       nome: "Restaurante Bossa",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "brise",
-      perfil: "400×50",
+      perfil: "400×50 - Geração Panel",
       cor: "Tasmania Oak",
       sugestao: "brise",
       origem: "RESTAURANTE BOSSA - SP - 400X50 - TASMANIA OAK",
@@ -468,7 +468,7 @@ window.PORTFOLIO = {
     {
       id: "vaz-batel",
       nome: "Vaz Batel",
-      cidade: "",
+      cidade: "Curitiba",
       uf: "PR",
       produto: "brise",
       perfil: "200×50",
@@ -485,7 +485,7 @@ window.PORTFOLIO = {
     {
       id: "villa-jardins",
       nome: "Villa Jardins",
-      cidade: "",
+      cidade: "Brasília",
       uf: "DF",
       produto: "brise",
       perfil: "100×50",
@@ -763,7 +763,7 @@ window.PORTFOLIO = {
     {
       id: "nr-sports",
       nome: "NR Sports",
-      cidade: "",
+      cidade: "São Paulo",
       uf: "SP",
       produto: "forro",
       perfil: "Line 40×45",
