@@ -62,17 +62,29 @@
    apenas — o filme institucional e o lockup logo depois dele. Até lá a
    marca na tela é a de sempre, a que o motor serve a qualquer deck.
 
-   Quem for mexer: não ponha o símbolo das quatro barras em slide nenhum
-   antes da revelação, nem como enfeite. O grafismo de bandas pode; ele é
-   outro elemento, e MOTION.md §4 é explícito quanto a isso.
+   Quem for mexer: o símbolo das quatro barras pode aparecer desde a capa —
+   ele já está na arte do designer e no canto das aberturas de projeto. O
+   que não pode é o LOGOTIPO completo (símbolo + LESCO + ®) antes da
+   revelação. É a diferença entre dar uma pista e entregar o fim.
 
    ---------------------------------------------------------------------------
    PENDÊNCIAS ANTES DA LIVE
 
-     · Tipologia e cor da Casa Maringá — o caminho da pasta diz "material a
+   Esperando arquivo de quem pediu:
+
+     · Vídeo e fotos a mais no capítulo da Decathlon, com a Casa Valéria
+       como referência
+     · Vídeo no capítulo de Curitiba (o muxarabi)
+     · Foto da fachada pronta da Leben, para a abertura — hoje está a vista
+       aérea do canteiro
+     · Texto final do slide "A curva orgânica pediu peça feita", da Leben
+     · Desenho do perfil (o mesmo para todas, do anexo ModularKit) e o
+       desenho do sistema da Leben
+
+   Esperando a Engenharia:
+
+     · Perfil e cor da casa de Maringá — o caminho da pasta diz "material a
        confirmar" e não se deduz produto por foto
-     · Tipologia da Leben 225 — o caminho traz perfil e cor, não a aplicação
-     · Área, prazo e construtora de cada obra, se a live for citar números
 
    Valor escrito como 'a confirmar' numa ficha aparece marcado no slide, de
    propósito: é o lembrete do que falta fechar.
@@ -145,12 +157,15 @@ window.DECK = {
       eyebrow: 'Portfólio Lesco',
       title: 'Cinco linhas,\num só material',
       sub: 'Madeira ecológica em todas: o mesmo compósito, sem manutenção, com 10 anos de garantia contra desbotamento, empenamento e trincas.',
+      /* As chamadas de quatro linhas são as da revisão. Revestimento não
+         estava na lista e ficou com a descrição anterior — se era para
+         sair, o título vira "Quatro linhas". */
       items: [
-        { nome: 'Brise',        texto: 'Controla sol e vista na fachada.',           src: 'img/decathlon/fachada.webp', focal: '50% 55%', alt: 'Brise de madeira ecológica na fachada da Decathlon Tietê' },
+        { nome: 'Brise',        texto: 'Controle solar.',                            src: 'img/decathlon/fachada.webp', focal: '50% 55%', alt: 'Brise de madeira ecológica na fachada da Decathlon Tietê' },
         { nome: 'Revestimento', texto: 'Fachadas e paredes, por dentro e por fora.',  src: 'img/biotique/hall.webp',     alt: 'Hall revestido em madeira ecológica' },
-        { nome: 'Forro',        texto: 'O mesmo perfil levado para o teto.',          src: 'img/biotique/fitness.webp',  alt: 'Forro em madeira ecológica na academia do Biotique' },
-        { nome: 'Deck',         texto: 'Piso externo, em volta de piscina e jardim.', src: 'img/curitiba/deck.webp',     alt: 'Deck em madeira ecológica' },
-        { nome: 'Muxarabi',     texto: 'A trama que filtra luz e olhar.',             src: 'img/curitiba/muxarabi.webp', alt: 'Muxarabi em madeira ecológica' }
+        { nome: 'Forro',        texto: 'Ripado compondo o forro.',                   src: 'img/biotique/fitness.webp',  alt: 'Forro em madeira ecológica na academia do Biotique' },
+        { nome: 'Deck',         texto: 'A extensão do projeto, sem manutenção.',     src: 'img/curitiba/deck.webp',     alt: 'Deck em madeira ecológica' },
+        { nome: 'Muxarabi',     texto: 'Privacidade sofisticada.',                   src: 'img/curitiba/muxarabi.webp', alt: 'Muxarabi em madeira ecológica' }
       ]
     },
 
@@ -175,14 +190,16 @@ window.DECK = {
       notes: 'O diferencial que já está em prática: entregar o produto com o conhecimento de como instalá-lo. O espaçamento sai do projeto executivo, não da decisão do instalador em obra — é o que faz construtoras diferentes entregarem a mesma fachada. Ponte para o sumário: as cinco obras a seguir passaram por esse caminho.',
       eyebrow: 'Inteligência de arquitetura e engenharia',
       title: 'O que vai para a\nobra sai pronto\ndo projeto',
-      sub: 'A execução é do parceiro homologado. O sistema, o cálculo e a formação de quem executa são da Lesco.',
+      /* A frase é a da revisão, palavra por palavra: ela separa quem executa
+         de quem responde pela solução, e é essa a distinção que a live vende. */
+      sub: 'A execução é o parceiro homologado. A solução é da Lesco.',
       desenho: 'img/decathlon/ficha/sistema.svg',
       desenhoAlt: 'Desenho explodido do sistema porta-painel com os brises',
       legenda: 'Sistema porta-painel · Lesco + ModularKit',
       etapas: [
         { nome: 'Especificação',         texto: 'Perfil, cor e paginação definidos junto com o arquiteto.' },
         { nome: 'Projeto executivo',     texto: 'A engenharia fixa espaçamento e fixação antes da obra.' },
-        { nome: 'Sistema de instalação', texto: 'O painel é montado no chão e sobe com as posições marcadas.' },
+        { nome: 'Sistema de instalação', texto: 'O painel é montado na bancada e sobe com as posições marcadas.' },
         { nome: 'Execução homologada',   texto: 'Parceiro formado pela Lesco e 10 anos de garantia.' }
       ]
     },
@@ -191,20 +208,31 @@ window.DECK = {
       layout: 'sumario',
       label: 'As cinco obras',
       notes: 'O caminho da conversa. Dizer que a ordem vai do maior ao mais íntimo: começa numa fachada de 100 metros na marginal e termina dentro de uma casa em Maringá.',
-      /* Os nomes e as aplicações são os que a Engenharia fechou na revisão
-         de 7 de dezembro. Duas obras se chamam só "Residencial": quem as
-         separa é a cidade, na coluna da direita. */
+      /* A coluna da direita agora nomeia o SISTEMA de cada obra, e não o
+         produto e a cidade — é a lista da revisão, palavra por palavra. As
+         duas obras chamadas "Residencial" se separam aí: portas em
+         muxarabi numa, brises pivotantes na outra. A cidade saiu desta
+         tela e continua na abertura e na ficha de cada capítulo. */
       items: [
-        { name: 'Decathlon',   apoio: 'Brises · São Paulo, SP' },
-        { name: 'Leben 225',   apoio: 'Brises em ângulo · Brasília, DF' },
-        { name: 'Biotique',    apoio: 'Brises · São Paulo, SP' },
-        { name: 'Residencial', apoio: 'Muxarabi · Curitiba, PR' },
-        { name: 'Residencial', apoio: 'Brise pivotante · Maringá, PR' }
+        { name: 'Decathlon',   apoio: 'Sistema Modular Instalação' },
+        { name: 'Leben 225',   apoio: 'Instalação em Ângulo' },
+        { name: 'Biotique',    apoio: 'Sistema Curvo Modular de Instalação' },
+        { name: 'Residencial', apoio: 'Portas em Muxarabi' },
+        { name: 'Residencial', apoio: 'Brises Pivotantes' }
       ]
     },
 
     /* ===================================================================
        01 · DECATHLON TIETÊ — brise em fachada de varejo
+
+       PENDENTE: a revisão pede mais vídeo e foto neste capítulo, com a
+       Casa Valéria como referência do tipo de material. O arquivo vem
+       depois. Quando chegar, o lugar é entre o slide do sistema e a foto
+       de obra pronta — é ali que a conversa está na execução.
+
+       A pasta RESIDENCIAL VALÉRIA (muxarabi 30×60 Red Cedar) tem três
+       vídeos de WhatsApp, mas são 480 px em pé: servem de referência, não
+       de material de projeção. E é outra casa, não a de Curitiba.
        =================================================================== */
 
     {
@@ -225,7 +253,7 @@ window.DECK = {
     {
       layout: 'ficha',
       label: 'Decathlon — ficha técnica',
-      notes: 'Ficha curta. O que importa aqui é a combinação de dois perfis na mesma fachada: 75×25 e 50×25 alternados dão ritmo sem trocar de material. São 942 m² de fachada.',
+      notes: 'Ficha curta. O que importa aqui é a combinação de dois perfis na mesma fachada: 75×25 e 50×25 alternados dão ritmo sem trocar de material. São 942 m² de fachada. O ritmo de execução é o número que ninguém espera: 80 m² por dia com esse ripado — é o argumento de cronograma, e vale repetir no slide do sistema.',
       num: 1,
       title: 'Decathlon',
       uf: 'SP',
@@ -235,7 +263,10 @@ window.DECK = {
         ['Perfil', '75×25 e 50×25'],
         ['Cor', 'Red Cedar'],
         ['Sistema', 'Lesco + ModularKit'],
-        ['Área', '942 m²']
+        ['Área', '942 m²'],
+        /* Revisão: a rapidez de execução é argumento de obra, e por isso
+           entra na ficha em vez de ficar só na fala. */
+        ['Ritmo', '80 m²/dia']
       ],
       foto: 'img/decathlon/letreiro.webp',
       fotoAlt: 'Letreiro da Decathlon aplicado sobre o brise de madeira',
@@ -254,7 +285,7 @@ window.DECK = {
       alt: 'Loja Decathlon vista da marginal Tietê, com o volume superior em brise de madeira',
       focal: '50% 48%',
       eyebrow: 'Decathlon',
-      title: 'Um volume só,\nvisto a 80 km/h',
+      title: 'O volume visto\na 80 km/h',
       drift: true
     },
 
@@ -273,7 +304,7 @@ window.DECK = {
     {
       layout: 'duo',
       label: 'Decathlon — o sistema por trás',
-      notes: 'O que não aparece depois de pronto. A cremalheira recebe os perfis em posições já definidas no projeto executivo — o instalador não decide espaçamento em obra. É isso que faz cinco construtoras diferentes entregarem a mesma fachada.',
+      notes: 'O que não aparece depois de pronto. A cremalheira recebe os perfis em posições já definidas no projeto executivo — o instalador não decide espaçamento em obra. É isso que faz cinco construtoras diferentes entregarem a mesma fachada. FALAR O NÚMERO: com esse ripado a execução anda a 80 m² por dia. É o argumento de cronograma, e é o que a construtora leva da live.',
       eyebrow: 'Decathlon',
       title: 'O espaçamento\nvem do projeto',
       /* Revisão de 7 de dezembro: o painel é montado na BANCADA, e vai para
@@ -505,6 +536,10 @@ window.DECK = {
 
     /* ===================================================================
        04 · RESIDENCIAL CURITIBA — muxarabi e deck
+
+       PENDENTE: a revisão pede um vídeo neste capítulo. O arquivo vem
+       depois. O lugar natural é logo após o slide do muxarabi, antes das
+       visitas 360 — vídeo e 360 juntos cansam, e a 360 é a mais forte.
        =================================================================== */
 
     {
@@ -711,12 +746,16 @@ window.DECK = {
       notes: 'Fechamento que amarra as cinco, em vez de terminar na última foto. Cada linha corresponde a uma obra, na ordem em que apareceram — se alguém pedir exemplo, o exemplo é o capítulo que acabou de passar.',
       eyebrow: 'Fechamento',
       title: 'O que as cinco\nobras mostram',
+      /* As cinco linhas são as da revisão. A segunda mudou de conteúdo, e
+         não só de palavra: o que acompanha o raio passou a ser o
+         espaçamento E a angulação — é o mesmo fato que corrigiu o slide da
+         Leben, onde teve corte em ângulo. */
       items: [
-        { label: 'A mesma peça resolve escalas diferentes', text: 'Da fachada de varejo na marginal à trama de uma casa.' },
-        { label: 'Curva não pede peça especial', text: 'O que acompanha o raio é o espaçamento, não o perfil.' },
-        { label: 'Um perfil atende o edifício inteiro', text: 'No Biotique, o mesmo 25×50 do fitness ao salão de festas.' },
-        { label: 'Cor única, texturas diferentes', text: 'Em Curitiba, muxarabi e deck no mesmo Red Cedar.' },
-        { label: 'A madeira pode ser o volume', text: 'Em Maringá ela não reveste a casa: ela é a casa.' }
+        { label: 'O mesmo produto resolve escalas diferentes', text: 'Desde escalas residenciais a comerciais.' },
+        { label: 'A curva não pede peça especial', text: 'O que acompanha o raio é o espaçamento e a angulação.' },
+        { label: 'O mesmo brise atende diferentes aplicações', text: 'Tanto como revestimento de fachada, como forro.' },
+        { label: 'Cor única, texturas diferentes', text: 'Cada peça tem sua diferenciação de tonalidade.' },
+        { label: 'A madeira é o volume arquitetônico', text: 'Em Maringá ela não reveste a casa, ela é a casa.' }
       ]
     },
 
