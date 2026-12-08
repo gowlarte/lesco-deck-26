@@ -78,8 +78,8 @@
      · Arquivo do cartão do drone na Leben, em 4K — o filme da abertura
        hoje vem do cache do app do DJI, 720 de largura, e sobe 2,7 ×
      · Texto final do slide "A curva orgânica pediu peça feita", da Leben
-     · Desenho do perfil nas fichas do Biotique, de Curitiba e de Maringá
-       — Decathlon e Leben já usam os wireframes da biblioteca (ver
+     · Desenho do perfil nas fichas de Curitiba e de Maringá — Decathlon,
+       Leben e Biotique já usam os wireframes da biblioteca (ver
        desenhos.js); falta saber qual perfil vai em cada uma das outras
      · Desenho do sistema da Leben, que vai ser construído à parte
 
@@ -520,7 +520,12 @@ window.DECK = {
       ],
       foto: 'img/biotique/curva.webp',
       fotoAlt: 'Corredor curvo revestido em madeira ecológica',
-      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
+      /* Um perfil só no Biotique — é esse o argumento do capítulo. A peça
+         é a mesma 50×25 da Decathlon; aqui ela se chama 25×50, como está
+         na linha "Perfil" e no slide dos ambientes, por isso o `rotulo`. */
+      perfis: [
+        { svg: 'perfil-50x25', rotulo: '25 × 50', alt: 'Perfil 25 × 50 em perspectiva, com os rasgos de encaixe' }
+      ]
     },
 
     {

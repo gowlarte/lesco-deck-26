@@ -72,7 +72,7 @@
        exportação ter de esperar carregar. */
     var lib = global.DRAWINGS || {};
     var desenho = item && item.svg && typeof lib[item.svg] === 'function'
-      ? lib[item.svg](item.alt)
+      ? lib[item.svg](item.alt, item.rotulo)
       : '';
 
     if (desenho) {

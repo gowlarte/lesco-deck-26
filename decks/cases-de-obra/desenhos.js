@@ -496,6 +496,9 @@
 
      A medida no rótulo é a do nome do arquivo (75×25, 50×25), em
      milímetros, e é a mesma que aparece na linha "Perfil" da ficha.
+     Quando a ficha nomeia a peça na ordem inversa — o Biotique escreve
+     25×50 em todo o capítulo, e é a mesma peça — passe `rotulo` no item
+     para o desenho falar a língua do slide em vez de contradizê-lo.
      ===================================================================== */
 
   var PERFIL_MARGEM = 12;   /* folga em volta, em unidades do desenho */
@@ -505,11 +508,12 @@
     var W = larg + PERFIL_MARGEM * 2;
     var H = PERFIL_TITULO + alt + PERFIL_MARGEM * 2;
 
-    return function (descricao) {
+    return function (descricao, rotuloFicha) {
       var s = [];
+      var nome = rotuloFicha || rotulo;
 
       s.push('<text x="0" y="17" font-family="' + FONTE + '" font-size="17" ' +
-             'letter-spacing="0.5" fill="currentColor">' + esc(rotulo) + '</text>');
+             'letter-spacing="0.5" fill="currentColor">' + esc(nome) + '</text>');
 
       s.push('<g transform="translate(0,' + PERFIL_TITULO + ')" fill="none" ' +
              'stroke="currentColor" stroke-width="1.2" stroke-linecap="round" ' +
@@ -517,7 +521,7 @@
 
       return '<svg viewBox="' + (-PERFIL_MARGEM) + ' ' + (-PERFIL_MARGEM) + ' ' +
         W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' +
-        esc(descricao || ('Perfil ' + rotulo + ' em perspectiva')) + '">' +
+        esc(descricao || ('Perfil ' + nome + ' em perspectiva')) + '">' +
         s.join('') + '</svg>';
     };
   }
