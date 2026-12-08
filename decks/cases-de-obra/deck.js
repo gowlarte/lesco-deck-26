@@ -411,14 +411,20 @@ window.DECK = {
     },
 
     {
-      layout: 'photo',
+      layout: 'triptico',
       label: 'Leben — a obra em escala',
-      notes: 'Vídeo aéreo, ainda com o canteiro em terra vermelha. Usar para dar escala: é um conjunto inteiro, não uma fachada isolada. Dizer que o material de obra pronta ainda está sendo produzido — esta é a imagem mais recente que temos do conjunto.',
-      video: 'video/aerea.mp4',
-      poster: 'img/leben/aerea.webp',
-      alt: 'Vista aérea do conjunto Leben 225 em obra',
+      notes: 'Três voos do drone ao mesmo tempo, lado a lado. Usar para dar escala: é um conjunto inteiro, não uma fachada isolada — e são três ângulos da MESMA parede, que é o argumento da curva contínua. Dizer que o material de obra pronta ainda está sendo produzido; esta é a imagem mais recente que temos do conjunto.',
       eyebrow: 'Leben 225 · obra',
-      title: 'O conjunto\nem escala'
+      title: 'O conjunto\nem escala',
+      /* Os três voos de 14 de agosto, na pasta da Leben no Drive. Aqui o
+         formato de celular do drone deixa de ser problema e vira o próprio
+         layout: cada filme fica em pé, como foi gravado, e entra REDUZIDO
+         — o contrário do fundo deitado da abertura, que sobe 2,7 ×. */
+      media: [
+        { video: 'video/leben-escala-1.mp4', poster: 'img/leben/escala-1.webp', alt: 'A curva da fachada vista de fora, com o canteiro ainda em terra' },
+        { video: 'video/leben-escala-2.mp4', poster: 'img/leben/escala-2.webp', alt: 'O trecho reto da fachada ao longo do pátio interno' },
+        { video: 'video/leben-escala-3.mp4', poster: 'img/leben/escala-3.webp', alt: 'A parede de brises de perto, acompanhando a curva' }
+      ]
     },
 
     {

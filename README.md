@@ -1004,6 +1004,37 @@ sem mudar mais nada. Do mergulho inteiro (29 s) ficaram os últimos 9, que
 pátio de cima, e um corte 16:9 ali deixa a laje branca ocupando o slide e
 os brises escorrendo pelas bordas.
 
+### Tríptico — três telas em pé
+
+`triptico.js` divide o slide em painéis verticais, um filme em cada,
+e é a resposta ao problema de cima pelo outro lado: em vez de cortar uma
+faixa deitada do vídeo do drone e jogar fora dois terços da imagem, o
+slide se divide e cada filme fica **em pé, como foi gravado**.
+
+A conta sai bonita por acaso. Um terço de 1920 × 1080 é 640 × 1080, e a
+proporção disso (0,593) é quase a do vídeo do drone, 720 × 1280 (0,563).
+O arquivo entra **reduzido** a 0,889 e perde 58 px de altura no corte — ou
+seja, nada. O mesmo material que fica mole como fundo deitado fica nítido
+aqui.
+
+```js
+{
+  layout: 'triptico',
+  eyebrow: '…', title: '…',
+  media: [
+    { video: 'video/a.mp4', poster: 'img/a.webp', alt: '…' },
+    { video: 'video/b.mp4', poster: 'img/b.webp', alt: '…' },
+    { video: 'video/c.mp4', poster: 'img/c.webp', alt: '…' }
+  ]
+}
+```
+
+São três painéis no slide "O conjunto em escala", da Leben, mas o layout
+não insiste nisso: o número de colunas vem do tamanho de `media`, e cada
+painel aceita filme (`video`) ou foto (`src`). O fio de 1 px entre as telas
+é o fundo escuro aparecendo — está ali para marcar que são três imagens, e
+não uma panorâmica cortada. O véu e a legenda são os do layout `photo`.
+
 As medidas do CSS são as do arquivo do designer, no palco de 1920 × 1080:
 onde há um número solto, ele saiu de um `transform` ou de um `x`/`y` da
 prancheta, não de um ajuste a olho.

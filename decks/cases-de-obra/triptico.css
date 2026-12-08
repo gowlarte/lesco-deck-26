@@ -1,0 +1,69 @@
+/* ---------------------------------------------------------------------------
+   Tríptico — três telas em pé dividindo o slide. Ver o cabeçalho de
+   triptico.js.
+   --------------------------------------------------------------------------- */
+
+.l-triptico {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: var(--ink-900);
+  overflow: hidden;
+}
+
+/* A grade divide o palco em partes iguais. O número de painéis vem do JS,
+   em --telas, então dois ou quatro funcionam sem tocar aqui. */
+.triptico__grade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--telas, 3), 1fr);
+}
+
+/* O fio entre as telas é a emenda do tríptico: não é borda, é o fundo
+   escuro aparecendo. Um pixel, para marcar que são três imagens e não uma
+   panorâmica cortada. */
+.triptico__tela + .triptico__tela { border-left: 1px solid var(--ink-900); }
+
+.triptico__tela {
+  position: relative;
+  overflow: hidden;
+}
+
+.triptico__tela > video,
+.triptico__tela > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+}
+
+/* Véu e legenda iguais aos do layout `photo` — a tira de texto do pé é
+   sempre a mesma coisa, venha de onde vier o fundo. */
+.triptico__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top,
+    rgba(12, 11, 10, 0.78) 0%,
+    rgba(12, 11, 10, 0.12) 38%,
+    rgba(12, 11, 10, 0) 62%);
+}
+
+.triptico__caption {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 88px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.triptico__caption .title { color: var(--on-dark-strong); }
+.triptico__caption .eyebrow { color: var(--on-dark-body); }
+.triptico__caption .eyebrow::before { background: var(--accent-soft); }
