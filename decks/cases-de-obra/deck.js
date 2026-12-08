@@ -422,7 +422,11 @@ window.DECK = {
          — o contrário do fundo deitado da abertura, que sobe 2,7 ×. */
       media: [
         { video: 'video/leben-escala-1.mp4', poster: 'img/leben/escala-1.webp', alt: 'A curva da fachada vista de fora, com o canteiro ainda em terra' },
-        { video: 'video/leben-escala-2.mp4', poster: 'img/leben/escala-2.webp', alt: 'O trecho reto da fachada ao longo do pátio interno' },
+        /* O do meio é o voo longo, 64 s: o drone contorna o conjunto
+           inteiro. Os outros dois têm 19 e 25, então os três se desencontram
+           ao longo da fala — de propósito, três laços reiniciando em
+           momentos diferentes incomodam menos que um corte simultâneo. */
+        { video: 'video/leben-escala-2.mp4', poster: 'img/leben/escala-2.webp', alt: 'Volta completa pelo conjunto, do ripado de perto ao pátio inteiro' },
         { video: 'video/leben-escala-3.mp4', poster: 'img/leben/escala-3.webp', alt: 'A parede de brises de perto, acompanhando a curva' }
       ]
     },
