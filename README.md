@@ -983,7 +983,26 @@ layouts próprios em `template.js`:
 |---|---|---|
 | `capa` | 41 | fundo sage, wireframes dos sistemas, o olho vermelho da live |
 | `sumario` | 41 cópia | terracota cheio, grade de três colunas, números Ultralight |
-| `abertura` | 53 | foto com campo sage em multiply, número, nome, local e a ficha numa pílula |
+| `abertura` | 53 | foto **ou filme** com campo sage em multiply, número, nome, local e a ficha numa pílula |
+
+O fundo da `abertura` aceita as duas coisas. Com `src` é foto; com `video` é
+filme, no mesmo lugar e com o mesmo recorte — fundo, não peça de vídeo:
+entra mudo, em laço, sem controles, e quem dá play e pause é a navegação. O
+`poster` não é opcional: é ele que aparece na exportação em PDF, onde nada
+toca.
+
+```js
+video: 'video/leben-brise.mp4',
+poster: 'img/leben/brise-video.webp'
+```
+
+A abertura da Leben usa isto. O arquivo que veio do Drive é o cache do app
+do DJI — **720 × 1280, em pé**. Para encher 1920 de largura ele sobe 2,7 ×,
+e isso aparece numa projeção: o arquivo do cartão do drone, em 4K, resolve
+sem mudar mais nada. Do mergulho inteiro (29 s) ficaram os últimos 9, que
+é o trecho em que a imagem é naturalmente deitada; no resto o drone olha o
+pátio de cima, e um corte 16:9 ali deixa a laje branca ocupando o slide e
+os brises escorrendo pelas bordas.
 
 As medidas do CSS são as do arquivo do designer, no palco de 1920 × 1080:
 onde há um número solto, ele saiu de um `transform` ou de um `x`/`y` da

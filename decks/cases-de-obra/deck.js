@@ -75,11 +75,12 @@
      · Vídeo e fotos a mais no capítulo da Decathlon, com a Casa Valéria
        como referência
      · Vídeo no capítulo de Curitiba (o muxarabi)
-     · Foto da fachada pronta da Leben, para a abertura — hoje está a vista
-       aérea do canteiro
+     · Arquivo do cartão do drone na Leben, em 4K — o filme da abertura
+       hoje vem do cache do app do DJI, 720 de largura, e sobe 2,7 ×
      · Texto final do slide "A curva orgânica pediu peça feita", da Leben
-     · Desenho do perfil (o mesmo para todas, do anexo ModularKit) e o
-       desenho do sistema da Leben
+     · Desenho do perfil nas outras quatro fichas — a da Decathlon já usa
+       os wireframes da biblioteca (ver desenhos.js); falta saber qual
+       perfil vai em cada uma das demais — e o desenho do sistema da Leben
 
    Esperando a Engenharia:
 
@@ -368,15 +369,25 @@ window.DECK = {
       title: 'Leben 225',
       local: 'Brasília / DF',
       ficha: 'Brises em ângulo · 150×50 · Red Cedar',
-      /* PENDENTE (revisão de 7 de dezembro): a Nataly pediu para trocar
-         esta vista aérea do canteiro por uma foto da fachada pronta, como a
-         que ela mandou no grupo — a curva de brises vista de baixo, em
-         formato deitado. Nenhuma das fotos que temos aqui serve: as três da
-         fachada pronta são em pé, de celular, e cortadas para 16:9 ampliam
-         quase três vezes. Assim que o arquivo chegar, é trocar o `src`. */
-      src: 'img/leben/aerea.webp',
+      /* O fundo virou filme na revisão de 8 de dezembro: a aproximação do
+         drone à fachada de brises, no lugar da vista aérea do canteiro em
+         terra vermelha. É a mesma queixa da Nataly — o capítulo é sobre a
+         curva, e a curva não aparecia no slide que a abria.
+
+         DE ONDE VEM: dji_fly_20260814_143034, na pasta da Leben no Drive.
+         Da descida inteira (29 s) ficaram os últimos 9, que é o trecho em
+         que a imagem é naturalmente deitada — no resto o drone olha o pátio
+         de cima, e um corte 16:9 ali deixa a laje branca ocupando o slide e
+         os brises escorrendo pelas bordas.
+
+         PENDENTE: o arquivo do Drive é o cache do app do DJI, 720 × 1280.
+         Para encher 1920 de largura ele é ampliado 2,7 ×, e isso aparece
+         numa projeção. Vale pedir o arquivo do cartão do drone, em 4K — é
+         só reencodar, o enquadramento já está escolhido. */
+      video: 'video/leben-brise.mp4',
+      poster: 'img/leben/brise-video.webp',
       focal: '50% 50%',
-      alt: 'Vista aérea do conjunto Leben 225'
+      alt: 'Aproximação aérea da fachada de brises da Leben 225'
     },
 
     {

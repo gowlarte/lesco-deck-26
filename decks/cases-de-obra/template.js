@@ -243,12 +243,38 @@
     render: function (s) {
       var caixa = h('div', { class: 'l-abertura' });
 
-      caixa.appendChild(h('img', {
-        class: 'abertura__foto',
-        src: s.src,
-        alt: s.alt || '',
-        style: s.focal ? '--focal:' + s.focal : null
-      }));
+      /* O fundo é foto, em `src`, ou filme, em `video`. O filme fica no
+         mesmo lugar e com o mesmo recorte da foto — é fundo, não peça de
+         vídeo: entra mudo, em laço, sem controles, e quem dá play e pause
+         é a navegação (ver syncVideos, em engine/deck.js). Na exportação
+         nada toca e fica o `poster`, por isso ele não é opcional. */
+      if (s.video) {
+        var filme = h('video', {
+          class: 'abertura__foto',
+          src: s.video,
+          poster: s.poster || null,
+          loop: true,
+          playsinline: true,
+          preload: 'auto',
+          'aria-label': s.alt || '',
+          style: s.focal ? '--focal:' + s.focal : null
+        });
+
+        /* Mudo de verdade: num elemento criado por script o atributo diz
+           só como o filme COMEÇA, e quem manda depois é a propriedade.
+           Sem isto o navegador nem deixa tocar sozinho. */
+        filme.defaultMuted = true;
+        filme.muted = true;
+
+        caixa.appendChild(filme);
+      } else {
+        caixa.appendChild(h('img', {
+          class: 'abertura__foto',
+          src: s.src,
+          alt: s.alt || '',
+          style: s.focal ? '--focal:' + s.focal : null
+        }));
+      }
 
       /* O véu é o campo sage em multiply da prancheta: ele não escurece a
          foto, ele a puxa para dentro da paleta. Tudo o que vem depois dele
