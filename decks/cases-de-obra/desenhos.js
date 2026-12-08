@@ -1,0 +1,477 @@
+/* ===========================================================================
+   DESENHOS TÉCNICOS EM VETOR
+
+   Pranchas redesenhadas aqui, em SVG, em vez de recortadas do PDF da
+   engenharia. Três motivos, nesta ordem:
+
+     · a prancha original tem 895 px de largura e borra numa projeção;
+     · o texto de cota era dimensionado para papel A3, e numa tela de live
+       ninguém lê "50" com 6 px de altura — aqui o tipo é escolhido para
+       ser lido de longe, não para caber na folha;
+     · o SVG entra direto no slide, sem <img>, e sai vetorial no PDF.
+
+   No deck.js um desenho é chamado assim:
+
+       media: { svg: 'painel-tipo-02', alt: 'descrição' }
+
+   O motor procura o nome em window.DRAWINGS (ver vectorFrame, em
+   engine/layouts.js) e, se não achar, desenha um quadro de "desenho a
+   inserir" em vez de quebrar.
+
+   ---------------------------------------------------------------------------
+   DE ONDE VIERAM AS MEDIDAS
+
+   Da prancha "QUANTITATIVO PAINEL TIPO 02", do executivo da Decathlon
+   Tietê (a mesma que estava em decks/obras-decathlon). O que mudou:
+
+     · a tabela de quantitativo saiu, a pedido da revisão de 8 de dezembro;
+     · o resto é a mesma prancha, remontada para caber num slide deitado.
+
+   Todas as medidas abaixo estão em MILÍMETROS, como no original. Quem for
+   corrigir uma cota mexe no número e o desenho se refaz: as posições são
+   calculadas, não digitadas.
+   ======================================================================== */
+
+(function (global) {
+  'use strict';
+
+  var D = global.DRAWINGS = global.DRAWINGS || {};
+
+  /* ---------------------------------------------------------------------
+     O painel, em milímetros
+     --------------------------------------------------------------------- */
+
+  var PAINEL = {
+    largura: 525,
+    altura: 4180,
+    area: '2,19 m²',
+
+    /* As cremalheiras, de cima para baixo, com o vão até a seguinte. A
+       soma dos vãos é 4140: sobram 20 mm em cada ponta. */
+    vaos: [670, 700, 700, 700, 700, 670],
+    marcas: ['A', 'B1', 'B2', 'B3', 'B4', 'B5', 'C'],
+
+    /* Os seis brises do painel, alternando as duas seções. É esta lista
+       que desenha tanto as ripas do painel quanto os encaixes da
+       cremalheira básica — uma coisa só, em dois lugares. */
+    brises: [50, 75, 50, 75, 50, 75]
+  };
+
+  var PERFIL = {
+    comprimento: 525,
+    altura: 40,
+    profundidade: 25,
+    entreFuros: 350,          /* distância entre os dois furos de fixação */
+    rasgo: 11,                /* largura do furo oblongo */
+
+    /* Os furos redondos da vista frontal, em milímetros da ponta
+       esquerda. A lista é simétrica: cada furo tem o seu espelho. */
+    furos: [25, 45, 110, 155, 205, 230, 295, 320, 370, 415, 480, 500]
+  };
+
+  /* ---------------------------------------------------------------------
+     Paleta e tipografia
+
+     Monocromático, como todo gráfico desta apresentação: o que separa um
+     plano do outro é o valor, não a cor. O terracota aparece só nas
+     bolhas de chamada — elas são o que amarra a elevação aos detalhes, e
+     é a única informação do desenho que merece cor.
+     --------------------------------------------------------------------- */
+
+  var INK    = '#2f2e2b';
+  var FIO    = '#a9a398';   /* linha de cota */
+  var COTA   = '#6b665e';   /* número de cota */
+  var FACE   = '#dcd7cc';   /* face frontal do metal */
+  var TOPO   = '#ebe7df';   /* face superior, que pega luz */
+  var LADO   = '#c3bdb0';   /* face lateral, na sombra */
+  var ACENTO = '#ba7154';
+
+  var FONTE = "'Object Sans', system-ui, sans-serif";
+
+  function n(v) { return Math.round(v * 100) / 100; }
+
+  function esc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* ---------------------------------------------------------------------
+     Cotas
+
+     Uma cota é um fio fino com dois tiques e o número por cima. Os tiques
+     são as barrinhas inclinadas do desenho técnico, e não setas: é o que
+     a prancha original usa.
+     --------------------------------------------------------------------- */
+
+  function tique(x, y, vertical) {
+    return vertical
+      ? '<line x1="' + n(x - 4) + '" y1="' + n(y + 4) + '" x2="' + n(x + 4) + '" y2="' + n(y - 4) + '" stroke="' + FIO + '" stroke-width="1"/>'
+      : '<line x1="' + n(x - 4) + '" y1="' + n(y + 4) + '" x2="' + n(x + 4) + '" y2="' + n(y - 4) + '" stroke="' + FIO + '" stroke-width="1"/>';
+  }
+
+  function cotaH(x1, x2, y, texto, tamanho) {
+    var t = tamanho || 13;
+    return '<g>' +
+      '<line x1="' + n(x1) + '" y1="' + n(y) + '" x2="' + n(x2) + '" y2="' + n(y) + '" stroke="' + FIO + '" stroke-width="1"/>' +
+      tique(x1, y) + tique(x2, y) +
+      '<text x="' + n((x1 + x2) / 2) + '" y="' + n(y - 7) + '" text-anchor="middle" font-family="' + FONTE + '" font-size="' + t + '" fill="' + COTA + '">' + esc(texto) + '</text>' +
+      '</g>';
+  }
+
+  function cotaV(y1, y2, x, texto, tamanho) {
+    var t = tamanho || 13;
+    var ym = (y1 + y2) / 2;
+    return '<g>' +
+      '<line x1="' + n(x) + '" y1="' + n(y1) + '" x2="' + n(x) + '" y2="' + n(y2) + '" stroke="' + FIO + '" stroke-width="1"/>' +
+      tique(x, y1, true) + tique(x, y2, true) +
+      '<text x="' + n(x - 7) + '" y="' + n(ym) + '" text-anchor="middle" font-family="' + FONTE + '" font-size="' + t + '" fill="' + COTA + '"' +
+      ' transform="rotate(-90 ' + n(x - 7) + ' ' + n(ym) + ')">' + esc(texto) + '</text>' +
+      '</g>';
+  }
+
+  /* Fio de chamada: o tracinho que sai da peça e alcança a linha de cota,
+     para o número não ficar solto no papel. */
+  function chamada(x1, y, x2) {
+    return '<line x1="' + n(x1) + '" y1="' + n(y) + '" x2="' + n(x2) + '" y2="' + n(y) + '" stroke="' + FIO + '" stroke-width="0.6" stroke-dasharray="3 3"/>';
+  }
+
+  function bolha(cx, cy, letra, r) {
+    var raio = r || 14;
+    return '<g>' +
+      '<circle cx="' + n(cx) + '" cy="' + n(cy) + '" r="' + raio + '" fill="none" stroke="' + ACENTO + '" stroke-width="1.2"/>' +
+      '<text x="' + n(cx) + '" y="' + n(cy + 5) + '" text-anchor="middle" font-family="' + FONTE + '" font-size="14" font-weight="500" fill="' + ACENTO + '">' + esc(letra) + '</text>' +
+      '</g>';
+  }
+
+  function rotulo(x, y, texto, tamanho, cor, peso) {
+    return '<text x="' + n(x) + '" y="' + n(y) + '" font-family="' + FONTE + '" font-size="' + (tamanho || 13) +
+      '" fill="' + (cor || INK) + '"' + (peso ? ' font-weight="' + peso + '"' : '') +
+      ' letter-spacing="0.04em">' + esc(texto) + '</text>';
+  }
+
+  /* ---------------------------------------------------------------------
+     As duas vistas de cada cremalheira
+
+     Escala do desenho: os 525 mm da peça ocupam VW unidades de tela.
+     --------------------------------------------------------------------- */
+
+  /* A prancha é desenhada quase quadrada — 1060 × 1020 — porque é quase
+     quadrado o espaço que o slide dá a ela: 839 × 824 de palco, uma vez
+     descontada a margem da moldura. Uma prancha deitada, como a original,
+     caberia pela largura e deixaria um quinto da altura vazio, e tudo
+     dentro dela ficaria um quinto menor sem precisar. */
+  var VX = 692;                       /* onde começam as vistas */
+  var VW = 272;                       /* largura das vistas, em unidades */
+  var kv = VW / PERFIL.comprimento;   /* unidades por milímetro */
+
+  function mm(v) { return v * kv; }
+
+  function furosFrontais(x0, y0, h) {
+    var saida = [];
+    var cy = y0 + h / 2;
+
+    PERFIL.furos.forEach(function (d) {
+      saida.push('<circle cx="' + n(x0 + mm(d)) + '" cy="' + n(cy) + '" r="2.1" fill="none" stroke="' + INK + '" stroke-width="0.9"/>');
+    });
+
+    /* Os dois oblongos de fixação, a 350 mm um do outro. */
+    var folga = (PERFIL.comprimento - PERFIL.entreFuros) / 2;
+    [folga, folga + PERFIL.entreFuros].forEach(function (d) {
+      var w = mm(PERFIL.rasgo);
+      var alt = h * 0.52;
+      saida.push('<rect x="' + n(x0 + mm(d) - w / 2) + '" y="' + n(cy - alt / 2) + '" width="' + n(w) +
+        '" height="' + n(alt) + '" rx="' + n(w / 2) + '" fill="#fff" stroke="' + INK + '" stroke-width="0.9"/>');
+    });
+
+    return saida.join('');
+  }
+
+  /* A vista superior: a peça vista de cima, com os dois furos de fixação.
+     Na básica, a mesma vista mostra os encaixes dos brises. */
+  function vistaSuperior(x0, y0, comEncaixes) {
+    var h = mm(PERFIL.profundidade) * 1.9;   /* a profundidade, exagerada para
+                                                não virar um fio na tela */
+    var saida = ['<rect x="' + n(x0) + '" y="' + n(y0) + '" width="' + n(VW) + '" height="' + n(h) +
+      '" fill="' + FACE + '" stroke="' + INK + '" stroke-width="1"/>'];
+
+    if (comEncaixes) {
+      var total = PAINEL.brises.reduce(function (a, b) { return a + b; }, 0);
+      var rib = (PERFIL.comprimento - total) / (PAINEL.brises.length + 1);
+      var d = rib;
+
+      PAINEL.brises.forEach(function (larg) {
+        saida.push('<rect x="' + n(x0 + mm(d)) + '" y="' + n(y0 + h * 0.42) + '" width="' + n(mm(larg)) +
+          '" height="' + n(h * 0.58 + 1) + '" fill="#fff" stroke="' + INK + '" stroke-width="0.9"/>');
+        d += larg + rib;
+      });
+    }
+
+    var folga = (PERFIL.comprimento - PERFIL.entreFuros) / 2;
+    [folga, folga + PERFIL.entreFuros].forEach(function (p) {
+      saida.push('<circle cx="' + n(x0 + mm(p)) + '" cy="' + n(y0 + h * 0.26) + '" r="2.1" fill="none" stroke="' + INK + '" stroke-width="0.9"/>');
+    });
+
+    return saida.join('');
+  }
+
+  function vistaFrontal(x0, y0) {
+    var h = mm(PERFIL.altura) * 1.9;
+    return '<rect x="' + n(x0) + '" y="' + n(y0) + '" width="' + n(VW) + '" height="' + n(h) +
+      '" fill="' + FACE + '" stroke="' + INK + '" stroke-width="1"/>' + furosFrontais(x0, y0, h);
+  }
+
+  /* A seção, no canto direito: o L da peça visto de ponta. `pernaEmCima`
+     diz de que lado fica a aba de 40 — é o que separa a superior da
+     inferior, que no resto são a mesma peça espelhada. */
+  function secao(x0, y0, pernaEmCima) {
+    var a = mm(PERFIL.altura) * 1.9;
+    var p = mm(PERFIL.profundidade) * 1.9;
+    var e = 3;
+    var corpo = pernaEmCima
+      ? 'M' + n(x0) + ',' + n(y0) + ' h' + n(p) + ' v' + n(e) + ' h' + n(-(p - e)) + ' v' + n(a - e) + ' h' + n(-e) + ' Z'
+      : 'M' + n(x0) + ',' + n(y0) + ' h' + n(e) + ' v' + n(a - e) + ' h' + n(p - e) + ' v' + n(e) + ' h' + n(-p) + ' Z';
+
+    /* Os dois números ficam onde a prancha original os põe: na superior a
+       altura vem em cima e a profundidade embaixo, e na inferior o
+       contrário. É por aí que se lê de que lado está a aba. */
+    return '<path d="' + corpo + '" fill="' + LADO + '" stroke="' + INK + '" stroke-width="1"/>' +
+      '<text x="' + n(x0 + p + 8) + '" y="' + n(y0 + 10) + '" font-family="' + FONTE + '" font-size="12" fill="' + COTA + '">' + (pernaEmCima ? PERFIL.altura : PERFIL.profundidade) + '</text>' +
+      '<text x="' + n(x0 + p + 8) + '" y="' + n(y0 + a + 4) + '" font-family="' + FONTE + '" font-size="12" fill="' + COTA + '">' + (pernaEmCima ? PERFIL.profundidade : PERFIL.altura) + '</text>';
+  }
+
+  /* ---------------------------------------------------------------------
+     A perspectiva
+
+     Isométrica de três eixos, como em qualquer prancha: o comprimento
+     corre para a direita e para cima, a profundidade para a esquerda e
+     para cima, a altura na vertical.
+
+     A seção é ampliada em relação ao comprimento — 525 mm de peça com
+     40 mm de altura viram um fio se desenhados na mesma escala. A prancha
+     original faz o mesmo exagero, e pela mesma razão.
+     --------------------------------------------------------------------- */
+
+  var KL = 0.29;     /* escala do comprimento */
+  var KS = 1.25;     /* escala da seção */
+
+  function perspectiva(ox, oy, tipo) {
+    var L = PERFIL.comprimento * KL;
+    var ax = 0.866 * L, ay = -0.5 * L;                                  /* comprimento */
+    var px = -0.80 * PERFIL.profundidade * KS, py = -0.46 * PERFIL.profundidade * KS;  /* profundidade */
+    var H = PERFIL.altura * KS;                                          /* altura */
+
+    var ABA = 7;        /* espessura aparente da aba */
+    var ALMA = 0.30;    /* onde a alma fica, em fração da profundidade */
+    var baixo = tipo === 'C';   /* na inferior a aba volta embaixo */
+
+    /* Um ponto da seção, na ponta de perto: u corre na profundidade
+       (0 = de frente, 1 = no fundo) e v na vertical, em pixels. */
+    function p(u, v) {
+      return n(ox + px * u) + ',' + n(oy + py * u + v);
+    }
+
+    /* A mesma seção, empurrada para a outra ponta da peça. */
+    function q(u, v) {
+      return n(ox + px * u + ax) + ',' + n(oy + py * u + v + ay);
+    }
+
+    function face(u1, v1, u2, v2, cor) {
+      return '<path d="M' + p(u1, v1) + ' L' + q(u1, v1) + ' L' + q(u2, v2) + ' L' + p(u2, v2) +
+        ' Z" fill="' + cor + '" stroke="' + INK + '" stroke-width="0.8"/>';
+    }
+
+    var vAba  = baixo ? H - ABA : 0;        /* topo da aba */
+    var saida = [];
+
+    /* A aba: o plano horizontal que recebe os brises, e a sua espessura
+       vista de frente. É a face mais clara — é ela que pega luz. */
+    saida.push(face(0, vAba, 1, vAba, TOPO));
+    saida.push(face(0, vAba, 0, vAba + ABA, FACE));
+
+    /* A alma: recuada na profundidade, que é o que faz a peça ler como
+       perfil e não como barra maciça. */
+    var v1 = baixo ? 0 : ABA;
+    var v2 = baixo ? H - ABA : H;
+    saida.push(face(ALMA, v1, ALMA, v2, LADO));
+
+    /* A ponta de perto, com o L da seção desenhado inteiro: a aba atravessa
+       a profundidade toda, a perna desce (ou sobe) só do recuo da alma
+       para trás. */
+    var contorno = baixo
+      ? ['M' + p(ALMA, 0), 'L' + p(1, 0), 'L' + p(1, H), 'L' + p(0, H), 'L' + p(0, H - ABA), 'L' + p(ALMA, H - ABA)]
+      : ['M' + p(0, 0), 'L' + p(1, 0), 'L' + p(1, H), 'L' + p(ALMA, H), 'L' + p(ALMA, ABA), 'L' + p(0, ABA)];
+
+    saida.push('<path d="' + contorno.join(' ') + ' Z" fill="' + FACE + '" stroke="' + INK + '" stroke-width="0.9"/>');
+
+    /* Os furos da alma, deitados sobre o plano inclinado. */
+    var ang = Math.atan2(ay, ax) * 180 / Math.PI;
+    var vm = (v1 + v2) / 2;
+
+    function furo(d, oblongo) {
+      var t = d / PERFIL.comprimento;
+      var fx = ox + px * ALMA + ax * t;
+      var fy = oy + py * ALMA + ay * t + vm;
+      return oblongo
+        ? '<rect x="' + n(fx - 2) + '" y="' + n(fy - 4.5) + '" width="4" height="9" rx="2" fill="#fff" stroke="' + INK + '" stroke-width="0.7" transform="rotate(' + n(ang) + ' ' + n(fx) + ' ' + n(fy) + ')"/>'
+        : '<circle cx="' + n(fx) + '" cy="' + n(fy) + '" r="1.6" fill="none" stroke="' + INK + '" stroke-width="0.7"/>';
+    }
+
+    PERFIL.furos.forEach(function (d) { saida.push(furo(d, false)); });
+
+    var folga = (PERFIL.comprimento - PERFIL.entreFuros) / 2;
+    saida.push(furo(folga, true));
+    saida.push(furo(folga + PERFIL.entreFuros, true));
+
+    /* Na básica, os encaixes dos brises mordem a aba. */
+    if (tipo === 'B') {
+      var total = PAINEL.brises.reduce(function (a, b) { return a + b; }, 0);
+      var rib = (PERFIL.comprimento - total) / (PAINEL.brises.length + 1);
+      var d0 = rib;
+
+      PAINEL.brises.forEach(function (larg) {
+        var t1 = d0 / PERFIL.comprimento;
+        var t2 = (d0 + larg) / PERFIL.comprimento;
+        var e1x = ox + ax * t1, e1y = oy + ay * t1;
+        var e2x = ox + ax * t2, e2y = oy + ay * t2;
+        var du = px * ALMA, dv = py * ALMA;
+
+        saida.push('<path d="M' + n(e1x) + ',' + n(e1y) + ' L' + n(e2x) + ',' + n(e2y) +
+          ' L' + n(e2x + du) + ',' + n(e2y + dv) + ' L' + n(e1x + du) + ',' + n(e1y + dv) +
+          ' Z" fill="#fff" stroke="' + INK + '" stroke-width="0.7"/>');
+        d0 += larg + rib;
+      });
+    }
+
+    return saida.join('');
+  }
+
+  /* ---------------------------------------------------------------------
+     A prancha inteira
+     --------------------------------------------------------------------- */
+
+  function blocoDetalhe(T, letra, titulo, vezes, tipo) {
+    var saida = [];
+    var hSup = mm(PERFIL.profundidade) * 1.9;
+    var hFro = mm(PERFIL.altura) * 1.9;
+
+    saida.push(bolha(518, T + 10, letra, 13));
+    saida.push(rotulo(542, T + 15, titulo, 14, INK, '500'));
+    saida.push(rotulo(542, T + 33, vezes, 12, ACENTO, '500'));
+
+    /* Vista superior, com a corrente dos encaixes quando é a básica. */
+    var ySup = T + 62;
+    saida.push(cotaH(VX, VX + VW, ySup - 15, String(PERFIL.comprimento), 12));
+    saida.push(vistaSuperior(VX, ySup, tipo === 'B'));
+
+    var yRotSup = ySup + hSup + 16;
+    if (tipo === 'B') {
+      var total = PAINEL.brises.reduce(function (a, b) { return a + b; }, 0);
+      var rib = (PERFIL.comprimento - total) / (PAINEL.brises.length + 1);
+      var d = rib;
+
+      PAINEL.brises.forEach(function (larg) {
+        saida.push(cotaH(VX + mm(d), VX + mm(d + larg), ySup + hSup + 20, String(larg), 11));
+        d += larg + rib;
+      });
+      yRotSup = ySup + hSup + 38;
+    }
+    saida.push(rotulo(VX, yRotSup, 'VISTA SUPERIOR · ESC 1/5', 11, COTA));
+
+    /* Vista frontal, embaixo. */
+    var yFrente = yRotSup + 42;
+    var folga = (PERFIL.comprimento - PERFIL.entreFuros) / 2;
+    saida.push(cotaH(VX + mm(folga), VX + mm(folga + PERFIL.entreFuros), yFrente - 15, String(PERFIL.entreFuros), 12));
+    saida.push(vistaFrontal(VX, yFrente));
+    saida.push(cotaV(yFrente, yFrente + hFro, VX - 14, String(PERFIL.altura), 11));
+    saida.push(rotulo(VX, yFrente + hFro + 18, 'VISTA FRONTAL · ESC 1/5', 11, COTA));
+
+    /* Seção, no canto: é ela que separa a superior da inferior. */
+    saida.push(secao(VX + VW + 20, yFrente, tipo !== 'C'));
+
+    /* Perspectiva, à esquerda das duas vistas. */
+    saida.push(perspectiva(518, T + 168, tipo));
+    saida.push(rotulo(518, T + 248, 'PERSPECTIVA', 11, COTA));
+
+    return saida.join('');
+  }
+
+  function painelTipo02(alt) {
+    var W = 1060, H = 1020;
+    var s = [];
+
+    /* ---- Cabeçalho ----
+       Vai no alto à esquerda, no lugar que a tabela de quantitativo
+       deixou vago quando saiu. */
+    s.push('<text x="40" y="46" font-family="' + FONTE + '" font-size="27" font-weight="500" fill="' + INK + '" letter-spacing="0.02em">PAINEL TIPO 02</text>');
+    s.push('<text x="40" y="70" font-family="' + FONTE + '" font-size="13" fill="' + COTA + '" letter-spacing="0.08em">MEDIDA ' + PAINEL.largura + ' × 4340</text>');
+
+    /* ---- Elevações, à esquerda ---- */
+    var topo = 150, base = 870, alturaDes = base - topo;
+    var k = alturaDes / PAINEL.altura;          /* unidades por milímetro */
+    var larg = PAINEL.largura * k;
+
+    var xArea = 72, xRipado = 192, xCrem = 322;
+
+    /* Área */
+    s.push(cotaH(xArea, xArea + larg, topo - 16, String(PAINEL.largura), 12));
+    s.push(cotaV(topo, base, 50, String(PAINEL.altura), 12));
+    s.push('<rect x="' + xArea + '" y="' + topo + '" width="' + n(larg) + '" height="' + alturaDes + '" fill="#fff" stroke="' + INK + '" stroke-width="1"/>');
+    s.push('<text x="' + n(xArea + larg / 2) + '" y="' + n(topo + alturaDes / 2 - 6) + '" text-anchor="middle" font-family="' + FONTE + '" font-size="13" fill="' + COTA + '">ÁREA</text>');
+    s.push('<text x="' + n(xArea + larg / 2) + '" y="' + n(topo + alturaDes / 2 + 12) + '" text-anchor="middle" font-family="' + FONTE + '" font-size="13" fill="' + INK + '">' + PAINEL.area + '</text>');
+
+    /* Painel ripado: os seis brises, nas duas seções. */
+    s.push('<rect x="' + xRipado + '" y="' + topo + '" width="' + n(larg) + '" height="' + alturaDes + '" fill="none" stroke="' + INK + '" stroke-width="1"/>');
+    var totalBrises = PAINEL.brises.reduce(function (a, b) { return a + b; }, 0);
+    var rib = (PAINEL.largura - totalBrises) / (PAINEL.brises.length + 1);
+    var dx = rib;
+    PAINEL.brises.forEach(function (b) {
+      s.push('<rect x="' + n(xRipado + dx * k) + '" y="' + topo + '" width="' + n(b * k) + '" height="' + alturaDes + '" fill="' + FACE + '" stroke="' + INK + '" stroke-width="0.7"/>');
+      dx += b + rib;
+    });
+
+    /* Cremalheiras: a coluna com as sete peças e os vãos entre elas. */
+    s.push('<rect x="' + xCrem + '" y="' + topo + '" width="' + n(larg) + '" height="' + alturaDes + '" fill="none" stroke="' + FIO + '" stroke-width="0.8"/>');
+
+    var folgaPonta = (PAINEL.altura - PAINEL.vaos.reduce(function (a, b) { return a + b; }, 0)) / 2;
+    var y = topo + folgaPonta * k;
+    var ys = [y];
+    PAINEL.vaos.forEach(function (v) { y += v * k; ys.push(y); });
+
+    ys.forEach(function (yy, i) {
+      s.push('<rect x="' + xCrem + '" y="' + n(yy - 4) + '" width="' + n(larg) + '" height="8" fill="' + FACE + '" stroke="' + INK + '" stroke-width="0.9"/>');
+      for (var f = 0; f < 9; f++) {
+        s.push('<circle cx="' + n(xCrem + larg * (f + 1) / 10) + '" cy="' + n(yy) + '" r="1.3" fill="' + INK + '"/>');
+      }
+      s.push(bolha(xCrem - 22, yy, PAINEL.marcas[i], 12));
+      s.push(chamada(xCrem + larg, yy, xCrem + larg + 36));
+    });
+
+    /* Os vãos, à direita da coluna. */
+    var xVao = xCrem + larg + 36;
+    PAINEL.vaos.forEach(function (v, i) {
+      s.push(cotaV(ys[i], ys[i + 1], xVao, String(v), 12));
+    });
+
+    /* Rodapé das três elevações. */
+    s.push('<text x="' + n(xArea + larg / 2) + '" y="906" text-anchor="middle" font-family="' + FONTE + '" font-size="11" fill="' + COTA + '" letter-spacing="0.1em">ÁREA</text>');
+    s.push('<text x="' + n(xRipado + larg / 2) + '" y="906" text-anchor="middle" font-family="' + FONTE + '" font-size="11" fill="' + COTA + '" letter-spacing="0.1em">PAINEL RIPADO</text>');
+    s.push('<text x="' + n(xCrem + larg / 2) + '" y="906" text-anchor="middle" font-family="' + FONTE + '" font-size="11" fill="' + COTA + '" letter-spacing="0.1em">CREMALHEIRAS</text>');
+
+    /* O fio que separa as elevações dos detalhes. */
+    s.push('<line x1="488" y1="100" x2="488" y2="930" stroke="' + FIO + '" stroke-width="0.8" stroke-dasharray="6 6"/>');
+
+    /* ---- Os três detalhes, à direita ---- */
+    s.push(blocoDetalhe(106, 'A', 'CREMALHEIRA SUPERIOR (TIPO A)', '1×', 'A'));
+    s.push('<line x1="506" y1="378" x2="' + (W - 30) + '" y2="378" stroke="' + FIO + '" stroke-width="0.8" stroke-dasharray="6 6"/>');
+
+    s.push(blocoDetalhe(398, 'B', 'CREMALHEIRA BÁSICA (TIPO B)', '5×', 'B'));
+    s.push('<line x1="506" y1="670" x2="' + (W - 30) + '" y2="670" stroke="' + FIO + '" stroke-width="0.8" stroke-dasharray="6 6"/>');
+
+    s.push(blocoDetalhe(690, 'C', 'CREMALHEIRA INFERIOR (TIPO C)', '1×', 'C'));
+
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' +
+      esc(alt || 'Prancha do painel tipo 02') + '">' + s.join('') + '</svg>';
+  }
+
+  D['painel-tipo-02'] = painelTipo02;
+
+})(window);

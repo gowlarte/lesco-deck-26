@@ -324,14 +324,15 @@ window.DECK = {
     {
       layout: 'detail',
       label: 'Decathlon — o executivo do painel',
-      notes: 'A prancha que a obra recebe. Mostrar que o quantitativo vem junto: quantos brises de cada seção, quantas cremalheiras de cada tipo e quantos parafusos, por painel. É o que tira a decisão de espaçamento das mãos de quem instala.',
+      notes: 'A prancha que a obra recebe. O ponto: o painel chega desenhado peça por peça — seis brises em duas seções, sete cremalheiras em três tipos, e a posição de cada furo. É o que tira a decisão de espaçamento das mãos de quem instala. A tabela de quantitativo saiu do slide na revisão de 8 de dezembro; se perguntarem os números, eles estão no executivo.',
       eyebrow: 'Decathlon · projeto executivo',
       title: 'Cada painel\nvem cotado',
-      text: 'O painel tipo 02 mede 525 × 4180 e fecha 2,19 m². A prancha traz a elevação, o quantitativo e as três cremalheiras — superior, básica e inferior — em perspectiva e com as cotas de furação.',
+      text: 'O painel tipo 02 mede 525 × 4180 e fecha 2,19 m². A prancha traz a elevação, a paginação dos brises e as três cremalheiras — superior, básica e inferior — em perspectiva e com as cotas de furação.',
+      /* Prancha redesenhada em vetor (desenhos.js). A versão recortada do
+         PDF tinha 895 px e o texto de cota era ilegível projetado. */
       media: {
-        src: 'img/decathlon/tec/executivo.webp',
-        alt: 'Prancha do projeto executivo do painel tipo 02, com quantitativo e as três cremalheiras cotadas',
-        draw: true
+        svg: 'painel-tipo-02',
+        alt: 'Prancha do painel tipo 02: elevação, paginação dos brises e as três cremalheiras cotadas'
       }
     },
 

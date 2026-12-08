@@ -1001,6 +1001,37 @@ img/marca/capa-wireframes.webp   os desenhos em traço, com alfa
 O que muda (título, lista de projetos, nome e ficha de cada obra) continua no
 `deck.js`.
 
+### A prancha do painel, em vetor
+
+O slide "Cada painel vem cotado" não usa mais o recorte do PDF da
+engenharia. A prancha foi **redesenhada em SVG**, em `desenhos.js`, e entra
+no slide pelo registro que o motor já consulta:
+
+```js
+media: { svg: 'painel-tipo-02', alt: '…' }
+```
+
+Três razões para redesenhar em vez de recortar:
+
+- o recorte tinha 895 px de largura e borrava projetado;
+- o texto de cota do original foi dimensionado para papel A3 — numa tela de
+  live ninguém lê "50" com 6 px de altura;
+- o SVG entra inline, sem `<img>`, então não há imagem para a exportação
+  esperar e o desenho sai vetorial no PDF.
+
+As medidas ficam no alto do arquivo, **em milímetros**, como no original: os
+seis brises (50 e 75 alternados), os vãos entre as sete cremalheiras
+(670 · 700 · 700 · 700 · 700 · 670) e a seção do perfil (525 × 40 × 25, com
+350 entre os furos de fixação). Quem corrige uma cota mexe no número — as
+posições são calculadas, não digitadas.
+
+A prancha é quase quadrada (1060 × 1020) porque é quase quadrado o espaço
+que o layout `detail` dá a ela: 839 × 824 de palco. Uma prancha deitada,
+como a original, caberia pela largura e deixaria um quinto da altura vazio.
+
+**A tabela de quantitativo saiu**, a pedido da revisão de 8 de dezembro de
+2026. Os números continuam no executivo da engenharia.
+
 ### O campo que segue o cursor
 
 Na prancheta, cada wireframe tem um campo claro com o nome do sistema,
