@@ -474,4 +474,67 @@
 
   D['painel-tipo-02'] = painelTipo02;
 
+  /* =====================================================================
+     OS PERFIS, EM PERSPECTIVA
+
+     Estes dois não foram redesenhados: são os wireframes da própria
+     biblioteca da Lesco, em
+
+       MKT/LESCO/FOTOS E IMAGENS/04 - FOTOS PRODUTOS/.../WIREFRAMES/SVG
+
+     com o traço copiado como está. Mexer neles seria redesenhar o
+     produto, e o desenho do produto não é do marketing.
+
+     O que mudou em relação ao arquivo da biblioteca:
+
+       · o traço preto fixo virou `currentColor`, para o desenho pegar a
+         tinta da ficha em vez de furar o papel com preto puro;
+       · o quadro ganhou um rótulo com a medida — na página 09 os dois
+         perfis aparecem lado a lado e, sem ele, ninguém sabe qual é qual;
+       · a moldura do viewBox abriu margem, porque o quadro da ficha é
+         quase quadrado (188,7 × 193) e o desenho é deitado.
+
+     A medida no rótulo é a do nome do arquivo (75×25, 50×25), em
+     milímetros, e é a mesma que aparece na linha "Perfil" da ficha.
+     ===================================================================== */
+
+  var PERFIL_MARGEM = 12;   /* folga em volta, em unidades do desenho */
+  var PERFIL_TITULO = 40;   /* altura reservada ao rótulo, acima do traço */
+
+  function perfilWireframe(rotulo, larg, alt, traco) {
+    var W = larg + PERFIL_MARGEM * 2;
+    var H = PERFIL_TITULO + alt + PERFIL_MARGEM * 2;
+
+    return function (descricao) {
+      var s = [];
+
+      s.push('<text x="0" y="17" font-family="' + FONTE + '" font-size="17" ' +
+             'letter-spacing="0.5" fill="currentColor">' + esc(rotulo) + '</text>');
+
+      s.push('<g transform="translate(0,' + PERFIL_TITULO + ')" fill="none" ' +
+             'stroke="currentColor" stroke-width="1.2" stroke-linecap="round" ' +
+             'stroke-linejoin="round">' + traco + '</g>');
+
+      return '<svg viewBox="' + (-PERFIL_MARGEM) + ' ' + (-PERFIL_MARGEM) + ' ' +
+        W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' +
+        esc(descricao || ('Perfil ' + rotulo + ' em perspectiva')) + '">' +
+        s.join('') + '</svg>';
+    };
+  }
+
+  D['perfil-75x25'] = perfilWireframe('75 × 25', 187.75, 121.96,
+    '<polyline points="187.25 66.32 68.2 .5 .5 24.49 .5 49.36 115.93 121.46"/>' +
+    '<line x1=".5" y1="24.49" x2="117.32" y2="95.21"/>' +
+    '<polygon points="187.25 66.19 117.32 95.21 115.93 121.46 185.27 92.32 187.25 66.19"/>' +
+    '<polygon points="161.24 81.71 143.63 89.18 143.38 105.63 160.17 98.68 161.24 81.71"/>' +
+    '<polygon points="165.4 96.52 181.87 89.7 182.82 72.82 166.44 79.56 165.4 96.52"/>' +
+    '<polygon points="138.33 107.73 120.93 114.93 121.49 98.07 138.85 90.92 138.33 107.73"/>');
+
+  D['perfil-50x25'] = perfilWireframe('50 × 25', 178.11, 121.4,
+    '<polyline points="177.61 71.16 48.17 .5 .5 16.7 .5 46.1 126.36 120.9"/>' +
+    '<line x1=".5" y1="16.7" x2="127.68" y2="90.56"/>' +
+    '<polygon points="177.61 71.16 127.68 90.56 126.36 120.9 176.6 100.36 177.61 71.16"/>' +
+    '<path d="M155.88,103.07l15.11-6.19c.32-.13.55-.44.57-.79l1.25-16.09c.05-.69-.63-1.19-1.27-.93l-15.78,6.37c-.34.14-.57.46-.58.83l-.57,15.92c-.02.67.65,1.15,1.28.89Z"/>' +
+    '<path d="M149.6,105.64l-16.57,6.8c-.62.26-1.3-.22-1.28-.89l.56-16.05c.01-.37.24-.69.58-.83l16.93-6.84c.63-.25,1.31.23,1.27.91l-.92,16.09c-.02.36-.24.67-.57.8Z"/>');
+
 })(window);

@@ -278,7 +278,12 @@ window.DECK = {
       sistemaAlt: 'Desenho explodido do sistema: brises montados no perfil porta-painel',
       fachada: 'img/decathlon/ficha/fachada.svg',
       fachadaAlt: 'Elevação da fachada da loja Decathlon Tietê, em traço',
-      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
+      /* Os dois perfis da fachada, na ordem em que a ficha os nomeia. São
+         os wireframes da biblioteca da Lesco, em desenhos.js. */
+      perfis: [
+        { svg: 'perfil-75x25', alt: 'Perfil 75 × 25 em perspectiva, com os rasgos de encaixe' },
+        { svg: 'perfil-50x25', alt: 'Perfil 50 × 25 em perspectiva, com os rasgos de encaixe' }
+      ]
     },
 
     {

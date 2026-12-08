@@ -1032,6 +1032,36 @@ como a original, caberia pela largura e deixaria um quinto da altura vazio.
 **A tabela de quantitativo saiu**, a pedido da revisão de 8 de dezembro de
 2026. Os números continuam no executivo da engenharia.
 
+### Os perfis na ficha
+
+Os dois quadros pequenos da ficha da Decathlon — que ficavam com o lembrete
+"desenho técnico do perfil" — agora mostram os perfis **75×25** e **50×25**.
+O traço é o da própria biblioteca da Lesco, nos arquivos
+`WIREFRAMES/SVG/75x25.svg` e `50x25.svg`, copiado como está: mexer nele
+seria redesenhar o produto.
+
+Na ficha, um quadro aceita as duas coisas — um arquivo, em `src`, ou um
+desenho de `desenhos.js`, em `svg`:
+
+```js
+perfis: [
+  { svg: 'perfil-75x25', alt: '…' },
+  { svg: 'perfil-50x25', alt: '…' }
+]
+```
+
+O que mudou em relação ao arquivo da biblioteca: o preto fixo virou
+`currentColor`, para o desenho pegar a tinta da ficha; e cada quadro ganhou
+a medida escrita, porque os dois aparecem lado a lado e o desenho sozinho
+não diz qual é qual.
+
+Um aviso para quem for usar os dois em comparação: **eles não estão na mesma
+escala**. Cada arquivo da biblioteca foi desenhado para preencher o próprio
+quadro, com ângulo de perspectiva próprio, então o 50×25 aparece do mesmo
+tamanho do 75×25. São ícones de produto, não cortes cotados — o que
+diferencia um do outro no slide é o rótulo e o número de câmaras (três
+contra duas).
+
 ### O campo que segue o cursor
 
 Na prancheta, cada wireframe tem um campo claro com o nome do sistema,

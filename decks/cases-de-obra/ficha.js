@@ -66,7 +66,19 @@
   function quadro(classe, item, falta) {
     var caixa = h('div', { class: 'ficha__quadro ' + classe, anim: true });
 
-    if (item && item.src) {
+    /* Um quadro aceita as duas coisas: um arquivo, em `src`, ou um desenho
+       de desenhos.js, em `svg`. O vetor entra inline — herda a tinta da
+       ficha pelo currentColor e sai vetorial no PDF, sem <img> para a
+       exportação ter de esperar carregar. */
+    var lib = global.DRAWINGS || {};
+    var desenho = item && item.svg && typeof lib[item.svg] === 'function'
+      ? lib[item.svg](item.alt)
+      : '';
+
+    if (desenho) {
+      caixa.classList.add('is-vetor');
+      caixa.innerHTML = desenho;
+    } else if (item && item.src) {
       caixa.appendChild(h('img', { src: item.src, alt: item.alt || '' }));
     } else {
       caixa.classList.add('is-vazio');
