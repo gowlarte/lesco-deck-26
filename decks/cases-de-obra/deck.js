@@ -439,7 +439,11 @@ window.DECK = {
       title: 'A curva, por fora\ne por dentro',
       media: [
         { src: 'img/leben/curva.webp', alt: 'Fachada curva vista de baixo, com as lâminas verticais', focal: '50% 45%' },
-        { src: 'img/leben/corredor.webp', alt: 'Corredor entre a fachada de lâminas e o vidro', focal: '50% 50%' },
+        /* A versão tratada do corredor, que veio da pasta da Leben no Drive
+           (o PNG 27f708f7…, não o JPG de câmera ao lado dele). É a mesma
+           foto da ficha, com o enquadramento mais fechado — por isso ela
+           tem nome próprio e a ficha continua com o arquivo original. */
+        { src: 'img/leben/corredor-tratada.webp', alt: 'Corredor entre a fachada de lâminas e o vidro', focal: '50% 50%' },
         { src: 'img/leben/conjunto.webp', alt: 'Encontro da fachada curva com o volume do conjunto', focal: '50% 50%' }
       ]
     },
