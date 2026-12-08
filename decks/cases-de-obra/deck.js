@@ -160,12 +160,16 @@ window.DECK = {
       /* As chamadas de quatro linhas são as da revisão. Revestimento não
          estava na lista e ficou com a descrição anterior — se era para
          sair, o título vira "Quatro linhas". */
+      /* Brise, Revestimento e Deck ganharam foto nova na revisão de 8 de
+         dezembro. As três são deitadas e o card é em pé, então o que
+         decide o que aparece é o `focal` — o recorte foi escolhido olhando
+         o card no tamanho que ele tem na tela, 328 × 480. */
       items: [
-        { nome: 'Brise',        texto: 'Controle solar.',                            src: 'img/decathlon/fachada.webp', focal: '50% 55%', alt: 'Brise de madeira ecológica na fachada da Decathlon Tietê' },
-        { nome: 'Revestimento', texto: 'Fachadas e paredes, por dentro e por fora.',  src: 'img/biotique/hall.webp',     alt: 'Hall revestido em madeira ecológica' },
-        { nome: 'Forro',        texto: 'Ripado compondo o forro.',                   src: 'img/biotique/fitness.webp',  alt: 'Forro em madeira ecológica na academia do Biotique' },
-        { nome: 'Deck',         texto: 'A extensão do projeto, sem manutenção.',     src: 'img/curitiba/deck.webp',     alt: 'Deck em madeira ecológica' },
-        { nome: 'Muxarabi',     texto: 'Privacidade sofisticada.',                   src: 'img/curitiba/muxarabi.webp', alt: 'Muxarabi em madeira ecológica' }
+        { nome: 'Brise',        texto: 'Controle solar.',                            src: 'img/linhas/brise-artefacto.webp',      focal: '45% 50%', alt: 'Brise vertical em madeira ecológica na fachada do Artefacto Towers' },
+        { nome: 'Revestimento', texto: 'Fachadas e paredes, por dentro e por fora.',  src: 'img/linhas/revestimento-ripado.webp',  focal: '20% 50%', alt: 'Parede externa revestida em ripado de madeira ecológica, com o sol rasante' },
+        { nome: 'Forro',        texto: 'Ripado compondo o forro.',                   src: 'img/biotique/fitness.webp',            alt: 'Forro em madeira ecológica na academia do Biotique' },
+        { nome: 'Deck',         texto: 'A extensão do projeto, sem manutenção.',     src: 'img/linhas/deck-terraco.webp',         focal: '75% 50%', alt: 'Terraço em deck de madeira ecológica, aberto para a casa' },
+        { nome: 'Muxarabi',     texto: 'Privacidade sofisticada.',                   src: 'img/curitiba/muxarabi.webp',           alt: 'Muxarabi em madeira ecológica' }
       ]
     },
 
