@@ -78,9 +78,10 @@
      · Arquivo do cartão do drone na Leben, em 4K — o filme da abertura
        hoje vem do cache do app do DJI, 720 de largura, e sobe 2,7 ×
      · Texto final do slide "A curva orgânica pediu peça feita", da Leben
-     · Desenho do perfil nas outras quatro fichas — a da Decathlon já usa
-       os wireframes da biblioteca (ver desenhos.js); falta saber qual
-       perfil vai em cada uma das demais — e o desenho do sistema da Leben
+     · Desenho do perfil nas fichas do Biotique, de Curitiba e de Maringá
+       — Decathlon e Leben já usam os wireframes da biblioteca (ver
+       desenhos.js); falta saber qual perfil vai em cada uma das outras
+     · Desenho do sistema da Leben, que vai ser construído à parte
 
    Esperando a Engenharia:
 
@@ -407,7 +408,17 @@ window.DECK = {
       ],
       foto: 'img/leben/corredor.webp',
       fotoAlt: 'Corredor entre as lâminas verticais da fachada curva',
-      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
+      /* A elevação da fachada, desenhada a partir da foto. Ver o cabeçalho
+         de tools/fachada-leben.js: numa elevação a curva não aparece no
+         contorno, aparece no ripado. */
+      fachada: 'img/leben/ficha/fachada.svg',
+      fachadaAlt: 'Elevação da fachada da Leben 225, em traço: o ripado fecha onde a parede gira',
+      /* Um perfil só nesta obra, e por isso o quadro ocupa a faixa inteira
+         em vez de ficar um cheio ao lado de um vazio. */
+      perfis: [
+        { svg: 'perfil-150x50', alt: 'Perfil 150 × 50 em perspectiva, com os rasgos de encaixe' }
+      ]
+      /* PENDENTE: o desenho do sistema, que vai ser construído à parte. */
     },
 
     {
@@ -483,9 +494,13 @@ window.DECK = {
       title: 'Biotique',
       local: 'São Paulo / SP',
       ficha: 'Brises · 25×50 · Oak',
-      src: 'img/biotique/piscina.webp',
+      /* Era a piscina, que é a MESMA foto que fecha o capítulo lá na frente.
+         O lounge abre melhor: é interior, e o capítulo é sobre a madeira nas
+         áreas comuns. A foto tem 1920 de largura e o palco também, então ela
+         entra em escala 1:1 — o corte só tira altura. */
+      src: 'img/biotique/lounge.webp',
       focal: '50% 50%',
-      alt: 'Área da piscina do Biotique, com as fachadas revestidas em madeira ecológica'
+      alt: 'Lounge do Biotique: parede ripada em madeira ecológica, do hall até os elevadores'
     },
 
     {

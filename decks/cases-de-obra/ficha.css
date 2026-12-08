@@ -193,6 +193,10 @@
 .ficha__perfil--1 { left: 693.3px; }
 .ficha__perfil--2 { left: 882px; border-left: 0; width: 188.7px; }
 
+/* Um perfil só: o quadro cobre os dois lugares (693,3 até 1070,7) e o
+   desenho fica centrado nele. */
+.ficha__perfil--unico { left: 693.3px; width: 377.4px; }
+
 /* O quadro que ainda não tem desenho mostra o nome do que falta. */
 .ficha__falta {
   position: absolute;

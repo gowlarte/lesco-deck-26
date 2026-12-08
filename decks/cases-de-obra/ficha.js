@@ -204,9 +204,17 @@
       /* Os desenhos: o sistema, à esquerda, e os dois perfis. */
       caixa.appendChild(quadro('ficha__sistema', d.sistema ? { src: d.sistema, alt: d.sistemaAlt } : null, 'Desenho do sistema'));
 
+      /* São dois quadros na prancheta, porque a Decathlon tem dois perfis
+         na mesma fachada. Obra de um perfil só — a Leben — fica com um
+         quadro ocupando a faixa inteira: melhor que um quadro cheio ao
+         lado de um vazio, que leria como desenho faltando. */
       var perfis = d.perfis || [];
-      caixa.appendChild(quadro('ficha__perfil ficha__perfil--1', perfis[0], 'Desenho técnico\ndo perfil'));
-      caixa.appendChild(quadro('ficha__perfil ficha__perfil--2', perfis[1], 'Desenho técnico\ndo perfil'));
+      if (perfis.length === 1) {
+        caixa.appendChild(quadro('ficha__perfil ficha__perfil--unico', perfis[0], 'Desenho técnico\ndo perfil'));
+      } else {
+        caixa.appendChild(quadro('ficha__perfil ficha__perfil--1', perfis[0], 'Desenho técnico\ndo perfil'));
+        caixa.appendChild(quadro('ficha__perfil ficha__perfil--2', perfis[1], 'Desenho técnico\ndo perfil'));
+      }
 
       /* O filete terracota que sai do pé dos perfis e encontra a fachada. */
       caixa.appendChild(h('div', { class: 'ficha__filete', 'aria-hidden': 'true' }));
