@@ -1112,6 +1112,49 @@ tamanho do 75×25. São ícones de produto, não cortes cotados — o que
 diferencia um do outro no slide é o rótulo e o número de câmaras (três
 contra duas).
 
+**O rótulo pode falar a língua do slide.** A biblioteca chama a peça de
+`50x25`, mas o capítulo do Biotique escreve 25×50 em todo lugar — na linha
+"Perfil" da ficha e no slide dos ambientes. É a mesma peça; um desenho
+dizendo "50 × 25" ao lado de uma ficha dizendo "25×50" lê como erro na tela.
+Por isso o item aceita `rotulo`, e sem ele vale o nome da biblioteca:
+
+```js
+perfis: [
+  { svg: 'perfil-50x25', rotulo: '25 × 50', alt: '…' }
+]
+```
+
+### O esquema de encaixe do Biotique
+
+O quadro grande da ficha — `sistema` — aceita um arquivo em `src`. A
+Decathlon usa um explodido; o Biotique usa o **esquema de encaixe da
+engenharia**, convertido do PDF sem mexer na geometria:
+
+```
+img/biotique/ficha/sistema.svg
+```
+
+A conversão é PyMuPDF (`page.get_svg_image(text_as_path=True)`), e depois
+três coisas mudam, só três: o preto vira `#4b534b`, a tinta da ficha; o
+desenho é enquadrado no conteúdo real, não na folha A3 inteira; e o traço é
+reescalado para continuar com 1 unidade de viewBox depois da redução, senão
+sumiria. Os números das cotas viram paths, então o arquivo não depende de
+fonte nenhuma.
+
+O que o desenho diz é o ritmo: **25 de peça, 13 de vão, 38 de módulo**. Esse
+é o único número do capítulo que não está escrito em lugar nenhum do texto.
+
+As cotas ficam com cerca de 14 px de altura no palco de 1920 — do mesmo
+tamanho do rótulo do perfil ao lado e da letra miúda da própria ficha. Não
+é o caso da prancha do painel, que virou vetor redesenhado porque ocupava um
+slide inteiro e as cotas vinham com 6 px; aqui o desenho é um quadro de
+canto, e crescer os números só faria eles destoarem dos vizinhos.
+
+O `width`/`height` do arquivo (1516,6 × 807,4, quatro vezes o viewBox) não é
+decoração: sem medida intrínseca, o Chrome dá 300 × 150 ao SVG e a
+exportação em PDF rasteriza o desenho nesse tamanho. Todo SVG que entra
+por `<img>` neste deck leva as duas medidas.
+
 ### O campo que segue o cursor
 
 Na prancheta, cada wireframe tem um campo claro com o nome do sistema,

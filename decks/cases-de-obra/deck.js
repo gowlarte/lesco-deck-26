@@ -520,6 +520,11 @@ window.DECK = {
       ],
       foto: 'img/biotique/curva.webp',
       fotoAlt: 'Corredor curvo revestido em madeira ecológica',
+      /* Esquema de encaixe vindo da Engenharia, em vez do explodido da
+         Decathlon: aqui não há planta, só o corte em perspectiva. O que
+         ele diz é o ritmo — 25 de peça, 13 de vão, 38 de módulo. */
+      sistema: 'img/biotique/ficha/sistema.svg',
+      sistemaAlt: 'Esquema de encaixe: perfis 25 × 50 montados no trilho, com 13 mm de vão entre eles',
       /* Um perfil só no Biotique — é esse o argumento do capítulo. A peça
          é a mesma 50×25 da Decathlon; aqui ela se chama 25×50, como está
          na linha "Perfil" e no slide dos ambientes, por isso o `rotulo`. */
