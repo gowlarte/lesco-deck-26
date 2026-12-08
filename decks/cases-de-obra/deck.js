@@ -338,10 +338,14 @@ window.DECK = {
     {
       layout: 'photo',
       label: 'Decathlon — pronta',
-      notes: 'Fecha a primeira obra com a loja funcionando. Ponte para a próxima: na Decathlon a fachada é plana e o desafio era repetição; na Leben a fachada é curva e o desafio é outro.',
-      src: 'img/decathlon/conjunto.webp',
-      alt: 'Loja Decathlon Tietê em operação, vista do outro lado da marginal',
-      focal: '50% 50%',
+      notes: 'Fecha a primeira obra com a loja funcionando, no dia da inauguração: quadra ocupada, bandeiras, gente dentro. Ponte para a próxima: na Decathlon a fachada é plana e o desafio era repetição; na Leben a fachada é curva e o desafio é outro.',
+      /* Foto trocada na revisão de 8 de dezembro. A anterior tinha 854 px
+         de largura e amassava na projeção; esta tem 1440 e é 4:3, então o
+         slide 16:9 corta altura — o `focal` sobe um pouco para ficar com a
+         loja e a quadra, e ceder o céu. */
+      src: 'img/decathlon/entregue.webp',
+      alt: 'Loja Decathlon Tietê em operação, vista do alto, com a quadra ocupada e a marginal em primeiro plano',
+      focal: '50% 55%',
       eyebrow: 'Entregue',
       title: 'Decathlon'
     },
