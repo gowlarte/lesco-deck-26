@@ -558,8 +558,8 @@ quatro famílias em quatro degraus:
 |---|---|---|---|---|
 | verde | `#4b534b` | `#96a595` | `#c0c9bf` | `#d8e2d7` |
 | terracota | `#5d392a` | `#ba7154` | `#d6aa98` | `#efbeaa` |
-| azul | `#2c516a` | `#728ea0` | `#aabbc6` | `#c0d3df` |
-| areia | `#5d4f3e` | `#ba9e7b` | `#d6c5b0` | `#efdcc5` |
+| azul | `#2c516a` | `#728ea0` | `#aabbc6` | `#C2CFD8` |
+| areia | `#5d4f3e` | `#ba9e7b` | `#d6c5b0` | `#DCCDB2` |
 
 Papel `#fffbf3`, tinta `#303030`, e o acento da marca deixa de ser o sage e
 passa a ser a terracota, que é a cor do logo. A tipografia já era a do manual:
@@ -1155,6 +1155,45 @@ decoração: sem medida intrínseca, o Chrome dá 300 × 150 ao SVG e a
 exportação em PDF rasteriza o desenho nesse tamanho. Todo SVG que entra
 por `<img>` neste deck leva as duas medidas.
 
+### O cabeço de capítulo
+
+Micro-texto preso no alto do slide: à esquerda o capítulo, à direita o
+produto da obra. Sai do `MOTION.md` §5b e §8 — Object Sans 200, 18 px,
+caixa alta, tracking `0.3em`, na cor apagada. O tracking largo é o que diz
+que aquilo é textura: letras espaçadas param de formar palavra, e o olho
+passa por cima em vez de ler. É tamanho de número de página, nunca um
+título.
+
+Vive em `bordas.js` e `bordas.css`, **sem tocar no motor**. O arquivo entra
+depois do `deck.js` e antes do `engine/deck.js`, embrulha o `render` de cada
+layout registrado e pendura o cabeço na volta. A chave é o próprio objeto do
+slide, que é o que chega no `render` — não precisa de índice.
+
+Quem fica de fora, e por quê:
+
+- **A capa, as telas da marca e as cinco aberturas.** Na diagramação de
+  catálogo a página que abre uma seção não carrega cabeço, e as aberturas
+  daqui já trazem número e nome em corpo grande.
+- **O fecho** (do slide "O que as cinco obras mostram" em diante). Sem isso
+  a conclusão herdaria o capítulo da última obra e sairia com
+  "05 · RESIDENCIAL" no alto de uma tela que fala das cinco. O corte é
+  explícito no conteúdo: `fechamento: true`.
+- **A ficha.** Ela já traz número, nome, perfil e cor em corpo de leitura,
+  logo abaixo. O cabeço repetindo tudo isso a 18 px lê como erro de montagem.
+- **A marca da direita no panorama**, só ela: esbarra na pílula "arraste
+  para girar", que é instrução de uso e tem precedência.
+
+Duas das cinco obras se chamam "Residencial". O sumário já as separa pelo
+produto e deixa a cidade para a abertura e a ficha — mas no cabeço a marca
+da esquerda vem sozinha, e "05 · RESIDENCIAL" não diz em qual das duas você
+está. Então só nas repetidas a cidade entra junto: `04 · RESIDENCIAL ·
+CURITIBA` e `05 · RESIDENCIAL · MARINGÁ`. Quem só aparece uma vez fica com o
+nome limpo.
+
+O cabeço **não é animado**, de propósito. É textura, não um elemento que
+chega — e sem `data-anim` ele também não entra na contagem da cascata, então
+não empurra o índice de quem de fato anima.
+
 ### O campo que segue o cursor
 
 Na prancheta, cada wireframe tem um campo claro com o nome do sistema,
@@ -1490,7 +1529,7 @@ todas as apresentações de uma vez, mexa em `theme/tokens.css`.
 
 ## Sobre a paleta
 
-Os neutros quentes conduzem: papel `#f4efe6` e tinta `#1a1a1a`. O verde da marca
+Os neutros quentes conduzem: papel `#FFFFFF` e tinta `#303030`. O verde da marca
 entra só como acento — numeração dos capítulos, filete antes dos rótulos, barra
 de progresso, um card em destaque. As capas e aberturas de projeto, que antes
 eram verdes, agora são grafite, o que deixa as fotos de obra com o protagonismo.
@@ -1498,7 +1537,7 @@ eram verdes, agora são grafite, o que deixa as fotos de obra com o protagonismo
 Trocar o acento de toda a apresentação é uma linha em `theme/tokens.css`:
 
 ```css
---accent: #94a291;
+--accent: #96A595;
 ```
 
 ---

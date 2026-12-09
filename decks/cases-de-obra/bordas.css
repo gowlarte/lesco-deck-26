@@ -1,0 +1,61 @@
+/* =====================================================================
+   bordas.css — o cabeço corrido
+
+   MOTION.md §5b dá a receita: Object Sans 200, ~18 px, caixa alta,
+   tracking 0,3 em, na cor apagada, preso no alto. O tracking largo é o
+   que marca que é textura: letras espaçadas param de formar palavra, e
+   o olho passa por cima em vez de ler. Por isso ele é grande demais
+   para ser lido de longe e pequeno demais para competir com o título.
+   ===================================================================== */
+
+.bordas {
+  position: absolute;
+  top: 52px;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  pointer-events: none;
+}
+
+.bordas__marca {
+  font-family: var(--font-text);
+  font-weight: 200;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* O tracking joga a última letra para fora da caixa; à direita isso
+   desalinha a marca da margem. O recuo de uma medida devolve a borda. */
+.bordas__marca--dir { margin-right: -0.3em; }
+
+[data-tone="ink"] .bordas__marca { color: var(--on-dark-muted); }
+
+/* Sobre foto sangrada não há tom declarado que sirva: a marca passa a
+   clara, que é o que sobrevive tanto no céu quanto na sombra da obra. */
+[data-layout="photo"] .bordas__marca,
+[data-layout="panorama"] .bordas__marca,
+[data-layout="triptico"] .bordas__marca {
+  color: rgba(247, 243, 234, 0.62);
+}
+
+/* Duas exceções, as duas por repetição ou choque, não por gosto.
+
+   A ficha é o documento de identidade do capítulo: ela já traz o número,
+   o nome, o perfil e a cor em corpo de leitura, logo abaixo. O cabeço
+   repetindo tudo isso a 18 px lê como erro de montagem.
+
+   No panorama, a marca da direita esbarra na pílula "arraste para girar",
+   que é instrução de uso e tem precedência. Fica só a da esquerda. */
+[data-layout="ficha"] .bordas { display: none; }
+[data-layout="panorama"] .bordas__marca--dir { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bordas { transition: none; }
+}

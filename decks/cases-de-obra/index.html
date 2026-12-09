@@ -18,6 +18,8 @@
     triptico.js    três telas em pé dividindo o slide, na mesma regra
     desenhos.js    as pranchas técnicas em vetor (window.DRAWINGS)
     deck.js        >>> o conteúdo da apresentação fica aqui <<<
+    bordas.js      o cabeço de capítulo nas margens; vem DEPOIS de deck.js
+                   (lê o conteúdo) e ANTES de engine/deck.js (que monta)
 
   A ordem das folhas também: identidade.css vem DEPOIS de engine/layouts.css,
   e não logo após os tokens. Ele troca a paleta, o que a ordem não afeta, mas
@@ -41,6 +43,7 @@
 <link rel="stylesheet" href="camadas.css">
 <link rel="stylesheet" href="marca.css">
 <link rel="stylesheet" href="triptico.css">
+<link rel="stylesheet" href="bordas.css">
 </head>
 
 <body>
@@ -204,6 +207,7 @@
   <script src="triptico.js"></script>
   <script src="desenhos.js"></script>
   <script src="deck.js"></script>
+  <script src="bordas.js"></script>
   <script src="../../engine/deck.js"></script>
 
 </body>

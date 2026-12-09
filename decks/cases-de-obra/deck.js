@@ -807,6 +807,9 @@ window.DECK = {
     {
       layout: 'checklist',
       label: 'O que as cinco obras mostram',
+      /* Daqui para a frente não é mais obra nenhuma: é o fecho da live.
+         O cabeço de capítulo para aqui (ver bordas.js). */
+      fechamento: true,
       notes: 'Fechamento que amarra as cinco, em vez de terminar na última foto. Cada linha corresponde a uma obra, na ordem em que apareceram — se alguém pedir exemplo, o exemplo é o capítulo que acabou de passar.',
       eyebrow: 'Fechamento',
       title: 'O que as cinco\nobras mostram',
