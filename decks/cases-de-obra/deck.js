@@ -757,6 +757,49 @@ window.DECK = {
       drift: true
     },
 
+    /* ---------------------------------------------------------------------
+       O MUXARABI ANDANDO
+
+       Quatro posições reais dos painéis, uma atrás da outra, em laço. O
+       slide anterior diz o que a trama faz; este diz que ela não é fixa.
+
+       DE ONDE VEM: as quatro panorâmicas do pátio da visita 360 —
+       `Pátio 1`, `2`, `3` e `4` do tour residencial-curitiba, que são os
+       arquivos c4, c5, c6 e c8 em LESCO-VIEWER. O fotógrafo moveu os
+       painéis entre uma foto e outra; as três levam o mesmo aviso no
+       hotspot: "Estes painéis móveis podem ser realocados de acordo com a
+       necessidade e posição do sol."
+
+       As quatro saíram das equirretangulares de 11904 × 5952 pela mesma
+       mira — v360 rectilinear, yaw −10, pitch 5, h_fov 110 —, e conferi
+       que registram: o deslocamento entre elas é dx 0, dy 0 na faixa do
+       telhado e no canto da grama. Sem isso o laço tremeria, e é o tremor
+       que estragaria o efeito: aqui o único movimento tem que ser o dos
+       painéis. A receita está no README.
+
+       A ORDEM é a do vão andando pela fachada, da direita para a esquerda:
+       tudo fechado, abre à direita do centro, abre no centro, e enfim os
+       painéis todos recolhidos, com a esquerda inteira livre. Volta ao
+       fechado e recomeça.
+
+       Sem `drift`: o zoom lento do motor brigaria com o movimento dos
+       painéis, e aí nada se lê. No PDF sai a primeira, fechada.
+       --------------------------------------------------------------------- */
+    {
+      layout: 'slideshow',
+      label: 'Curitiba — o muxarabi anda',
+      notes: 'Deixar rodando e esperar duas voltas antes de falar — a audiência precisa de uma volta para perceber que a foto não é a mesma. Ponto: o muxarabi não é painel fixo, são folhas que correm na fachada, e o morador abre o que quiser conforme o sol. As quatro posições são reais, da vistoria; é o mesmo ponto de câmera nas quatro. Se perguntarem do mecanismo: correm em trilho, e a peça é a mesma 30×60 de sempre.',
+      eyebrow: 'Residencial · Curitiba',
+      title: 'E ela corre\ncom o sol',
+      tempo: 1.5,
+      fotos: [
+        { src: 'img/curitiba/muxarabi-mov-1.webp', alt: 'Fachada com o muxarabi fechado de ponta a ponta' },
+        { src: 'img/curitiba/muxarabi-mov-2.webp', alt: 'Painéis recuados, abrindo a porta de vidro à direita do centro' },
+        { src: 'img/curitiba/muxarabi-mov-3.webp', alt: 'Painéis abertos no centro, com a janela e a persiana à vista' },
+        { src: 'img/curitiba/muxarabi-mov-4.webp', alt: 'Painéis recolhidos à direita, com a fachada da esquerda inteira aberta' }
+      ]
+    },
+
     {
       layout: 'duo',
       label: 'Curitiba — pátio e deck',

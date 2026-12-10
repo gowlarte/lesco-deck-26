@@ -1186,6 +1186,40 @@ decoração: sem medida intrínseca, o Chrome dá 300 × 150 ao SVG e a
 exportação em PDF rasteriza o desenho nesse tamanho. Todo SVG que entra
 por `<img>` neste deck leva as duas medidas.
 
+### O muxarabi andando, de quatro panorâmicas
+
+O slide "E ela corre com o sol", no capítulo de Curitiba, é o mesmo layout
+`slideshow` em laço curto — 1,5 s por quadro —, só que ali os quatro quadros
+são a MESMA vista com os painéis em posições diferentes. O efeito é de GIF:
+a casa fica parada e o muxarabi anda pela fachada.
+
+Os quadros vêm da visita 360, não de fotos planas. O tour
+`residencial-curitiba`, em `LESCO-VIEWER/dist/media/`, tem quatro
+panorâmicas do pátio — `Pátio 1` a `4`, arquivos `c4`, `c5`, `c6` e `c8` —
+tiradas do mesmo tripé, com o fotógrafo movendo os painéis entre uma e
+outra. As três levam o mesmo aviso no hotspot: os painéis são móveis e se
+realocam conforme a posição do sol.
+
+Cada uma é equirretangular de 11904 × 5952. A vista plana sai com o `v360`
+do ffmpeg, **a mesma mira nas quatro**:
+
+```
+ffmpeg -i c4.jpg -vf "v360=e:rectilinear:yaw=-10:pitch=5:h_fov=110:v_fov=61.9:w=2560:h=1440" \
+  -c:v libwebp -quality 84 muxarabi-mov-1.webp
+```
+
+O que não pode falhar é o registro. Se os quadros não coincidirem pixel a
+pixel, o laço treme e o tremor rouba a cena dos painéis, que é a única
+coisa que deveria se mexer. Conferi por correlação em duas faixas estáticas
+— a do telhado e a da grama no canto — e o deslocamento entre os quatro é
+dx 0, dy 0. Como o tripé não saiu do lugar e as panorâmicas têm o mesmo
+norte, uma mira só serve para todas; se um dia chegar um lote em que o
+tripé andou, não dá para fazer isso.
+
+A ordem é a do vão andando pela fachada, da direita para a esquerda, e o
+laço fecha voltando ao painel inteiro. Sem `drift`: o zoom lento do motor
+brigaria com o movimento dos painéis.
+
 ### O processo do Biotique, em três tempos
 
 Três slides `half` entre a ficha e os ambientes: corte, montagem e
