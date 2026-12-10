@@ -418,7 +418,12 @@ window.DECK = {
         ['Geometria', 'Orgânica'],
         ['Área', '10.487 ml']
       ],
-      foto: 'img/leben/corredor.webp',
+      /* A versão tratada, a mesma do slide das três fotos: a de câmera
+         estava torta e o Matheus endireitou. Ela é um pouco mais estreita
+         (0,41 : 1 contra 0,45), o que no quadro quase quadrado da ficha
+         significa só um corte de altura um pouco maior — o `cover` do
+         quadro já resolve. */
+      foto: 'img/leben/corredor-tratada.webp',
       fotoAlt: 'Corredor entre as lâminas verticais da fachada curva',
       /* A elevação da fachada, desenhada a partir da foto. Ver o cabeçalho
          de tools/fachada-leben.js: numa elevação a curva não aparece no
