@@ -32,16 +32,50 @@
      · na exportação em PDF ninguém tem `.is-current`, então sai a foto 1
        parada e o PDF continua com uma página por slide.
 
+   ---------------------------------------------------------------------------
+   DUAS TROCAS, E POR QUE O CRUZAMENTO PRECISOU SER REFEITO
+
+   `fusao` escolhe a troca, em segundos:
+
+     fusao: 0    CORTE SECO. A foto some e a outra já está lá, como num GIF.
+                 É o que serve quando as imagens são a MESMA vista e só o
+                 assunto muda de lugar — no muxarabi de Curitiba o que tem
+                 que se mexer é o painel, e qualquer borrão come justamente
+                 a leitura do movimento.
+
+     fusao > 0   CRUZAMENTO. Uma entra por cima da outra. Serve quando as
+                 fotos são cenas diferentes, como o fecho do Biotique: ali
+                 o corte seco pularia de sala em sala.
+
+   A PRIMEIRA VERSÃO DO CRUZAMENTO TINHA UM DEFEITO, e vale deixar escrito
+   porque não é óbvio: as fotos ficam EMPILHADAS, e opacidade empilhada não
+   soma. Fazendo uma ir de 1 a 0 enquanto a outra vai de 0 a 1, no meio do
+   caminho as duas estão em 0,5 — e a cobertura total é
+
+       0,5 + 0,5 · (1 − 0,5) = 0,75
+
+   ou seja, um quarto do fundo (`--ink-900`) atravessa. O olho lê isso como
+   um piscar escuro entre uma foto e outra. Medido no pior instante: 0,757.
+
+   A CORREÇÃO é nunca baixar a opacidade de quem está embaixo. Cada foto
+   entra por cima da anterior, que continua inteira até ficar totalmente
+   coberta; só então se apaga, já escondida, sem ninguém ver. A cobertura
+   fica em 1 o tempo todo.
+
+   Isso resolve as trocas 1→2, 2→3, 3→4 … mas não a volta, da última para a
+   primeira: a primeira está no FUNDO da pilha, e aparecer por baixo de uma
+   foto opaca não aparece. Então a pilha ganha uma foto a mais no topo,
+   cópia da primeira, que é quem cruza na virada. Quando o ciclo reinicia, a
+   cópia se apaga e embaixo está a mesma imagem — a troca existe no DOM e
+   não na tela. É por isso que um slideshow de cinco fotos monta seis <img>.
+   ---------------------------------------------------------------------------
+
    AS PARADAS DA ANIMAÇÃO
    Todas as fotos usam a MESMA animação, defasadas por `animation-delay`
-   negativo — a de índice i começa i/N de volta no tempo. Cada uma fica
-   visível 1/N do ciclo e some em `FUSAO`% dele, bem na hora em que a
-   seguinte está terminando de aparecer. Por isso a troca é cruzada e nunca
-   passa pelo preto.
-
-   As paradas dependem de quantas fotos são, e porcentagem de keyframe não
-   aceita variável CSS. Então a regra é escrita aqui, uma vez por N, numa
-   folha injetada no <head>. Com cinco fotos é um @keyframes só.
+   negativo. As porcentagens de keyframe dependem de quantas fotos são e de
+   quanto dura o cruzamento, e porcentagem não aceita variável CSS — então a
+   regra é escrita aqui, uma vez por combinação, numa folha injetada no
+   <head>. Dois slideshows iguais dividem o mesmo @keyframes.
    =========================================================================== */
 
 (function (global) {
@@ -54,10 +88,13 @@
      imagem e voltar para quem está falando sem perder nenhuma das duas. */
   var TEMPO_PADRAO = 3.6;
 
-  /* Quanto do ciclo inteiro dura o cruzamento, em por cento. Com cinco fotos
-     cada uma ocupa 20%, então 4% são pouco menos de um quinto da passagem —
-     troca que se percebe, e não um piscar. */
-  var FUSAO = 4;
+  /* Segundos de cruzamento, quando o slide não diz outra coisa. 0,25 é
+     passagem que se percebe sem virar efeito. */
+  var FUSAO_PADRAO = 0.25;
+
+  /* Um fio de porcentagem, para apagar a foto logo depois de ela ficar
+     coberta. Sem ele o keyframe teria duas paradas no mesmo ponto. */
+  var FIO = 0.001;
 
   var feitas = {};
 
@@ -95,34 +132,50 @@
       .replace(/\n/g, '<br>');
   }
 
-  /* Uma folha por quantidade de fotos, criada na primeira vez que ela
-     aparece. Dois slideshows de cinco fotos dividem o mesmo @keyframes. */
-  function garanteAnimacao(n) {
-    if (n < 2 || feitas[n]) return;
-    feitas[n] = true;
+  /* A chave identifica a combinação (quantas fotos, que cruzamento) e vira
+     tanto o nome do @keyframes quanto o `data-ciclo` do slide. */
+  function chaveDe(n, fusaoPct) {
+    return n + '-' + Math.round(fusaoPct * 1000);
+  }
 
-    var visivel = 100 / n;              /* fatia de cada foto, em % do ciclo */
-    var fim = (visivel - FUSAO).toFixed(3);
-    var inicioDaVolta = (100 - FUSAO).toFixed(3);
+  function garanteAnimacao(n, fusaoPct) {
+    var chave = chaveDe(n, fusaoPct);
+    if (n < 2 || feitas[chave]) return chave;
+    feitas[chave] = true;
+
+    var janela = 100 / n;               /* fatia de cada foto, em % do ciclo */
+    var paradas;
+
+    if (fusaoPct <= 0) {
+      /* CORTE SECO. Cada foto fica inteira na sua fatia e some na hora. */
+      paradas =
+        '  0%, ' + (janela - FIO).toFixed(3) + '% { opacity: 1; }' +
+        '  ' + janela.toFixed(3) + '%, 100% { opacity: 0; }';
+    } else {
+      /* CRUZAMENTO. Entra por cima da anterior (0 → 1), fica inteira pela
+         sua fatia toda, e só então se apaga — já coberta pela seguinte. */
+      paradas =
+        '  0% { opacity: 0; }' +
+        '  ' + fusaoPct.toFixed(3) + '%, ' + (fusaoPct + janela).toFixed(3) + '% { opacity: 1; }' +
+        '  ' + (fusaoPct + janela + FIO).toFixed(3) + '%, 100% { opacity: 0; }';
+    }
 
     var css =
-      '@keyframes slideshow-' + n + ' {' +
-      '  0%, ' + fim + '% { opacity: 1; }' +
-      '  ' + visivel.toFixed(3) + '%, ' + inicioDaVolta + '% { opacity: 0; }' +
-      '  100% { opacity: 1; }' +
-      '}' +
+      '@keyframes slideshow-' + chave + ' {' + paradas + '}' +
       /* O seletor precisa ser mais forte que o do motor, que anima TODA
          foto de slide atual (`.slide.is-current .frame img`, em
          engine/transitions.css) e com o atalho `animation:`, que zera o
          resto. Cinco classes contra três classes e um elemento. */
-      '.slide.is-current .l-photo.l-slideshow[data-fotos="' + n + '"] .l-slideshow__foto {' +
-      '  animation-name: slideshow-' + n + ', imgSettle;' +
+      '.slide.is-current .l-photo.l-slideshow[data-ciclo="' + chave + '"] .l-slideshow__foto {' +
+      '  animation-name: slideshow-' + chave + ', imgSettle;' +
       '}';
 
     var folha = document.createElement('style');
-    folha.setAttribute('data-slideshow', String(n));
+    folha.setAttribute('data-slideshow', chave);
     folha.appendChild(document.createTextNode(css));
     document.head.appendChild(folha);
+
+    return chave;
   }
 
   L.slideshow = {
@@ -134,48 +187,61 @@
     render: function (s) {
       var fotos = (s.fotos || []).filter(Boolean);
 
-      /* No PDF sai a primeira foto e só ela — as outras quatro ficariam
-         empilhadas e invisíveis atrás, mas o `shrinkForExport()` do motor
-         converte TODA <img> do slide para JPEG, então elas entrariam no
-         arquivo sem nunca aparecer. Quatro fotos de obra a mais são mais
-         de um mega num PDF que já é grande. */
+      /* No PDF sai a primeira foto e só ela — as outras ficariam empilhadas
+         e invisíveis atrás, mas o `shrinkForExport()` do motor converte
+         TODA <img> do slide para JPEG, então elas entrariam no arquivo sem
+         nunca aparecer. Quatro fotos de obra a mais são mais de um mega num
+         PDF que já é grande. */
       if (exportando()) fotos = fotos.slice(0, 1);
 
       var n = fotos.length;
       var tempo = Number(s.tempo) || TEMPO_PADRAO;
+      var ciclo = tempo * n;
 
-      garanteAnimacao(n);
+      /* `fusao: 0` é corte seco e precisa sobreviver ao `||`. */
+      var fusao = (s.fusao === undefined || s.fusao === null)
+        ? FUSAO_PADRAO
+        : Math.max(0, Number(s.fusao) || 0);
+      /* O cruzamento não pode comer a fatia inteira de uma foto. */
+      fusao = Math.min(fusao, tempo * 0.6);
+      var fusaoPct = ciclo > 0 ? (fusao / ciclo) * 100 : 0;
+
+      var chave = garanteAnimacao(n, fusaoPct);
+
+      /* A pilha, de baixo para cima: as n fotos e, quando há cruzamento, uma
+         cópia da primeira no topo, que é quem cruza na virada do ciclo (ver
+         o cabeçalho). Com corte seco ela não serviria para nada. */
+      var pilha = fotos.slice();
+      if (n > 1 && fusao > 0) pilha.push(fotos[0]);
 
       var palco = h('div', { class: 'frame frame--bleed l-slideshow__palco' });
 
-      fotos.forEach(function (foto, i) {
-        /* O atraso negativo é o que escalona as fotos dentro de um ciclo só.
-           A primeira entra com 0 e, como também é a única com opacidade 1 no
-           estado parado, é ela que aparece no PDF e antes de a animação
-           começar. */
-        /* Duas animações por foto, casadas pelo índice: a troca, infinita,
-           e o `imgSettle` do motor, que entra uma vez só e dá o assentar
-           de escala que as outras fotos do deck têm. Vai no `style` porque
-           a duração e o atraso mudam de foto para foto — e inline ganha de
-           qualquer folha, inclusive da do motor.
+      pilha.forEach(function (foto, k) {
+        /* Atraso negativo ADIANTA a animação. Para a foto k ficar visível de
+           k·tempo a (k+1)·tempo — a ordem em que estão escritas no deck.js —,
+           a conta é para trás, a partir do ciclo inteiro. Com cruzamento ela
+           começa a entrar `fusao` antes da sua vez; com corte seco, na hora.
 
-           O atraso é `-(n - i)` passos, e não `-i`. Atraso negativo ADIANTA
-           a animação, então `-i` põe a foto i à frente no ciclo e a
-           sequência roda de trás para diante: a segunda foto a aparecer
-           seria a última da lista. Contando para trás a partir do ciclo
-           inteiro, a foto i fica visível de i·tempo a (i+1)·tempo, que é a
-           ordem em que elas estão escritas no deck.js. */
-        var estilo = 'animation-duration:' + (tempo * n).toFixed(2) + 's, 1400ms;' +
-                     'animation-delay:' + (-(tempo * (n - i))).toFixed(2) + 's, 0ms;' +
+           A duração e o atraso vão no `style` porque mudam de foto para
+           foto, e inline ganha de qualquer folha, inclusive da do motor. A
+           segunda animação é o `imgSettle` dele, que dá às fotos daqui o
+           mesmo assentar de escala das outras do deck. */
+        var atraso = (k * tempo - fusao) - ciclo;
+
+        var estilo = 'animation-duration:' + ciclo.toFixed(3) + 's, 1400ms;' +
+                     'animation-delay:' + atraso.toFixed(3) + 's, 0ms;' +
                      (foto.focal ? '--focal:' + foto.focal + ';' : '');
 
         palco.appendChild(h('img', {
-          class: 'l-slideshow__foto' + (i === 0 ? ' is-primeira' : ''),
+          class: 'l-slideshow__foto' + (k === 0 ? ' is-primeira' : ''),
           src: foto.src,
-          alt: foto.alt || '',
+          /* A cópia do topo é a mesma imagem que está embaixo: anunciá-la de
+             novo faria o leitor de tela ler a foto duas vezes. */
+          alt: k < n ? (foto.alt || '') : '',
+          'aria-hidden': k < n ? null : 'true',
           style: estilo,
           /* Sem `data-anim`: a cascata de entrada do slide numera o que
-             anima, e cinco fotos empilhadas empurrariam o índice da legenda
+             anima, e as fotos empilhadas empurrariam o índice da legenda
              sem nunca aparecerem uma de cada vez. */
           decoding: 'async'
         }));
@@ -183,6 +249,7 @@
 
       var box = h('div', {
         class: 'l-photo l-slideshow',
+        'data-ciclo': chave,
         'data-fotos': String(n)
       }, [palco]);
 

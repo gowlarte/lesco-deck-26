@@ -1186,12 +1186,42 @@ decoração: sem medida intrínseca, o Chrome dá 300 × 150 ao SVG e a
 exportação em PDF rasteriza o desenho nesse tamanho. Todo SVG que entra
 por `<img>` neste deck leva as duas medidas.
 
+### A troca entre as fotos, e um defeito que ela teve
+
+O `slideshow` troca de duas maneiras, escolhidas por `fusao`, em segundos:
+**`fusao: 0`** é corte seco, para imagens que são a mesma vista; qualquer
+valor acima disso é cruzamento, para cenas diferentes. O padrão é 0,25 s.
+
+O cruzamento começou errado e vale deixar o porquê escrito, porque é o tipo
+de erro que não se vê no código. As fotos ficam empilhadas, e **opacidade
+empilhada não soma**: fazendo uma ir de 1 a 0 enquanto a outra vai de 0 a 1,
+no meio do caminho as duas estão em 0,5 e a cobertura é
+
+    0,5 + 0,5 × (1 − 0,5) = 0,75
+
+Um quarto do fundo escuro atravessa, e o olho lê isso como um piscar entre
+uma foto e outra. Medido na página: 0,757 no pior instante.
+
+A correção é nunca baixar a opacidade de quem está embaixo. Cada foto entra
+por cima da anterior, que fica inteira até ser coberta e só então se apaga,
+já escondida. Sobra a virada do ciclo — a primeira foto está no fundo da
+pilha e não tem como aparecer por baixo de uma opaca —, resolvida com uma
+cópia da primeira no topo, que é quem cruza na volta. Por isso um slideshow
+de cinco fotos monta seis `<img>`: a sexta é a primeira de novo.
+
+Conferido depois: cobertura 1,000 em 160 instantes de cada um dos dois
+slides.
+
 ### O muxarabi andando, de quatro panorâmicas
 
 O slide "E ela corre com o sol", no capítulo de Curitiba, é o mesmo layout
-`slideshow` em laço curto — 1,5 s por quadro —, só que ali os quatro quadros
-são a MESMA vista com os painéis em posições diferentes. O efeito é de GIF:
-a casa fica parada e o muxarabi anda pela fachada.
+`slideshow` em laço curto — 1,5 s por quadro, **`fusao: 0`** —, só que ali
+os quatro quadros são a MESMA vista com os painéis em posições diferentes.
+O efeito é de GIF: a casa fica parada e o muxarabi anda pela fachada.
+
+O corte é seco de propósito. Cruzar duas fotos da mesma parede borra o
+painel durante a passagem, que é justamente o que o slide tem para mostrar.
+Dissolve serve para cenas diferentes, como no fecho do Biotique; aqui, não.
 
 Os quadros vêm da visita 360, não de fotos planas. O tour
 `residencial-curitiba`, em `LESCO-VIEWER/dist/media/`, tem quatro

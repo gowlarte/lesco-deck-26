@@ -792,6 +792,10 @@ window.DECK = {
       eyebrow: 'Residencial · Curitiba',
       title: 'E ela corre\ncom o sol',
       tempo: 1.5,
+      /* Corte seco, sem cruzamento: as quatro são a mesma vista, e um
+         dissolve borraria justamente o painel andando, que é a única coisa
+         que esse slide tem para mostrar. GIF corta. */
+      fusao: 0,
       fotos: [
         { src: 'img/curitiba/muxarabi-mov-1.webp', alt: 'Fachada com o muxarabi fechado de ponta a ponta' },
         { src: 'img/curitiba/muxarabi-mov-2.webp', alt: 'Painéis recuados, abrindo a porta de vidro à direita do centro' },
