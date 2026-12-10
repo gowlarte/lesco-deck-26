@@ -1600,6 +1600,43 @@ reta. As fotos planas de Maringá são recortes retificados das panorâmicas da
 vistoria, pelo mesmo `v360` acima. Não é truque de edição: é a mesma foto, sem
 a curvatura da esfera.
 
+### Os dois produtos de Maringá
+
+A casa tem duas peças, e é isso que o capítulo diz:
+
+| peça | onde |
+|---|---|
+| Brise **100 × 35** pivotante | a fachada que gira |
+| Shield **124 × 15,5** | todo o resto: fachada, paredes do pátio e forro |
+
+**De onde vieram as medidas.** Não do caminho da pasta — ele para em
+"material a confirmar". Vieram do Matheus, por escrito, em 10/12/2026. A
+regra do projeto é que produto vem do caminho e nunca da foto; aqui o
+caminho não diz, então a origem fica registrada no `deck.js` para ninguém
+"corrigir" de volta mais tarde. A **cor** continua a confirmar, e aparece
+marcada no slide de propósito.
+
+Os dois wireframes saem da pasta `wireframe/`. O do brise é o
+**`100x35_1.svg`**, não o `100x35.svg`: são dois desenhos da mesma medida
+na biblioteca, e o `_1` é a versão pivotante.
+
+**O par fechado / aberto** é a mesma receita do muxarabi de Curitiba —
+`slideshow` com `fusao: 0`, corte seco de 1,5 s — com uma diferença: lá são
+quatro posições de um painel correndo no trilho, aqui são dois estados de
+uma peça que gira, e não há meio-termo para mostrar. Os dois PNGs vieram do
+mesmo tripé; o registro foi conferido por correlação em duas regiões que não
+se mexem (a parede de vidro da direita e o canto da piscina) e deu
+deslocamento zero nas duas. Se tremessem um pixel, o tremor roubaria a cena.
+
+**Os filmes** seguem a mesma conversão dos do Biotique. Ficaram de fora, e
+estão na pasta: `brise abrindo por fora 2` (o fechamento, que é o de fora ao
+contrário), `IMG_5436` (panorâmica do pátio, sem o brise se mexendo) e dois
+reenquadramentos da câmera 360 além do que virou o slide do revestimento.
+
+Os originais — sete `.MOV` e os PNGs de 10 MB — ficam **fora do
+repositório**: além de `*.MOV`, o `.gitignore` agora cobre
+`decks/*/video/**/*.png`.
+
 ### A diagramação do template (`prancheta.js` / `prancheta.css`)
 
 O design entregou três pranchetas em `template slides diagramação.pdf`, no
