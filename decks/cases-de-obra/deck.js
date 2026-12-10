@@ -42,6 +42,8 @@
      Decathlon  DECATHLON TIETÊ - SP - 75X25 E 50X25 - RED CEDAR - BRISE
      Leben      LEBEN 225  - DF - 150X50 RED CEDAR
      Biotique   BIOTIQUE - PORTO FERRAZ - 25x50 - OAK
+                (o nome da pasta conta só o 25×50 das paredes; o forro
+                 Shield 169×25 da academia não está lá, veio do Matheus)
      Curitiba   Vistoria - paraná / 01 - ARQUITETARE - MUXARABI - CURITIBA
      Maringá    Vistoria - paraná / 14 - AO CUBO ARQUITETURA - CASA MARCOS MARIN
 
@@ -82,6 +84,9 @@
        Leben e Biotique já usam os wireframes da biblioteca (ver
        desenhos.js); falta saber qual perfil vai em cada uma das outras
      · Desenho do sistema da Leben, que vai ser construído à parte
+     · Wireframe do Shield 169×25, para a ficha do Biotique — a biblioteca
+       só tem os perfis de brise (75×25, 50×25, 150×50); o quadro da ficha
+       mostra hoje só o 25×50 das paredes
 
    Esperando a Engenharia:
 
@@ -169,7 +174,9 @@ window.DECK = {
       items: [
         { nome: 'Brise',        texto: 'Controle solar.',                            src: 'img/linhas/brise-artefacto.webp',      focal: '45% 50%', alt: 'Brise vertical em madeira ecológica na fachada do Artefacto Towers' },
         { nome: 'Revestimento', texto: 'Fachadas e paredes, por dentro e por fora.',  src: 'img/linhas/revestimento-ripado.webp',  focal: '20% 50%', alt: 'Parede externa revestida em ripado de madeira ecológica, com o sol rasante' },
-        { nome: 'Forro',        texto: 'Ripado compondo o forro.',                   src: 'img/biotique/fitness.webp',            alt: 'Forro em madeira ecológica na academia do Biotique' },
+        /* O forro desta foto é o Shield 169×25 da academia do Biotique —
+           a linha aparece aqui antes de o capítulo dela chegar. */
+        { nome: 'Forro',        texto: 'Ripado compondo o forro.',                   src: 'img/biotique/fitness.webp',            alt: 'Forro Shield 169×25 em madeira ecológica na academia do Biotique' },
         { nome: 'Deck',         texto: 'A extensão do projeto, sem manutenção.',     src: 'img/linhas/deck-terraco.webp',         focal: '75% 50%', alt: 'Terraço em deck de madeira ecológica, aberto para a casa' },
         { nome: 'Muxarabi',     texto: 'Privacidade sofisticada.',                   src: 'img/curitiba/muxarabi.webp',           alt: 'Muxarabi em madeira ecológica' }
       ]
@@ -493,7 +500,10 @@ window.DECK = {
       num: 3,
       title: 'Biotique',
       local: 'São Paulo / SP',
-      ficha: 'Brises · 25×50 · Oak',
+      /* Não é só brise: a academia tem forro Shield 169×25, na mesma cor.
+         A pastilha é também o que o cabeço de capítulo repete na margem
+         direita de cada slide do Biotique (ver bordas.js). */
+      ficha: 'Brises 25×50 e forro Shield 169×25 · Oak',
       /* Era a piscina, que é a MESMA foto que fecha o capítulo lá na frente.
          O lounge abre melhor: é interior, e o capítulo é sobre a madeira nas
          áreas comuns. A foto tem 1920 de largura e o palco também, então ela
@@ -513,8 +523,8 @@ window.DECK = {
       rows: [
         ['Local', 'São Paulo, SP'],
         ['Ano', '2026'],
-        ['Aplicação', 'Brises'],
-        ['Perfil', '25×50'],
+        ['Aplicação', 'Brises e forro'],
+        ['Perfil', '25×50 e Shield 169×25'],
         ['Cor', 'Oak'],
         ['Visita 360', '15 ambientes']
       ],
@@ -525,9 +535,15 @@ window.DECK = {
          ele diz é o ritmo — 25 de peça, 13 de vão, 38 de módulo. */
       sistema: 'img/biotique/ficha/sistema.svg',
       sistemaAlt: 'Esquema de encaixe: perfis 25 × 50 montados no trilho, com 13 mm de vão entre eles',
-      /* Um perfil só no Biotique — é esse o argumento do capítulo. A peça
-         é a mesma 50×25 da Decathlon; aqui ela se chama 25×50, como está
-         na linha "Perfil" e no slide dos ambientes, por isso o `rotulo`. */
+      /* O 25×50 das paredes, que é o argumento do capítulo: um perfil só,
+         de ponta a ponta. A peça é a mesma 50×25 da Decathlon; aqui ela se
+         chama 25×50, como está na linha "Perfil" e no slide dos ambientes,
+         por isso o `rotulo`.
+
+         O forro Shield 169×25 da academia está na ficha em texto, mas não
+         tem wireframe: a biblioteca só guarda os perfis de brise. Enquanto
+         não vier, o quadro mostra um desenho só — e é o certo, porque o
+         forro não é assunto da live. */
       perfis: [
         { svg: 'perfil-50x25', rotulo: '25 × 50', alt: 'Perfil 25 × 50 em perspectiva, com os rasgos de encaixe' }
       ]
@@ -536,11 +552,14 @@ window.DECK = {
     {
       layout: 'cards',
       label: 'Biotique — onde a madeira entra',
-      notes: 'Mostrar a variedade de ambiente com o mesmo material. Esse é o argumento comercial mais forte do Biotique: um perfil só, 25×50, resolvendo academia, salão e sala de reunião — três usos, três iluminações, mesma leitura.',
+      notes: 'Mostrar a variedade de ambiente com o mesmo material. Esse é o argumento comercial mais forte do Biotique: um perfil só, 25×50, resolvendo academia, salão e sala de reunião — três usos, três iluminações, mesma leitura. Se perguntarem do teto da academia: aquele é forro Shield 169×25, mesma cor Oak, e não é assunto desta live.',
       fotos: true,
       eyebrow: 'Biotique',
       title: 'Um perfil,\ntodos os ambientes',
-      sub: 'O mesmo 25×50 na cor Oak, do fitness ao salão de festas.',
+      /* "nas paredes" não é preciosismo: o card do fitness mostra um teto
+         que é outro produto, o forro Shield 169×25. Sem essas duas palavras
+         a frase promete uma coisa que a própria foto desmente. */
+      sub: 'Nas paredes, o mesmo 25×50 na cor Oak — do fitness ao salão de festas.',
       items: [
         { label: 'Fitness',          src: 'img/biotique/fitness.webp',  alt: 'Academia do Biotique com forro e parede em madeira' },
         { label: 'Salão de festas',  src: 'img/biotique/festas.webp',   alt: 'Salão de festas revestido em madeira ecológica' },

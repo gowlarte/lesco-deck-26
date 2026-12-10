@@ -1124,6 +1124,21 @@ perfis: [
 ]
 ```
 
+**Nem todo produto da obra tem wireframe.** O Biotique não é só brise: a
+academia tem forro **Shield 169×25**, na mesma cor Oak. Ele está escrito na
+ficha, na pastilha da abertura e no cabeço — mas a biblioteca de `desenhos.js`
+só guarda perfis de brise, então o quadro mostra um desenho só, o 25×50 das
+paredes. Está nas pendências.
+
+Isso tem uma consequência no slide "Um perfil, todos os ambientes": o card do
+fitness mostra um teto que é outro produto. A frase de apoio diz **"nas
+paredes"** por causa disso — sem essas duas palavras ela promete uma coisa que
+a própria foto desmente. O forro em si não é assunto da live.
+
+E um aviso para quem for conferir produto pela pasta do Drive: a do Biotique
+se chama `BIOTIQUE - PORTO FERRAZ - 25x50 - OAK` e **não menciona o Shield**.
+Aqui o caminho está incompleto — a informação veio do Matheus.
+
 ### O esquema de encaixe do Biotique
 
 O quadro grande da ficha — `sistema` — aceita um arquivo em `src`. A
