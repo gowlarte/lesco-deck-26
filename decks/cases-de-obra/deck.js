@@ -609,15 +609,26 @@ window.DECK = {
     },
 
     {
-      layout: 'photo',
+      layout: 'slideshow',
       label: 'Biotique — pronto',
-      notes: 'Fecha o Biotique com a área da piscina. Ponte: até aqui foram obras grandes, de incorporação. As duas próximas são casas — mesma madeira, escala e exigência completamente diferentes.',
-      src: 'img/biotique/piscina.webp',
-      alt: 'Área da piscina do Biotique entregue, com as fachadas em madeira ecológica',
-      focal: '50% 50%',
+      notes: 'Fecha o Biotique com as áreas comuns entregues, cinco fotos trocando sozinhas a cada 3,6 s — dá o tempo de uma frase por imagem, e não precisa clicar. Ponte: até aqui foram obras grandes, de incorporação. As duas próximas são casas — mesma madeira, escala e exigência completamente diferentes.',
       eyebrow: 'Entregue',
       title: 'Biotique',
-      drift: true
+      /* Era uma foto só, da piscina, e nela o revestimento quase não
+         aparecia — o slide que fecha o capítulo mostrava tudo menos o que a
+         Lesco fez. Agora são cinco, escolhidas pelo Matheus, e em todas a
+         madeira está em cena.
+
+         A `piscina.webp` saiu do deck por isso. A `solarium.webp`, que
+         estava no repositório sem uso, entra no lugar dela: é a mesma área,
+         com as fachadas ripadas no enquadramento. */
+      fotos: [
+        { src: 'img/biotique/patio.webp',    alt: 'Pátio do Biotique com o parquinho e a quadra, cercado pelos volumes revestidos em madeira' },
+        { src: 'img/biotique/fitness.webp',  alt: 'Academia do Biotique, com o forro Shield 169 × 25 e a parede ripada' },
+        { src: 'img/biotique/festas.webp',   alt: 'Salão de festas do Biotique, com a parede curva revestida em madeira' },
+        { src: 'img/biotique/reuniao.webp',  alt: 'Sala de reunião do Biotique, revestida em madeira de parede a parede' },
+        { src: 'img/biotique/solarium.webp', alt: 'Solário e piscina do Biotique, com as fachadas em madeira ecológica' }
+      ]
     },
 
     /* ===================================================================

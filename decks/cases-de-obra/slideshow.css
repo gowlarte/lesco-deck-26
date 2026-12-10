@@ -1,0 +1,51 @@
+/* ===========================================================================
+   O SLIDESHOW QUE ANDA SOZINHO
+
+   A aparência inteira vem do layout `photo` do motor: `.l-photo` dá o chão
+   escuro e tira o padding, `.frame--bleed` sangra, `.l-photo__scrim` traz o
+   véu do rodapé e `.l-photo__caption` a legenda. Aqui só mora o que é do
+   slideshow — o empilhamento das fotos e o tempo.
+
+   As paradas do @keyframes dependem de quantas fotos são e são escritas
+   pelo slideshow.js, numa folha à parte. Esta aqui é o resto.
+   =========================================================================== */
+
+/* As fotos ficam uma sobre a outra, todas sangradas. O `.frame img` do motor
+   já cuida do inset, do object-fit e do --focal; o que falta é a ordem. */
+.l-slideshow__foto {
+  z-index: 1;
+  opacity: 0;
+
+  /* Quem segura o quadro antes de a animação começar — e, na exportação,
+     para sempre. Sem isto o slide abriria preto por um instante. */
+}
+
+.l-slideshow__foto.is-primeira { opacity: 1; }
+
+/* A animação só existe no slide que está na tela.
+
+   É o que faz o ciclo recomeçar na primeira foto toda vez que se volta ao
+   slide, não gastar composição atrás dos outros 44, e sair parado no PDF —
+   lá ninguém tem `.is-current`.
+
+   `animation-name` vem da folha que o slideshow.js escreve, e a duração e o
+   atraso vêm do `style` de cada <img>, porque mudam por foto. */
+.slide.is-current .l-photo.l-slideshow .l-slideshow__foto {
+  /* Dois valores por propriedade, na ordem dos dois @keyframes: primeiro a
+     troca, depois o assentar. A troca é linear e sem fim; o assentar é uma
+     vez só, na curva do tema. */
+  animation-timing-function: linear, var(--ease-out);
+  animation-iteration-count: infinite, 1;
+  animation-fill-mode: both, both;
+}
+
+/* Na exportação o motor troca o src de cada <img> por um JPEG do canvas e
+   monta as páginas; nada pode estar em movimento. A classe `.is-export` vai
+   no <html> e no <body>. */
+.is-export .l-slideshow__foto { animation: none !important; }
+
+/* Quem pediu menos movimento no sistema não recebe um carrossel na cara.
+   Fica a primeira foto, que é a mesma do PDF. */
+@media (prefers-reduced-motion: reduce) {
+  .slide.is-current .l-slideshow__foto { animation: none; }
+}

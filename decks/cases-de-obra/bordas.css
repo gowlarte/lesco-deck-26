@@ -45,6 +45,7 @@
    já diz a obra em corpo grande no pé. Escurecer a letra para sustentar
    18 px custava mais do que valia. */
 [data-layout="photo"] .bordas__marca,
+[data-layout="slideshow"] .bordas__marca,
 [data-layout="panorama"] .bordas__marca,
 [data-layout="triptico"] .bordas__marca {
   color: rgba(247, 243, 234, 0.62);

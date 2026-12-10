@@ -1186,6 +1186,46 @@ decoração: sem medida intrínseca, o Chrome dá 300 × 150 ao SVG e a
 exportação em PDF rasteriza o desenho nesse tamanho. Todo SVG que entra
 por `<img>` neste deck leva as duas medidas.
 
+### O slideshow que anda sozinho
+
+O slide que fecha o Biotique era uma foto só, da piscina, e nela o
+revestimento quase não aparecia — o slide de fecho mostrava tudo menos o que
+a Lesco fez. Agora são cinco fotos das áreas comuns, trocando a cada 3,6 s.
+
+O layout mora em `slideshow.js` e `slideshow.css`, **sem tocar no motor**, na
+mesma regra do `panorama`: carregado depois de `engine/layouts.js` e antes de
+`deck.js`. Por fora ele é o layout `photo` — reaproveita `.l-photo`,
+`.frame--bleed`, `.l-photo__scrim` e `.l-photo__caption`, então o véu do
+rodapé e a legenda vêm de graça e ninguém percebe que mudou de layout.
+
+**Não há `setInterval`.** Um temporizador precisaria saber quando o slide
+entra e quando sai, e o motor não oferece esse gancho — ele só põe e tira
+`.is-current`. Então quem conta o tempo é o CSS, e a animação só existe sob
+`.is-current`. Isso resolve três coisas de uma vez: atrás dos outros 44
+slides não roda nada; ao voltar ao slide a sequência recomeça na primeira
+foto, que é a da fala ensaiada; e no PDF, onde ninguém é `is-current`, sai a
+foto 1 parada.
+
+Duas armadilhas que custaram tempo, anotadas para a próxima:
+
+- **O motor já anima toda foto.** `.slide.is-current .frame img` aplica
+  `imgSettle` com o atalho `animation:`, que zera tudo. O seletor daqui
+  precisa ser mais forte, e as duas animações convivem: a troca, infinita, e
+  o assentar, uma vez só. Duração e atraso vão no `style` de cada `<img>`,
+  porque mudam por foto e inline ganha de qualquer folha.
+- **Atraso negativo adianta, não atrasa.** Com `-i·tempo` a sequência roda
+  de trás para diante — a segunda foto a aparecer é a última da lista. A
+  conta certa é `-(n - i)·tempo`.
+
+No `?export` o layout emite **só a primeira foto**. As outras ficariam
+invisíveis atrás, mas o `shrinkForExport()` converte toda `<img>` do slide
+para JPEG e elas entrariam no arquivo sem nunca aparecer.
+
+**A exportação em PDF funciona** — ela só é lenta. São 55 imagens passando
+por canvas; o `data-ready` leva de 15 a 25 segundos para aparecer. Medi
+esperando até 30 s: 45 páginas, 55 imagens convertidas. Se parecer travada,
+espere mais um pouco antes de procurar defeito.
+
 ### O cabeço de capítulo
 
 Micro-texto preso no alto do slide: à esquerda o capítulo, à direita o
