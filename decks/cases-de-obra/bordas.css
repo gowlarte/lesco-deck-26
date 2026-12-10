@@ -37,13 +37,36 @@
 
 [data-tone="ink"] .bordas__marca { color: var(--on-dark-muted); }
 
-/* Sobre foto sangrada não há tom declarado que sirva: a marca passa a
-   clara, que é o que sobrevive tanto no céu quanto na sombra da obra. */
+/* Sobre foto sangrada o cabeço não tem véu por baixo — o degradê sobe do
+   pé e larga a foto antes do meio, de propósito. Então o contraste é
+   resolvido na cor da letra: a clara da marca, cheia, sem transparência.
+   A 18 px e peso 200 ela continua discreta mesmo opaca; abaixar a opacidade
+   é o que a fazia sumir no céu da marginal. */
 [data-layout="photo"] .bordas__marca,
 [data-layout="panorama"] .bordas__marca,
 [data-layout="triptico"] .bordas__marca {
-  color: rgba(247, 243, 234, 0.62);
+  color: var(--on-dark-strong);
 }
+
+/* ---------------------------------------------------------------------
+   A tinta do alto, medida e não escolhida
+
+   Sem véu lá em cima, a cor da letra é o único contraste que resta — e
+   nenhuma cor única serve: o alto da foto é céu claro em uns slides e
+   obra na sombra em outros. Então foi medido, slide a slide, a luminância
+   da foto exatamente atrás de cada marca, e comparada com a de cada
+   degrau da paleta. Onde o fundo passa de claro, o conteúdo declara
+   `tintaDeTopo: 'escura'`.
+
+   Os números, sobre o céu da marginal: a clara dava 2,0 : 1 — some. A
+   grafite dá 6,3 : 1. Sobre a fachada da Leben, na sombra, é o inverso:
+   a clara dá 17 : 1 e a escura 1,3 : 1.
+
+   O número do capítulo fica na família da terracota, que é o acento da
+   abertura (MOTION.md §6.4, uma por quadro): só desce um degrau na rampa,
+   para o terra-escuro. O cabeço é textura, e textura é neutra. ------- */
+[data-tinta="escura"] .bordas__marca { color: var(--ink-900, #303030); }
+[data-tinta="escura"] .abertura__num { color: var(--terra-escuro); }
 
 /* Duas exceções, as duas por repetição ou choque, não por gosto.
 

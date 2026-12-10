@@ -244,6 +244,7 @@ window.DECK = {
     {
       layout: 'abertura',
       label: '01 · Decathlon — abertura',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Primeira obra. Varejo tem um problema que residência não tem: a fachada é vista a 80 km/h, da marginal, por quem não vai parar para olhar. O brise precisa ler como um bloco único à distância e continuar correto de perto, no estacionamento.',
       num: 1,
       title: 'Decathlon',
@@ -291,6 +292,7 @@ window.DECK = {
     {
       layout: 'photo',
       label: 'Decathlon — a fachada na marginal',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Deixar o slide respirar. Perguntar para a audiência o que ela vê primeiro: o volume de madeira. Esse é o ponto — o brise resolve a fachada inteira, não é um detalhe decorativo em cima de outro revestimento.',
       src: 'img/decathlon/fachada.webp',
       alt: 'Loja Decathlon vista da marginal Tietê, com o volume superior em brise de madeira',
@@ -346,6 +348,7 @@ window.DECK = {
     {
       layout: 'photo',
       label: 'Decathlon — pronta',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Fecha a primeira obra com a loja funcionando, no dia da inauguração: quadra ocupada, bandeiras, gente dentro. Ponte para a próxima: na Decathlon a fachada é plana e o desafio era repetição; na Leben a fachada é curva e o desafio é outro.',
       /* Foto trocada na revisão de 8 de dezembro. A anterior tinha 854 px
          de largura e amassava na projeção; esta tem 1440 e é 4:3, então o
@@ -489,6 +492,7 @@ window.DECK = {
     {
       layout: 'abertura',
       label: '03 · Biotique — abertura',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Terceira obra, e a primeira com visita 360. Multifamiliar de alto padrão: a madeira aparece em quase toda área comum — hall, corredores, fitness, lounge, brinquedoteca. O desafio é constância: o mesmo tom em dezenas de ambientes com luz diferente.',
       num: 3,
       title: 'Biotique',
@@ -576,6 +580,7 @@ window.DECK = {
     {
       layout: 'panorama',
       label: 'Biotique — 360 · Hall de entrada',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Segundo ambiente, para mostrar que o 360 não é um truque de um slide só. Aqui o ponto é a luz: o mesmo Oak lido sob iluminação artificial e sob a luz do jardim, na mesma panorâmica. Girar até encontrar a palmeira.',
       src: 'img/biotique/pano-hall.webp',
       poster: 'img/biotique/pano-hall-poster.webp',
@@ -589,6 +594,7 @@ window.DECK = {
     {
       layout: 'photo',
       label: 'Biotique — pronto',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Fecha o Biotique com a área da piscina. Ponte: até aqui foram obras grandes, de incorporação. As duas próximas são casas — mesma madeira, escala e exigência completamente diferentes.',
       src: 'img/biotique/piscina.webp',
       alt: 'Área da piscina do Biotique entregue, com as fachadas em madeira ecológica',
@@ -609,6 +615,7 @@ window.DECK = {
     {
       layout: 'abertura',
       label: '04 · Curitiba — abertura',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Quarta obra. Projeto da Arquitetare, em Curitiba. O muxarabi 30×60 fecha a fachada inteira voltada para o jardim: filtra sol e olhar sem fechar a vista de dentro. É o tipo de peça que vende sozinha quando o cliente vê de perto.',
       num: 4,
       title: 'Residencial',
@@ -694,6 +701,7 @@ window.DECK = {
     {
       layout: 'photo',
       label: 'Curitiba — pronta',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Fecha a obra de Curitiba com a casa vista do jardim. Ponte para a última: Maringá é da mesma região, mas a solução é oposta — lá a madeira não filtra, ela fecha e abre.',
       src: 'img/curitiba/jardim.webp',
       alt: 'Casa em Curitiba entregue, vista do jardim, com o muxarabi na fachada',
@@ -709,6 +717,7 @@ window.DECK = {
     {
       layout: 'abertura',
       label: '05 · Maringá — abertura',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Última obra. Projeto da Ao Cubo Arquitetura, em Maringá, conhecida internamente como Casa Marcos Marin. Aqui a madeira é o volume inteiro: a casa se apresenta para a rua como um bloco fechado em madeira, e o brise pivotante é o que decide quanto dela abre.',
       num: 5,
       title: 'Residencial',
@@ -742,6 +751,7 @@ window.DECK = {
     {
       layout: 'photo',
       label: 'Maringá — da rua',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Como a casa se apresenta. Fechada, ela é um volume de madeira só — sem janela aparente da rua. Perguntar para a audiência onde está a entrada: quase ninguém acha de primeira, e é esse o efeito que o projeto queria.',
       src: 'img/maringa/fachada.webp',
       alt: 'Casa em Maringá vista da rua, com o volume em madeira ecológica fechado',
@@ -766,6 +776,7 @@ window.DECK = {
     {
       layout: 'panorama',
       label: 'Maringá — 360 · Fachada',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'A visita 360 mais forte da live: estamos na calçada, em frente à casa. Girar 180 graus para mostrar que do outro lado é rua residencial comum — o contraste é o argumento. Esta panorâmica é a mesma que está publicada no portfólio do site.',
       src: 'img/maringa/pano-fachada.webp',
       poster: 'img/maringa/pano-fachada-poster.webp',
@@ -792,6 +803,7 @@ window.DECK = {
     {
       layout: 'photo',
       label: 'Maringá — pronta',
+      tintaDeTopo: 'escura',   /* o alto da foto é claro; medido */
       notes: 'Última foto de obra da live. Deixar o silêncio por dois segundos antes de passar para o fechamento.',
       src: 'img/maringa/piscina.webp',
       alt: 'Casa em Maringá entregue, vista do pátio com a piscina',

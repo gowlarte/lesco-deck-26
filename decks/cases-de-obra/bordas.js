@@ -93,10 +93,17 @@
       var original = layout.render;
       layout.render = function (dados) {
         var conteudo = original.call(this, dados);
+        if (!conteudo || !conteudo.appendChild) return conteudo;
+
+        /* O degradê sobe do pé e larga a foto antes do meio, então o que
+           mora no alto não tem véu por baixo — o contraste se resolve na
+           cor da letra. Qual cor depende da foto, e só da foto: céu claro
+           pede tinta escura, obra na sombra pede tinta clara. Medido uma
+           vez, slide a slide, e anotado no conteúdo (`tintaDeTopo`). */
+        if (dados.tintaDeTopo) conteudo.setAttribute('data-tinta', dados.tintaDeTopo);
+
         var marcas = porSlide.get(dados);
-        if (marcas && conteudo && conteudo.appendChild) {
-          conteudo.appendChild(cabeco(marcas));
-        }
+        if (marcas) conteudo.appendChild(cabeco(marcas));
         return conteudo;
       };
       layout.__comBordas = true;

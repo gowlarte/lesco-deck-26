@@ -40,16 +40,14 @@
 }
 
 /* Véu e legenda iguais aos do layout `photo` — a tira de texto do pé é
-   sempre a mesma coisa, venha de onde vier o fundo. */
+   sempre a mesma coisa, venha de onde vier o fundo. O degradê é o da
+   apresentação toda, em identidade.css: sobe do pé e some antes do meio. */
 .triptico__scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(to top,
-    rgba(12, 11, 10, 0.78) 0%,
-    rgba(12, 11, 10, 0.12) 38%,
-    rgba(12, 11, 10, 0) 62%);
+  background: var(--veu-pe);
 }
 
 .triptico__caption {

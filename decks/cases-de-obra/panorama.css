@@ -92,15 +92,15 @@
   50%      { transform: scale(1.5); opacity: 1; }
 }
 
+/* O degradê é o da apresentação toda, em identidade.css. Aqui ele ainda
+   faz uma segunda coisa: deixa o alto da panorâmica limpo, que é por onde
+   a pessoa arrasta para girar. */
 .pano__scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(to top,
-    rgba(12, 11, 10, 0.78) 0%,
-    rgba(12, 11, 10, 0.12) 38%,
-    rgba(12, 11, 10, 0) 62%);
+  background: var(--veu-pe);
 }
 
 /* A legenda não pode roubar o arraste: o mouse atravessa até o canvas. */

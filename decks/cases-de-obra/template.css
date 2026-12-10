@@ -280,12 +280,14 @@
 }
 
 /* O campo sage em multiply da prancheta. Não é um véu escuro: é a foto
-   puxada para dentro da paleta da marca. */
+   puxada para dentro da paleta da marca. Virou degradê com o resto — a
+   tinta continua a mesma, a curva é a de identidade.css, e a abertura
+   deixou de cobrir a obra inteira para sustentar o número do capítulo. */
 .abertura__veu {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: var(--verde-escuro);
+  background: var(--veu-pe-marca);
   mix-blend-mode: multiply;
   pointer-events: none;
 }

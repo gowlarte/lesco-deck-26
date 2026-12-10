@@ -85,6 +85,40 @@
   --on-dark-muted:  #96918a;
   --on-dark-hair:   #403e3b;
 
+  /* ---- O véu, um só para a apresentação inteira -----------------------
+     Antes cada layout tinha o seu: chapado a 0,62 no `photo`, a 0,62 no
+     tríptico e no panorama, a 0,69 nos cards, e um campo de marca em
+     multiply cobrindo a abertura de ponta a ponta. Cinco receitas, cinco
+     fotos com luz diferente, e a mesma obra parecendo outra conforme o
+     slide. Agora é este.
+
+     Sobe do pé e **termina antes do meio** — zero em 46% da altura. Daí
+     para cima a foto é a foto. O que mora lá em cima é cabeço e número de
+     capítulo: textura, que se resolve na cor da letra, não escurecendo a
+     obra inteira para sustentar 18 px de micro-texto.
+
+     Cinco paradas em vez de duas porque um degradê de dois pontos deixa
+     uma banda visível na metade do caminho — o olho acha a emenda. ---- */
+  --veu-pe: linear-gradient(to top,
+    rgba(48, 48, 48, 0.82)  0%,
+    rgba(48, 48, 48, 0.62) 14%,
+    rgba(48, 48, 48, 0.30) 28%,
+    rgba(48, 48, 48, 0.08) 39%,
+    rgba(48, 48, 48, 0)    46%);
+
+  /* A abertura guarda o campo sage da prancheta, que não é escurecer: é
+     puxar a foto para dentro da paleta. Mesma curva, outra tinta, e em
+     multiply — onde o degradê é transparente, a foto fica intacta. */
+     O pé é um pouco mais fechado que o do véu neutro porque a abertura
+     põe três linhas lá embaixo — nome, cidade e a pastilha do produto —
+     e duas delas estavam em 2,9 : 1 sobre piso de concreto claro. */
+  --veu-pe-marca: linear-gradient(to top,
+    rgba(75, 83, 75, 1)     0%,
+    rgba(75, 83, 75, 0.86) 14%,
+    rgba(75, 83, 75, 0.50) 28%,
+    rgba(75, 83, 75, 0.14) 39%,
+    rgba(75, 83, 75, 0)    46%);
+
   /* ---- Tipografia, conforme MOTION.md §2 -------------------------------
      Tracking é dispositivo de declaração, não padrão: quanto maior e mais
      curta a linha, mais ela aguenta. Uma manchete de 58 px com o mesmo
@@ -179,18 +213,20 @@
   object-position: var(--focal, 50% 50%);
 }
 
-/* O véu. Começa a 55% da altura para não lavar o meio da foto. */
+/* O véu do card é o mesmo da apresentação inteira: sobe do pé, que é onde
+   estão o rótulo e o texto, e larga a foto antes do meio. */
 .card::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to top,
-    rgba(24, 23, 22, 0.86) 0%,
-    rgba(24, 23, 22, 0.42) 26%,
-    rgba(24, 23, 22, 0) 55%);
+  background: var(--veu-pe);
 }
+
+/* O véu do layout `photo`, que vem do motor chapado de ponta a ponta.
+   Trocado aqui, nesta folha, porque o motor serve os outros decks. */
+.l-photo__scrim { background: var(--veu-pe); }
 
 .card__label,
 .card__text {
