@@ -95,7 +95,8 @@
      · Cor da casa de Maringá — o perfil fechou (brise 100 × 35 pivotante e
        Shield 124 × 15,5), a cor não. O caminho da pasta diz "material a
        confirmar" e não se deduz produto por foto: as duas medidas vieram
-       do Matheus, por escrito, em 10/12/2026
+       do Matheus, por escrito, em 10/12/2026. Enquanto não vier, a ficha
+       dela não tem linha de cor — ver `perfisNoSistema` no slide
 
    Valor escrito como 'a confirmar' numa ficha aparece marcado no slide, de
    propósito: é o lembrete do que falta fechar.
@@ -892,7 +893,7 @@ window.DECK = {
     {
       layout: 'ficha',
       label: 'Maringá — ficha técnica',
-      notes: 'Dois produtos na mesma casa, e é esse o ponto da ficha: o 100 × 35 é o brise que pivota, o 124 × 15,5 é o Shield que reveste todo o resto — fachada, paredes do pátio e forro. A cor continua a confirmar e aparece marcada no slide, de propósito.',
+      notes: 'Dois produtos na mesma casa, e é esse o ponto da ficha: o 100 × 35 é o brise que pivota, o 124 × 15,5 é o Shield que reveste todo o resto — fachada, paredes do pátio e forro. Esta ficha não tem linha de cor nem desenho do sistema: nenhum dos dois chegou, e a prancheta se encurtou em vez de mostrar lacuna. Se perguntarem a cor, é o que falta fechar com a Engenharia.',
       num: 5,
       title: 'Residencial',
       uf: 'PR',
@@ -901,9 +902,15 @@ window.DECK = {
         ['Ano', '2026'],
         ['Arquitetura', 'Ao Cubo Arquitetura'],
         ['Aplicação', 'Brise pivotante e revestimento'],
-        ['Perfil', '100×35 e 124×15,5'],
-        ['Cor', 'a confirmar']
+        ['Perfil', '100×35 e 124×15,5']
       ],
+      /* Esta ficha é a exceção da apresentação, e de propósito. A cor não
+         foi confirmada e o desenho do sistema desta obra não chegou, então
+         em vez de deixar uma linha escrita "a confirmar" e um quadro grande
+         vazio, a ficha se adapta: a linha some e os dois desenhos de perfil
+         ocupam o lugar do sistema. Fica uma prancheta mais curta, e não uma
+         prancheta com buracos. */
+      perfisNoSistema: true,
       foto: 'img/maringa/patio.webp',
       fotoAlt: 'Pátio da casa em Maringá: o brise pivotante 100 × 35 de um lado, o revestimento Shield do outro',
       /* As duas peças da obra, lado a lado. O caminho da pasta do Drive não
@@ -1054,10 +1061,10 @@ window.DECK = {
     {
       layout: 'photo',
       label: 'Maringá — pronta',
-      notes: 'Última foto de obra da live. Deixar o silêncio por dois segundos antes de passar para o fechamento.',
-      src: 'img/maringa/piscina.webp',
-      alt: 'Casa em Maringá entregue, vista do pátio com a piscina',
-      focal: '50% 50%',
+      notes: 'Último slide de obra da live, e o único fecho em filme. São 45 s da casa entregue, em laço: deixar rodando e ficar em silêncio dois segundos antes de passar para o fechamento. O original tem 1920 × 1080 e 145 MB; aqui vai em 1280, 9,6 MB.',
+      video: 'video/maringa-finalizacao.mp4',
+      poster: 'img/maringa/finalizacao-video.webp',
+      alt: 'Casa em Maringá entregue, percorrida do pátio à piscina',
       eyebrow: 'Entregue',
       title: 'Residencial · Maringá'
     },

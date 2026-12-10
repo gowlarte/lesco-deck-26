@@ -35,7 +35,7 @@ FAIXAS = {
 # (largura do quadro / largura do viewBox), medida no slide.
 TRACO = {
     'elevacao': 1.0 / 0.53,   # 293 px de quadro para 554,5 de desenho
-    'planta':   1.0 / 0.63,   # 420 px de quadro para 662,1 de desenho
+    'planta':   2.248,        # 1,7 px no palco: 420 px de quadro para 553,8
 }
 
 MARGEM = 8        # folga em volta do conteudo, em pontos

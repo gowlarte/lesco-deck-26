@@ -201,6 +201,20 @@
       });
       caixa.appendChild(grade);
 
+      var perfis = d.perfis || [];
+
+      /* Obra sem desenho do sistema: em vez de um quadro grande vazio ao
+         lado dos perfis, os perfis mudam de lugar e ocupam o quadro do
+         sistema. A prancheta fica mais curta, e não furada. É o caso de
+         Maringá, onde o executivo da obra não chegou. */
+      if (d.perfisNoSistema) {
+        caixa.appendChild(quadro('ficha__perfil ficha__perfil--amplo--1', perfis[0], 'Desenho técnico\ndo perfil'));
+        if (perfis[1]) {
+          caixa.appendChild(quadro('ficha__perfil ficha__perfil--amplo--2', perfis[1], 'Desenho técnico\ndo perfil'));
+        }
+        return caixa;
+      }
+
       /* Os desenhos: o sistema, à esquerda, e os dois perfis. */
       caixa.appendChild(quadro('ficha__sistema', d.sistema ? { src: d.sistema, alt: d.sistemaAlt } : null, 'Desenho do sistema'));
 
@@ -208,7 +222,6 @@
          na mesma fachada. Obra de um perfil só — a Leben — fica com um
          quadro ocupando a faixa inteira: melhor que um quadro cheio ao
          lado de um vazio, que leria como desenho faltando. */
-      var perfis = d.perfis || [];
       if (perfis.length === 1) {
         caixa.appendChild(quadro('ficha__perfil ficha__perfil--unico', perfis[0], 'Desenho técnico\ndo perfil'));
       } else {
@@ -216,8 +229,13 @@
         caixa.appendChild(quadro('ficha__perfil ficha__perfil--2', perfis[1], 'Desenho técnico\ndo perfil'));
       }
 
-      /* O filete terracota que sai do pé dos perfis e encontra a fachada. */
-      caixa.appendChild(h('div', { class: 'ficha__filete', 'aria-hidden': 'true' }));
+      /* O filete terracota que sai do pé dos perfis e encontra a fachada.
+         Onde a elevação é um bloco ele é mais comprido, porque o bloco só
+         cabe a partir de 1208,8 — ali a diagonal da banda já terminou. */
+      caixa.appendChild(h('div', {
+        class: 'ficha__filete' + (d.fachadaBloco ? ' ficha__filete--longo' : ''),
+        'aria-hidden': 'true'
+      }));
 
       /* A banda recebe a elevação da obra. A caixa da prancheta é uma
          fita de 5,45 : 1, do tamanho de uma fachada de loja; onde a

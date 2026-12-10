@@ -197,6 +197,14 @@
    desenho fica centrado nele. */
 .ficha__perfil--unico { left: 693.3px; width: 377.4px; }
 
+/* Sem desenho do sistema, os perfis tomam o lugar dele: o mesmo retângulo
+   de 92,7 a 620,7, partido ao meio. Ficam maiores do que nos quadros de
+   sempre — 264 contra 188,7 de largura — e o desenho ganha com isso. */
+.ficha__perfil--amplo--1,
+.ficha__perfil--amplo--2 { top: 747.7px; width: 264px; height: 265.8px; }
+.ficha__perfil--amplo--1 { left: 92.7px; }
+.ficha__perfil--amplo--2 { left: 356.7px; border-left: 0; }
+
 /* O quadro que ainda não tem desenho mostra o nome do que falta. */
 .ficha__falta {
   position: absolute;
@@ -222,6 +230,10 @@
   background: var(--terra, #ba7154);
 }
 
+/* Com a elevação em bloco o filete vai mais longe: o bloco começa em
+   1208,8 e o filete entra 40 px nele, a mesma medida da Decathlon. */
+.ficha__filete--longo { width: 555.5px; }
+
 .ficha__fachada {
   left: 1093.45px;
   top: 901.13px;
@@ -229,16 +241,17 @@
   height: 138.73px;
 }
 
-/* Elevação em bloco, e não em fita. A banda tem 225 px de altura útil no
-   trecho reto (de x 1208,8 para a direita, o topo dela é 854,5), e é essa
-   altura que manda: um desenho de 1,54 : 1 cresce até 190 px de alto e
-   para ali. Fica encostado na mesma margem direita da fita — 1849,95 — e
-   com o mesmo pé, para os dois desenhos assentarem na mesma linha. */
+/* Elevação em bloco, e não em fita: uma porta não tem a proporção de uma
+   fachada de loja. O lugar é onde o filete chega — a banda só tem altura
+   cheia a partir de 1208,8, que é onde a diagonal dela termina, e o filete
+   foi esticado para entrar 40 px no desenho, a mesma medida da Decathlon.
+   Antes o bloco morava encostado na margem direita, em 1563, e a ligação
+   com o desenho do perfil não existia. */
 .ficha__fachada--bloco {
-  left: auto;
-  right: 70.05px;               /* 1920 − 1849,95 */
-  top: auto;
-  bottom: 36px;
-  width: 287px;                 /* 186 × 1,5414, a proporção do desenho */
-  height: 186px;                /* topo em 858: 3,5 px abaixo da banda */
+  left: 1208.8px;
+  right: auto;
+  top: 858px;
+  bottom: auto;
+  width: 283px;                 /* 186 × 1,52, a proporção do desenho */
+  height: 186px;
 }

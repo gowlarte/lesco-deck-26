@@ -69,6 +69,23 @@
   --surface-sunk: #e4e4e4;
   --surface-dark: #262626;
 
+  /* ----------------------------------------------------------------------
+     CANTOS RETOS
+
+     O tema arredonda quadro, card e painel em 4, 10 e 14 px. Aqui não:
+     a diagramação do designer é toda de canto vivo, e um quadro arredondado
+     ao lado de um desenho técnico lê como botão.
+
+     Zerar os três tokens resolve a apresentação inteira de uma vez, porque
+     é por eles que o motor arredonda. O que NÃO passa por aqui são os
+     círculos e as pílulas — o ponto vermelho da capa, os marcadores do
+     sumário, a pílula "arraste para girar" do 360 —, que usam 50% e 999px
+     e continuam redondos, porque círculo não tem canto.
+     ---------------------------------------------------------------------- */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+
   --ink-900: #303030;   /* tinta do manual */
   --ink-800: #3b3a38;
   --ink-700: #4a4845;   /* corpo de texto */
