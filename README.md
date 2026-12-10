@@ -1194,6 +1194,44 @@ O cabeço **não é animado**, de propósito. É textura, não um elemento que
 chega — e sem `data-anim` ele também não entra na contagem da cascata, então
 não empurra o índice de quem de fato anima.
 
+### Um véu só, e a tinta medida
+
+Era cinco véus. Chapado a 0,62 no `photo`, a 0,62 no tríptico e no
+panorama, a 0,69 nos cards, e um campo de marca em `multiply` cobrindo a
+abertura de ponta a ponta — essa ficava quase preta. Cinco receitas, cinco
+fotos com luz diferente, e a mesma obra parecendo outra conforme o slide.
+
+Agora é um degradê só, `--veu-pe` em `identidade.css`: **sobe do pé e zera
+em 46% da altura**. Daí para cima a foto é a foto. Cinco paradas em vez de
+duas, porque um degradê de dois pontos deixa uma banda visível na metade do
+caminho e o olho acha a emenda. A abertura tem a sua versão, `--veu-pe-marca`,
+mesma curva na tinta sage da prancheta e em `multiply`: onde o degradê é
+transparente, a foto fica intacta. O pé dela é um pouco mais fechado porque
+a abertura põe três linhas lá embaixo.
+
+O `photo` vem do motor. O véu dele é trocado **nesta folha**, não lá:
+`identidade.css` carrega depois de `engine/layouts.css`, e o motor serve os
+outros decks.
+
+**A tinta do alto foi medida, não escolhida.** Sem véu lá em cima, a cor da
+letra é o único contraste que resta — e nenhuma cor única serve, porque em
+quatro das cinco aberturas o alto da foto é céu claro e numa é fachada na
+sombra. Então foi medida a luminância da foto exatamente atrás de cada marca
+e comparada com a de cada degrau da paleta. Onde o fundo passa de claro, o
+conteúdo declara `tintaDeTopo: 'escura'` — hoje em 12 slides.
+
+Sobre o céu da marginal, o cabeço claro dava 2,0 : 1, que some; a grafite dá
+6,3 : 1. Na fachada da Leben, na sombra, é o inverso: 17 : 1 contra 1,3 : 1.
+O número do capítulo só desce um degrau na rampa da terracota, que é o acento
+da abertura (`MOTION.md` §6.4, uma por quadro), em vez de virar neutro.
+
+Resultado: de oito marcas abaixo de 2,5 : 1 para duas em 2,8 e 2,9, as duas
+em texto grande.
+
+**Trocou uma foto?** A medida envelhece junto. O `tintaDeTopo` daquele slide
+precisa ser conferido — é um campo por slide, no `deck.js`, e o padrão
+(ausente) é tinta clara.
+
 ### O campo que segue o cursor
 
 Na prancheta, cada wireframe tem um campo claro com o nome do sistema,
