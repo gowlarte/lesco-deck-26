@@ -1717,6 +1717,71 @@ Na ficha, a banda verde recebe a **elevação** e o quadro do sistema recebe a
 de loja; onde a elevação é um bloco — uma porta, um portão — `fachadaBloco: true`
 no slide troca a caixa por uma mais alta, encostada na mesma margem direita.
 
+### Recortar uma prancha inteira em slide de desenho
+
+`tools/prancha-pe17.py` é a segunda receita, para a prancha detalhada da
+mesma obra — a que vira **slide**, e não quadro de ficha:
+
+```powershell
+python -I tools/prancha-pe17.py "C:\caminho\VALERIA_ARQ_PE17-9_P01-R17.pdf" decks/cases-de-obra/img/curitiba/executivo
+```
+
+Ela herda tudo da receita acima (a leitura comando a comando do `d`, o traço
+reescalado, a tinta assada no arquivo) e resolve mais quatro coisas:
+
+- **O corte é por retângulo, não por faixa.** Esta prancha põe quatro desenhos
+  em quadrantes; uma faixa horizontal pegaria dois de uma vez.
+- **A conta de caixa não enxerga `transform` de `<g>` pai.** Um glifo dentro de
+  um grupo transformado é medido no lugar errado e entra numa região que não é
+  a dele. Dois remédios: um `<clipPath>` no retângulo da região, que corta o
+  que está visivelmente fora, e — quando a conta errada cai *dentro* da região,
+  e aí o clip não resolve — encostar a borda da região no primeiro traço de
+  verdade. Foi o caso do `trama`, cuja região começa em 930 porque o desenho só
+  começa em 996,9 e entre 905 e 930 passam os glifos de "PORTA EM MUXARABI".
+- **A pintura repetida pesa mais que a geometria.** A trama do muxarabi tem 21
+  mil peças e cada uma carregava os seis atributos de pintura: dois terços do
+  arquivo. `agrupar()` junta elementos **vizinhos** de mesma pintura sob um
+  `<g>` — vizinhos, e não todos os de mesma pintura, porque num desenho com
+  preenchimento a ordem importa e reordenar encheria a trama de massa. O
+  arquivo cai de 3,7 para 2,3 MB.
+  ⚠️ Cuidado com o caso da corrida curta: ela não paga o `<g>`, e aí vale a
+  linha **original**. Mandar a versão sem pintura para fora de um `<g>` deixa o
+  elemento no padrão do SVG, que é preenchimento preto — foi assim que a
+  primeira versão pintou os dois slides de preto inteiro.
+- **Três cores, não uma.** O desenho na tinta da ficha, a madeira num
+  cinza-verde sem cor, e a cota na terracota. A cota é a única cor e existe
+  porque a camada de cota precisa se separar da de desenho; em cinza as duas
+  viram um emaranhado só.
+
+**O que não entra no recorte**, e é decisão, não esquecimento: o carimbo, com
+nome dos proprietários, endereço do lote e registros profissionais; as chamadas
+de texto do CAD, ilegíveis em 6 pt reduzidas ao quadro do slide; e os produtos
+de terceiros especificados pela arquitetura.
+
+No slide, duas pranchas empilham num invólucro `.l-detail__pranchas`, que a
+`prancheta.css` posiciona na mesma caixa de 800 × 820 da prancha única — mas
+**sem** o painel claro atrás: com duas proporções diferentes, cada desenho
+contido na sua metade deixa sobra, e um painel atrás da sobra vira retângulo
+vazio na página.
+
+### Uma visita 360 fora do slide de visita
+
+A caixa de mídia de um `half` aceita uma panorâmica, e não só uma foto:
+
+```js
+media: {
+  src:  'img/artesano/pano-fachada-poster.webp',   // a foto plana, por baixo
+  pano: 'img/artesano/pano-fachada.webp',          // a equirretangular 4096
+  panoLargura: 1560, panoAltura: 1520,             // o canvas, no dobro da caixa
+  alt: '...'
+}
+```
+
+Quem monta é a `prancheta.js`, chamando `Pano360.montarEm()` — o mesmo motor
+de projeção do layout `panorama`, exposto para isto. Nada em `engine/`. A foto
+plana fica por baixo: é ela que aparece enquanto a panorâmica de 4096 px
+carrega, e é ela, sozinha, que vai para o PDF.
+
 ---
 
 ## Criar uma apresentação nova
