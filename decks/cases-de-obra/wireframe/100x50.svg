@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_1" data-name="Camada 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.33 200">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-1, .cls-2 {
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-2 {
+        fill: none;
+      }
+    </style>
+  </defs>
+  <polyline class="cls-2" points="163.45 156.62 69.32 95.39 70.41 52.62 141.95 28.5 240.02 81.32"/>
+  <line class="cls-1" x1="70.41" y1="52.62" x2="165.37" y2="111.47"/>
+  <polygon class="cls-2" points="240.02 81.13 165.37 111.47 163.45 156.62 236.91 125.16 240.02 81.13"/>
+  <polygon class="cls-2" points="216.39 129.53 187.72 142.28 189.64 105.86 218.43 94.39 216.39 129.53"/>
+  <polygon class="cls-2" points="222.18 92.9 236.27 87.29 234.71 121.39 220.54 127.69 222.18 92.9"/>
+  <polygon class="cls-2" points="183.73 144.05 168.15 150.97 169.58 113.85 185.3 107.59 183.73 144.05"/>
+</svg>

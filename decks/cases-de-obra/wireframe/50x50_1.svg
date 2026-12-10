@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_1" data-name="Camada 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.33 200">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #818383;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1, .cls-2 {
+        fill: none;
+      }
+
+      .cls-2 {
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-3 {
+        fill: #1d1d1b;
+        font-family: PPObjectSans-Thin, 'PP Object Sans';
+        font-size: 8px;
+        font-weight: 200;
+      }
+
+      .cls-4 {
+        fill: #818383;
+      }
+    </style>
+  </defs>
+  <text class="cls-3" transform="translate(135.14 170.7)"><tspan x="0" y="0">50 mm</tspan></text>
+  <line class="cls-1" x1="181.96" y1="180.13" x2="111.11" y2="180.13"/>
+  <rect class="cls-4" x="181.53" y="177.28" width=".86" height="5.56"/>
+  <rect class="cls-4" x="110.68" y="177.28" width=".86" height="5.56"/>
+  <path class="cls-2" d="M203.11,84.58l-70-46.44s-45.67,19.44-46.02,19.67v39.78l69.02,56.67,39.11-25.78,7.89-43.89Z"/>
+  <polyline class="cls-2" points="156.11 154.24 158.22 112.58 87.09 57.8"/>
+  <line class="cls-2" x1="203.11" y1="84.58" x2="158.22" y2="112.58"/>
+  <polygon class="cls-2" points="198.1 92.15 162.58 115.06 160.42 147 192.22 126.58 198.1 92.15"/>
+</svg>

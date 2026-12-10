@@ -50,6 +50,12 @@
    As fotos de Maringá são recortes retos das panorâmicas da vistoria: lá a
    câmera foi só 360, e um slide comum precisa de foto reta.
 
+   Wireframes de perfil: a pasta `wireframe/` aqui do deck, 50 peças que o
+   Matheus montou em 10 de dezembro. Ela substituiu o Drive como fonte — os
+   três primeiros desenhos vieram de lá, o Shield e o muxarabi vêm daqui.
+   Nenhum arquivo é usado em tempo de execução: o traço é transcrito para
+   desenhos.js, para entrar inline no slide e sair vetorial no PDF.
+
    Os três desenhos do sistema porta-painel, no capítulo da Decathlon, vêm
    da apresentação técnica obras-decathlon, que continua existindo separada.
 
@@ -80,13 +86,10 @@
      · Arquivo do cartão do drone na Leben, em 4K — o filme da abertura
        hoje vem do cache do app do DJI, 720 de largura, e sobe 2,7 ×
      · Texto final do slide "A curva orgânica pediu peça feita", da Leben
-     · Desenho do perfil nas fichas de Curitiba e de Maringá — Decathlon,
-       Leben e Biotique já usam os wireframes da biblioteca (ver
-       desenhos.js); falta saber qual perfil vai em cada uma das outras
+     · Desenho do perfil na ficha de Maringá — é a única que ainda não
+       tem, e só porque o perfil dela não está definido. As outras quatro
+       já usam os wireframes da biblioteca (ver desenhos.js)
      · Desenho do sistema da Leben, que vai ser construído à parte
-     · Wireframe do Shield 169×25, para a ficha do Biotique — a biblioteca
-       só tem os perfis de brise (75×25, 50×25, 150×50); o quadro da ficha
-       mostra hoje só o 25×50 das paredes
 
    Esperando a Engenharia:
 
@@ -540,12 +543,12 @@ window.DECK = {
          chama 25×50, como está na linha "Perfil" e no slide dos ambientes,
          por isso o `rotulo`.
 
-         O forro Shield 169×25 da academia está na ficha em texto, mas não
-         tem wireframe: a biblioteca só guarda os perfis de brise. Enquanto
-         não vier, o quadro mostra um desenho só — e é o certo, porque o
-         forro não é assunto da live. */
+         O segundo é o forro Shield 169×25 da academia, que chegou na pasta
+         `wireframe/`. Ele está aqui porque a obra tem, não porque a live
+         vá falar dele — quem olhar a ficha vê a obra inteira. */
       perfis: [
-        { svg: 'perfil-50x25', rotulo: '25 × 50', alt: 'Perfil 25 × 50 em perspectiva, com os rasgos de encaixe' }
+        { svg: 'perfil-50x25',  rotulo: '25 × 50',  alt: 'Perfil 25 × 50 em perspectiva, com os rasgos de encaixe' },
+        { svg: 'shield-169x25', rotulo: '169 × 25', alt: 'Forro Shield 169 × 25 em perspectiva, com as ranhuras da face' }
       ]
     },
 
@@ -657,7 +660,12 @@ window.DECK = {
       ],
       foto: 'img/curitiba/muxarabi.webp',
       fotoAlt: 'Muxarabi 30×60 em madeira ecológica, visto de perto',
-      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
+      /* Um desenho só: a obra tem um perfil e nada mais. O quadro abre na
+         largura inteira em vez de deixar metade vazio — mesma regra da
+         Leben. O arquivo veio da pasta `wireframe/` do deck. */
+      perfis: [
+        { svg: 'muxarabi-30x60', rotulo: '30 × 60', alt: 'Perfil 30 × 60 do muxarabi em perspectiva' }
+      ]
     },
 
     {

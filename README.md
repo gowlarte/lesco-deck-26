@@ -1124,11 +1124,27 @@ perfis: [
 ]
 ```
 
-**Nem todo produto da obra tem wireframe.** O Biotique não é só brise: a
-academia tem forro **Shield 169×25**, na mesma cor Oak. Ele está escrito na
-ficha, na pastilha da abertura e no cabeço — mas a biblioteca de `desenhos.js`
-só guarda perfis de brise, então o quadro mostra um desenho só, o 25×50 das
-paredes. Está nas pendências.
+**A pasta `wireframe/`, a fonte nova.** Em 10 de dezembro o Matheus montou
+`decks/cases-de-obra/wireframe/` com 50 peças em SVG — é ela, e não mais o
+Drive, que alimenta os desenhos daqui para a frente. De lá vieram o forro
+**Shield 169×25** da academia do Biotique e o **muxarabi 30×60** de Curitiba.
+
+Nenhum desses arquivos é lido em tempo de execução. O traço é transcrito para
+`desenhos.js`, para entrar inline no slide — se entrasse por `<img>`, o
+`shrinkForExport()` o rasterizaria no PDF. A receita, quando chegar a próxima
+peça:
+
+1. abra o arquivo num navegador e peça `svg.getBBox()` — ele dá a posição e o
+   tamanho reais da arte, que não batem com o `viewBox` (os arquivos vêm com
+   folga em volta);
+2. tire o `<defs>` e os `class="cls-1"`: a tinta vem do `<g>` que o
+   `perfilWireframe` monta, em `currentColor`;
+3. embrulhe o corpo num `translate` negativo da posição medida e registre com
+   a largura e a altura do bbox.
+
+O Biotique é o único com duas peças de naturezas diferentes na mesma ficha —
+brise e forro. O forro está lá porque a obra tem, não porque a live vá falar
+dele.
 
 Isso tem uma consequência no slide "Um perfil, todos os ambientes": o card do
 fitness mostra um teto que é outro produto. A frase de apoio diz **"nas
