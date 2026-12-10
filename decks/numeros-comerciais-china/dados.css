@@ -905,20 +905,11 @@
    de baixo, e o eyebrow — que é o elemento mais claro e mais fino — fica
    justamente no topo dele, onde o céu da foto ainda é claro. */
 .parallax__veu--bottom {
-  background: linear-gradient(to top,
-    rgba(12, 11, 10, 0.95) 2%,
-    rgba(12, 11, 10, 0.90) 34%,
-    rgba(12, 11, 10, 0.74) 62%,
-    rgba(12, 11, 10, 0.28) 84%,
-    rgba(12, 11, 10, 0.06) 100%);
+  background: rgba(48,48,48,0.76);
 }
 
 .parallax__veu--left {
-  background: linear-gradient(to right,
-    rgba(12, 11, 10, 0.92) 0%,
-    rgba(12, 11, 10, 0.70) 38%,
-    rgba(12, 11, 10, 0.18) 78%,
-    rgba(12, 11, 10, 0.06) 100%);
+  background: rgba(48,48,48,0.74);
 }
 
 .parallax__texto {

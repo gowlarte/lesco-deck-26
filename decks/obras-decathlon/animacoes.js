@@ -223,7 +223,7 @@
     { id: '3', num: [862, 269], lado: 'dir',
       nome: 'Compósito',
       linhas: ['Pó de madeira e', 'polímero pós-consumo.'],
-      fundo: '#bd8571', borda: '#a97059', texto: '#fdf6f1' },
+      fundo: '#BA7154', borda: '#a97059', texto: '#fdf6f1' },
 
     { id: '4', num: [539, 626], lado: 'esq',
       nome: 'Miolo polímero',

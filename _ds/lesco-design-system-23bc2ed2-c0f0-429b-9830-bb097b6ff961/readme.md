@@ -53,10 +53,10 @@ Finishes reference real woods and treatments (Tasmania Oak, Red Cedar, Ipê; tex
 ---
 
 ## VISUAL FOUNDATIONS
-- **Palette:** sober neutrals lead — near-black ink `#1a1a1a` on warm off-white paper `#f4efe6`.
+- **Palette:** sober neutrals lead — near-black ink `#303030` on warm off-white paper `#FFFFFF`.
   Four muted **line tonalities** provide accent, one family at a time:
   Azul (slate blue `#728ea0`), Verde/Green (sage `#c0c9bf`), Argila (clay `#d6aa98`),
-  Areia (sand/cream `#efdcc5`). Max 1–2 background colors per layout.
+  Areia (sand/cream `#DCCDB2`). Max 1–2 background colors per layout.
 - **Gradients (degradê):** built by chaining the accent tonalities (blue → sage → clay → cream),
   as in the logo symbol. Reserved for **specific moments and details** — hero symbol, repeated-symbol
   backgrounds, thin accent rules — never as a full loud page wash. See `--degrade-brand/soft/warm/cool`.

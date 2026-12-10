@@ -44,24 +44,13 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    to top,
-    rgba(12, 11, 10, 0.86) 0%,
-    rgba(12, 11, 10, 0.52) 26%,
-    rgba(12, 11, 10, 0.10) 50%,
-    rgba(12, 11, 10, 0) 70%
-  );
+  background: rgba(48,48,48,0.69);
 }
 
-/* Na peça sem ficha o véu quase não existe: ele está ali só para o nome no
-   alto não sumir num céu claro. */
+/* Na peça sem ficha o véu é mais leve: ele está ali só para o nome no
+   alto não sumir num céu claro. (Chapado desde a identidade 2027.) */
 .l-obra--discreta .l-obra__scrim {
-  background: linear-gradient(
-    to bottom,
-    rgba(12, 11, 10, 0.55) 0%,
-    rgba(12, 11, 10, 0.18) 12%,
-    rgba(12, 11, 10, 0) 26%
-  );
+  background: rgba(48,48,48,0.44);
 }
 
 /* ---- A legenda ------------------------------------------------------------- */

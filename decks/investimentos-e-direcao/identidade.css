@@ -25,12 +25,12 @@
      ---------------------------------------------------------------------- */
   --verde-escuro: #4b534b;  --verde: #96a595;  --verde-claro: #c0c9bf;  --verde-palido: #d8e2d7;
   --terra-escuro: #5d392a;  --terra: #ba7154;  --terra-claro: #d6aa98;  --terra-palido: #efbeaa;
-  --azul-escuro:  #2c516a;  --azul:  #728ea0;  --azul-claro:  #aabbc6;  --azul-palido:  #c0d3df;
-  --areia-escuro: #5d4f3e;  --areia: #ba9e7b;  --areia-claro: #d6c5b0;  --areia-palido: #efdcc5;
+  --azul-escuro:  #2c516a;  --azul:  #728ea0;  --azul-claro:  #aabbc6;  --azul-palido:  #C2CFD8;
+  --areia-escuro: #5d4f3e;  --areia: #ba9e7b;  --areia-claro: #d6c5b0;  --areia-palido: #DCCDB2;
 
   /* ---- Papel e tinta ---------------------------------------------------
      O papel do manual é mais claro e mais quente que o papel neutro do tema
-     (#f4efe6); a tinta é cinza puro, e não o quase-preto quente de antes.
+     (#FFFFFF); a tinta é cinza puro, e não o quase-preto quente de antes.
      ---------------------------------------------------------------------- */
   --paper:        #fffbf3;
   --paper-soft:   #fffdf8;

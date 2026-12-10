@@ -53,7 +53,7 @@
 
     if (!deck || !deck.slides || !deck.slides.length) {
       document.body.innerHTML =
-        '<p style="color:#f4efe6;font:16px sans-serif;padding:40px">' +
+        '<p style="color:#FFFFFF;font:16px sans-serif;padding:40px">' +
         'Nenhum slide encontrado. Confira se deck.js define window.DECK.</p>';
       return;
     }
@@ -706,7 +706,7 @@
 
   var ink = {
     on: false,
-    color: '#bd8571',
+    color: '#BA7154',
     width: 6,
     strokes: {},     /* índice do slide -> lista de traços */
     current: null

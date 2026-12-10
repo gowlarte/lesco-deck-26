@@ -184,7 +184,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
   display: flex;
   gap: 4px;
   padding: 5px;
-  background: linear-gradient(to top, rgba(12, 11, 10, 0.8), rgba(12, 11, 10, 0));
+  background: rgba(48,48,48,0.64);
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease-standard);
 }

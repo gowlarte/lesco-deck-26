@@ -331,7 +331,7 @@ body.is-overview .overview { display: block; }
   gap: 28px;
   align-items: start;
   padding: 22px 26px 34px;
-  background: linear-gradient(to top, rgba(10, 9, 8, 0.97) 60%, rgba(10, 9, 8, 0));
+  background: rgba(48,48,48,0.78);
   color: var(--on-dark-body);
 }
 
@@ -523,7 +523,7 @@ body.is-drawing .chrome__drawing { display: flex; }
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: var(--ink-color, #bd8571);
+  background: var(--ink-color, #BA7154);
 }
 
 /* ---- Menu de controles ------------------------------------------------- */

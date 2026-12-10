@@ -1,9 +1,9 @@
 /* Lesco — Typography tokens
    Neue Machina (→ Space Grotesk) for display/headings; Object Sans (→ Manrope) for text. */
 :root {
-  --font-display: 'Space Grotesk', 'Neue Machina', ui-sans-serif, system-ui, sans-serif;
-  --font-text:    'Manrope', 'Object Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono:    'Space Grotesk', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Neue Machina', ui-sans-serif, system-ui, sans-serif;
+  --font-text:    'Object Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Type scale (px) — architectural, generous headlines */
   --fs-display:  clamp(48px, 7vw, 88px); /* @kind font */

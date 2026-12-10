@@ -56,11 +56,11 @@
     lajeLado:     '#d2cab8',
 
     perfilTopo:   '#544e45',
-    perfilFrente: '#38352f',
+    perfilFrente: '#4E4E4E',
     perfilLado:   '#22201c',
 
     fio:          '#c4baa6',   /* arestas das peças claras */
-    cota:         '#4a463f'    /* linhas e textos de cota (--ink-600) */
+    cota:         '#626262'    /* linhas e textos de cota (--ink-600) */
   };
 
   /* ---------------------------------------------------------------------

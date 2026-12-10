@@ -251,21 +251,16 @@
 
 .slide-bg__scrim { position: absolute; inset: 0; }
 
-/* Escurece do lado do texto e deixa o desenho aparecer do outro. */
+/* Véu chapado (identidade 2027: sem degradê). Escurece o slide inteiro, então o
+   desenho do outro lado perde luz; se for preciso preservá-lo, a alternativa é uma
+   faixa chapada só na área do texto. */
 .slide-bg__scrim--left {
-  background: linear-gradient(
-    to right,
-    rgba(12, 11, 10, 0.94) 0%,
-    rgba(12, 11, 10, 0.86) 26%,
-    rgba(12, 11, 10, 0.58) 56%,
-    rgba(12, 11, 10, 0.24) 82%,
-    rgba(12, 11, 10, 0.10) 100%
-  );
+  background: rgba(48,48,48,0.75);
 }
 
 .slide-bg__scrim--full   { background: rgba(12, 11, 10, 0.62); }
 .slide-bg__scrim--bottom {
-  background: linear-gradient(to top, rgba(12, 11, 10, 0.92) 6%, rgba(12, 11, 10, 0.30) 52%, rgba(12, 11, 10, 0.08) 100%);
+  background: rgba(48,48,48,0.74);
 }
 
 /* O conteúdo do slide fica sempre à frente do fundo. */
@@ -711,7 +706,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, rgba(12, 11, 10, 0.78) 0%, rgba(12, 11, 10, 0.12) 38%, rgba(12, 11, 10, 0) 62%);
+  background: rgba(48,48,48,0.62);
 }
 
 /* =====================================================================

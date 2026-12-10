@@ -12,28 +12,28 @@
 
 :root {
   /* ---- Tinta / neutros quentes -------------------------------------- */
-  --ink-900: #1a1a1a;   /* texto principal, fundo dos slides escuros */
-  --ink-800: #262523;
-  --ink-700: #38352f;   /* corpo de texto */
-  --ink-600: #4a463f;
-  --ink-500: #6c675e;   /* texto secundário, eyebrows */
-  --ink-400: #8f897d;
-  --ink-300: #b6b0a4;   /* texto secundário sobre fundo escuro */
-  --ink-200: #d8d2c6;   /* filetes (hairlines) */
-  --ink-100: #e8e2d6;
+  --ink-900: #303030;   /* texto principal, fundo dos slides escuros */
+  --ink-800: #303030;
+  --ink-700: #4E4E4E;   /* corpo de texto */
+  --ink-600: #626262;
+  --ink-500: #767676;   /* texto secundário, eyebrows */
+  --ink-400: #8C8C8C;
+  --ink-300: #A5A5A5;   /* texto secundário sobre fundo escuro */
+  --ink-200: #BCBCBC;   /* filetes (hairlines) */
+  --ink-100: #CACACA;
 
   /* ---- Papel / superfícies ------------------------------------------ */
-  --paper:       #f4efe6;   /* fundo padrão dos slides */
-  --paper-soft:  #faf6ee;
+  --paper:       #FFFFFF;   /* fundo padrão dos slides */
+  --paper-soft:  #F6F6F6;   /* faixa de respiro sobre o papel */
   --surface:     #ffffff;
-  --surface-sunk:#ece5d8;   /* cards sobre papel */
-  --surface-dark:#221f1c;   /* cards sobre grafite */
+  --surface-sunk:#F0F0F0;   /* cards afundados sobre papel */
+  --surface-dark:#303030;   /* cards sobre grafite */
 
   /* ---- Acento da marca (sage) — uso parcimonioso --------------------- */
-  --accent:       #94a291;
+  --accent:       #96A595;
   --accent-soft:  #c0c9bf;
-  --accent-deep:  #5f6c5c;
-  --accent-wash:  #e6ede4;
+  --accent-deep:  #4B534B;
+  --accent-wash:  #EAEFE9;
 
   /* ---- Papéis semânticos -------------------------------------------- */
   --text-strong:  var(--ink-900);
@@ -42,14 +42,15 @@
   --hairline:     var(--ink-200);
 
   /* Invertidos: usados quando o slide está em tom grafite */
-  --on-dark-strong: #f7f3ea;
-  --on-dark-body:   #d5cfc3;
-  --on-dark-muted:  #8f897d;
-  --on-dark-hair:   #3a3733;
+  --on-dark-strong: #EFBEAA;
+  --on-dark-body:   #D6AA98;
+  --on-dark-muted:  #8C8C8C;
+  --on-dark-hair:   #5A4F4B;
 
   /* ---- Tipografia ---------------------------------------------------- */
-  --font-display: 'Neue Machina', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-text:    'Object Sans', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  /* Identidade 2027: PP Neue Machina (200, 300, 400) e PP Object Sans (200, 400). Sem substitutos. */
+  --font-display: 'Neue Machina', system-ui, sans-serif;
+  --font-text:    'Object Sans', system-ui, sans-serif;
 
   /* Escala em px do palco 1920×1080 */
   --fs-hero:    124px;
@@ -79,11 +80,14 @@
   --radius-lg: 14px;
 
   /* ---- Movimento ----------------------------------------------------- */
+  /* Identidade 2027 (MOTION.md §3 e §4): chegada em ease-out, troca de estado em ease-in-out,
+     entradas de 0,4 a 0,6 s, sem mola. */
   --ease-out:      cubic-bezier(0.16, 1, 0.30, 1);
-  --ease-standard: cubic-bezier(0.40, 0, 0.20, 1);
-  --dur-fast:  180ms;
-  --dur-base:  420ms;
-  --dur-slow:  720ms;
-  --dur-scene: 900ms;    /* transição entre slides */
-  --stagger:   55ms;     /* passo da revelação escalonada */
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: var(--ease-in-out);   /* alias para o engine e para decks antigos */
+  --dur-fast:  140ms;    /* hover e pressionar */
+  --dur-base:  220ms;    /* UI */
+  --dur-slow:  500ms;    /* entrada de elemento (0,4 a 0,6 s) */
+  --dur-scene: 800ms;    /* transição entre slides (faixa medida em referências: 0,6 a 1,0 s) */
+  --stagger:   90ms;     /* passo da revelação escalonada (0,07 a 0,12 s) */
 }

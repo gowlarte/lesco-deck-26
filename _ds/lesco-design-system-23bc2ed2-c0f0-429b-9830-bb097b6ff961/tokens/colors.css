@@ -3,49 +3,49 @@
    Accents are used quietly, and only when speaking about the line they belong to. */
 :root {
   /* ---- Neutrals / ink (sóbrio) ---- */
-  --ink-900: #1a1a1a;   /* primary text, primary logo */
-  --ink-800: #262523;
-  --ink-700: #38352f;
-  --ink-600: #4a463f;
-  --ink-500: #6c675e;
-  --ink-400: #8f897d;
-  --ink-300: #b6b0a4;
-  --ink-200: #d8d2c6;
-  --ink-100: #e8e2d6;
+  --ink-900: #303030;   /* primary text, primary logo */
+  --ink-800: #303030;
+  --ink-700: #4E4E4E;
+  --ink-600: #626262;
+  --ink-500: #767676;
+  --ink-400: #8C8C8C;
+  --ink-300: #A5A5A5;
+  --ink-200: #BCBCBC;
+  --ink-100: #CACACA;
 
   /* ---- Paper / warm surfaces ---- */
-  --paper:       #f4efe6;  /* primary background (warm off-white) */
-  --paper-soft:  #faf6ee;
+  --paper:       #FFFFFF;  /* primary background (warm off-white) */
+  --paper-soft:  #E9E9E9;
   --surface:     #ffffff;
-  --surface-sunk:#ece5d8;
+  --surface-sunk:#C9C9C9;
 
   /* ---- Line: Azul (slate blue) ---- */
-  --azul-100: #dbe6ee;
-  --azul-200: #c0d3df;
+  --azul-100: #DDE5EA;
+  --azul-200: #C2CFD8;
   --azul-300: #aabbc6;
   --azul-500: #728ea0;
   --azul-700: #4f6675;
 
   /* ---- Line: Verde / Lesco Green (sage) ---- */
-  --verde-100: #e6ede4;
+  --verde-100: #EAEFE9;
   --verde-200: #d8e2d7;
   --verde-300: #c0c9bf;
-  --verde-500: #94a291;
-  --verde-700: #5f6c5c;
+  --verde-500: #96A595;
+  --verde-700: #4B534B;
 
   /* ---- Line: Argila (clay / terracotta) ---- */
   --argila-100: #f6e2d8;
   --argila-200: #efbeaa;
   --argila-300: #d6aa98;
-  --argila-500: #bd8571;
-  --argila-700: #8c5c4a;
+  --argila-500: #BA7154;
+  --argila-700: #5D392A;
 
   /* ---- Line: Areia (sand / cream) ---- */
-  --areia-100: #fffbe4;
-  --areia-200: #fffad4;
-  --areia-300: #efdcc5;
-  --areia-500: #d8c3a3;
-  --areia-700: #a98f6c;
+  --areia-100: #F3EEE4;
+  --areia-200: #F3EEE4;
+  --areia-300: #DCCDB2;
+  --areia-500: #BB9F7A;
+  --areia-700: #7A6344;
 
   /* ---- Semantic aliases ---- */
   --text-strong:   var(--ink-900);
@@ -69,8 +69,8 @@
   --accent-areia:  var(--areia-500);
 
   /* ---- Signature gradient (logo/degradê): blue → sage → clay → cream ---- */
-  --degrade-brand: linear-gradient(115deg, #728ea0 22%, #c0c9bf 46%, #d6aa98 72%, #efdcc5 92%); /* @kind color */
-  --degrade-soft:  linear-gradient(115deg, #c0d3df 22%, #d8e2d7 46%, #efbeaa 72%, #fffad4 92%); /* @kind color */
-  --degrade-warm:  linear-gradient(120deg, #d6aa98 0%, #efdcc5 100%); /* @kind color */
-  --degrade-cool:  linear-gradient(120deg, #728ea0 0%, #c0c9bf 100%); /* @kind color */
+  --degrade-brand: #4B534B; /* @kind color */
+  --degrade-soft:  #D8E2D7; /* @kind color */
+  --degrade-warm:  #D6AA98; /* @kind color */
+  --degrade-cool:  #728EA0; /* @kind color */
 }
