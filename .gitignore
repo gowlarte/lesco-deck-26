@@ -26,6 +26,12 @@ export/
 # Permissoes locais do Claude Code — especificas desta maquina.
 .claude/settings.local.json
 
+# Filmes de origem. Os .MOV de celular do Biotique sao HEVC, 119 MB em
+# sete arquivos, e o deck usa as versoes em H.264 720x1280 que vivem em
+# decks/<deck>/video/. A receita da conversao esta no README.
+*.MOV
+*.mov
+
 # Copia de seguranca que o editor do portfolio grava antes de salvar.
 # E a versao anterior de projetos.js, para o caso de um salvamento errado —
 # o historico de verdade e o do Git.

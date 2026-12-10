@@ -1186,6 +1186,41 @@ decoração: sem medida intrínseca, o Chrome dá 300 × 150 ao SVG e a
 exportação em PDF rasteriza o desenho nesse tamanho. Todo SVG que entra
 por `<img>` neste deck leva as duas medidas.
 
+### O processo do Biotique, em três tempos
+
+Três slides `half` entre a ficha e os ambientes: corte, montagem e
+finalização, um filme curto em cada, em laço. Ficam ali porque a ficha
+termina nos dois desenhos do perfil, e o slide seguinte abre com esse mesmo
+perfil debaixo da serra — o desenho e a peça de verdade, um atrás do outro.
+
+Os filmes são de celular e estão em pé. O motor não corta vídeo vertical:
+`.frame video` é `object-fit: contain` sobre o `--ink-900`, então o filme
+aparece inteiro com as tarjas escuras dos lados. Na meia-página isso dá
+518 × 921 de imagem num painel de 827 — o filme fica em pé, com folga
+escura, e a outra metade do slide leva a frase.
+
+A conversão, para quando chegar o próximo lote:
+
+```
+ffmpeg -i "video/biotique/corte brise.MOV" \
+  -vf "scale=720:-2" -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p \
+  -profile:v high -level 4.0 -movflags +faststart -an video/biotique-corte.mp4
+```
+
+O `-an` tira o áudio, que não é usado em slide nenhum. O ffmpeg endireita
+sozinho o giro do celular: a origem é 1920 × 1080 com rotação −90 nos
+metadados, e a saída sai 720 × 1280 de pé. Os sete .MOV originais somam
+119 MB e ficam **fora do repositório** — o `.gitignore` cobre `*.MOV`. Os
+três convertidos somam 4,4 MB.
+
+O pôster de cada filme é um quadro extraído com `-ss`, em WebP: é o que
+aparece no PDF, onde nada toca.
+
+O motor cuida do play: `engine/deck.js` dá `play()` no vídeo do slide que
+entra e `pause()` nos outros, rebobinando. Na primeira visita o filme pode
+demorar um instante, porque o `preload` é só `metadata` — da segunda em
+diante começa na hora.
+
 ### O slideshow que anda sozinho
 
 O slide que fecha o Biotique era uma foto só, da piscina, e nela o

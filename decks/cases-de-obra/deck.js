@@ -552,6 +552,72 @@ window.DECK = {
       ]
     },
 
+    /* ---------------------------------------------------------------------
+       O PROCESSO, EM TRÊS TEMPOS
+
+       Entram aqui, logo depois da ficha, porque a ficha termina nos dois
+       desenhos do perfil — e o slide seguinte abre com esse mesmo perfil
+       debaixo da serra. É o corte mais direto do capítulo: o desenho e a
+       peça de verdade, um atrás do outro.
+
+       Os três filmes são de celular e estão em pé. O motor não corta vídeo
+       vertical — ele mostra inteiro, com as tarjas escuras dos lados —,
+       então o formato deixa de ser problema. A meia-página dá altura cheia
+       ao filme e sobra a outra metade para a frase.
+
+       DE ONDE VÊM: video/biotique/, gravados em 11 de junho. São HEVC de
+       celular, 1920 × 1080 girados, 119 MB no total; viraram H.264 720 ×
+       1280 pela receita que está no README. Os .MOV originais ficam fora
+       do repositório.
+
+       FICARAM DE FORA, e estão na pasta caso queira um quarto tempo:
+       `montagem brise 2` (a régua encostando na parede, mais fechado que o
+       parafuso), `finalizado 2` (a parede curva inteira, de longe) e
+       `forro` e `forro 2` — este último é o teto Shield 169×25 da academia,
+       com as luminárias lineares, que hoje não tem imagem própria no deck.
+       --------------------------------------------------------------------- */
+    {
+      layout: 'half',
+      label: 'Biotique — processo · corte',
+      notes: 'Primeiro dos três tempos. O filme tem 11 s e fica em laço — deixar rodando enquanto fala. Ponto: o perfil chega inteiro e é cortado na medida de cada ambiente; o produto não muda, a medida muda. Se perguntarem onde é: marcenaria, não é corte de obra.',
+      eyebrow: 'Biotique · processo',
+      title: 'Primeiro,\no corte',
+      text: 'O perfil chega inteiro e sai da serra na medida do ambiente. É o mesmo 25 × 50 da ficha ao lado — o que muda de um espaço para o outro não é a peça, é o comprimento.',
+      media: {
+        video: 'video/biotique-corte.mp4',
+        poster: 'img/biotique/corte-video.webp',
+        alt: 'Perfil 25 × 50 sendo cortado na serra esquadrejadeira'
+      }
+    },
+
+    {
+      layout: 'half',
+      label: 'Biotique — processo · montagem',
+      notes: 'Segundo tempo, 10 s em laço. Ponto: a régua não vai direto na parede — vai sobre uma estrutura, e é o espaçamento entre as peças que dá o ritmo e absorve a curva. Essa é a mesma lógica da Leben, e a audiência costuma fazer a ligação sozinha.',
+      eyebrow: 'Biotique · processo',
+      title: 'Depois,\na montagem',
+      text: 'Peça a peça, aparafusadas sobre a estrutura. O espaçamento entre elas é o que dá o ritmo da parede — e o que deixa o conjunto acompanhar a curva sem peça curva nenhuma.',
+      media: {
+        video: 'video/biotique-montagem.mp4',
+        poster: 'img/biotique/montagem-video.webp',
+        alt: 'Instalador fixando a estrutura do ripado na parede, com o trecho já montado ao lado'
+      }
+    },
+
+    {
+      layout: 'half',
+      label: 'Biotique — processo · finalização',
+      notes: 'Terceiro tempo, 9 s em laço. Fecha o bloco e emenda com o slide seguinte, dos ambientes: a partir daqui é tudo obra pronta. Ponto: de perto ainda se contam as peças; a três metros já é superfície.',
+      eyebrow: 'Biotique · processo',
+      title: 'E a superfície\nfechada',
+      text: 'Fechado, o ripado deixa de se ler como peça e passa a se ler como superfície. De perto ainda se contam as réguas; a três metros, não mais.',
+      media: {
+        video: 'video/biotique-finalizado.mp4',
+        poster: 'img/biotique/finalizado-video.webp',
+        alt: 'Mão percorrendo a parede ripada já finalizada'
+      }
+    },
+
     {
       layout: 'cards',
       label: 'Biotique — onde a madeira entra',
