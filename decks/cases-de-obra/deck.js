@@ -80,6 +80,12 @@
 
    Esperando arquivo de quem pediu:
 
+     · Foto nova da Decathlon, para o slide que fecha o capítulo. A
+       revisão de 10/12/2026 anotou "ALTERAR FOTO, OU ANGULO TA IGUAL":
+       `fachada.webp` (abertura) e `entregue.webp` (fecho) são a mesma
+       vista, do mesmo ponto. O Matheus mandou a foto frontal no chat,
+       mas ela não está em disco nem no Drive — quando chegar, entra em
+       img/decathlon/ e substitui `entregue.webp` no slide "pronta"
      · Vídeo e fotos a mais no capítulo da Decathlon, com a Casa Valéria
        como referência
      · Vídeo no capítulo de Curitiba (o muxarabi)
@@ -93,7 +99,7 @@
    Esperando a Engenharia:
 
      · Cor da casa de Maringá — o perfil fechou (brise 100 × 35 pivotante e
-       Shield 124 × 15,5), a cor não. O caminho da pasta diz "material a
+       Shield 124 × 15,5, com acionamento automatizado), a cor não. O caminho da pasta diz "material a
        confirmar" e não se deduz produto por foto: as duas medidas vieram
        do Matheus, por escrito, em 10/12/2026. Enquanto não vier, a ficha
        dela não tem linha de cor — ver `perfisNoSistema` no slide
@@ -300,19 +306,7 @@ window.DECK = {
       ]
     },
 
-    {
-      layout: 'photo',
-      label: 'Decathlon — a fachada na marginal',
-      notes: 'Deixar o slide respirar. Perguntar para a audiência o que ela vê primeiro: o volume de madeira. Esse é o ponto — o brise resolve a fachada inteira, não é um detalhe decorativo em cima de outro revestimento.',
-      src: 'img/decathlon/fachada.webp',
-      alt: 'Loja Decathlon vista da marginal Tietê, com o volume superior em brise de madeira',
-      focal: '50% 48%',
-      eyebrow: 'Decathlon',
-      title: 'O volume visto\na 80 km/h',
-      drift: true
-    },
-
-    {
+{
       layout: 'duo',
       label: 'Decathlon — de perto',
       notes: 'As duas escalas da mesma fachada. À esquerda, o encontro do brise com a faixa de vidro; à direita, o letreiro aplicado sobre a madeira. O letreiro é o detalhe que mais gera dúvida em varejo: a marca precisa de fundo contínuo, e é por isso que o espaçamento muda naquele trecho.',
@@ -588,8 +582,8 @@ window.DECK = {
       label: 'Biotique — processo · corte',
       notes: 'Primeiro dos três tempos. O filme tem 11 s e fica em laço — deixar rodando enquanto fala. Ponto: o perfil chega inteiro e é cortado na medida de cada ambiente; o produto não muda, a medida muda. Se perguntarem onde é: marcenaria, não é corte de obra.',
       eyebrow: 'Biotique · processo',
-      title: 'Primeiro,\no corte',
-      text: 'O perfil chega inteiro e sai da serra na medida do ambiente. É o mesmo 25 × 50 da ficha ao lado — o que muda de um espaço para o outro não é a peça, é o comprimento.',
+      title: 'O detalhe\ndo corte',
+      text: 'Cada obra possui particularidades que exigem atenção aos detalhes. Os perfis podem receber cortes em 45° ou em ângulos específicos, conforme as necessidades do projeto. A utilização da serra e do disco adequados é fundamental para garantir precisão, qualidade no acabamento e alinhamento entre as peças.',
       media: {
         video: 'video/biotique-corte.mp4',
         poster: 'img/biotique/corte-video.webp',
@@ -602,8 +596,8 @@ window.DECK = {
       label: 'Biotique — processo · montagem',
       notes: 'Segundo tempo, 10 s em laço. Ponto: a régua não vai direto na parede — vai sobre uma estrutura, e é o espaçamento entre as peças que dá o ritmo e absorve a curva. Essa é a mesma lógica da Leben, e a audiência costuma fazer a ligação sozinha.',
       eyebrow: 'Biotique · processo',
-      title: 'Depois,\na montagem',
-      text: 'Peça a peça, aparafusadas sobre a estrutura. O espaçamento entre elas é o que dá o ritmo da parede — e o que deixa o conjunto acompanhar a curva sem peça curva nenhuma.',
+      title: 'Precisão\nna montagem',
+      text: 'A instalação dos perfis exige atenção ao alinhamento, à fixação e à uniformidade dos espaçamentos. Neste projeto, a disposição individual das peças permitiu acompanhar a curvatura da superfície, preservando a continuidade visual e a geometria proposta pela arquitetura.',
       media: {
         video: 'video/biotique-montagem.mp4',
         poster: 'img/biotique/montagem-video.webp',
@@ -616,8 +610,8 @@ window.DECK = {
       label: 'Biotique — processo · finalização',
       notes: 'Terceiro tempo, 9 s em laço. Fecha o bloco e emenda com o slide seguinte, dos ambientes: a partir daqui é tudo obra pronta. Ponto: de perto ainda se contam as peças; a três metros já é superfície.',
       eyebrow: 'Biotique · processo',
-      title: 'E a superfície\nfechada',
-      text: 'Fechado, o ripado deixa de se ler como peça e passa a se ler como superfície. De perto ainda se contam as réguas; a três metros, não mais.',
+      title: 'O resultado\nda instalação',
+      text: 'A composição do ripado valoriza a geometria do ambiente, criando ritmo, textura e profundidade. A precisão dos cortes e da montagem garante a continuidade visual do revestimento, evidenciando como a qualidade da execução é fundamental para traduzir a intenção arquitetônica do projeto.',
       media: {
         video: 'video/biotique-finalizado.mp4',
         poster: 'img/biotique/finalizado-video.webp',
@@ -806,8 +800,8 @@ window.DECK = {
       label: 'Curitiba — o executivo da porta',
       notes: 'A prancha que a obra recebe. O ponto: a porta inteira é um desenho antes de ser uma peça — os quatro painéis, quem gira e quem é fixo, e a cota de cada um. Se perguntarem o puxador, é um Zen Minimalist niquelado, especificado pela arquitetura; não é Lesco e não está no desenho de propósito.',
       eyebrow: 'Curitiba · projeto executivo',
-      title: 'Quatro painéis,\ndois que giram',
-      text: 'O vão tem 480 × 315 cm. Nas pontas, dois painéis fixos de 110; no meio, duas folhas de giro de 120 cada. A planta mostra o que a elevação não diz: por dentro o muxarabi encontra painel de ACM na cor da esquadria e vidro incolor.',
+      title: 'A estrutura\npor trás do\nmuxarabi',
+      text: 'A estrutura da esquadria foi pensada para receber o muxarabi, sendo composta por dois painéis fixos laterais e duas portas pivotantes centrais. O detalhamento considera a integração entre os materiais, os sistemas de fixação e os mecanismos de abertura, garantindo funcionalidade e continuidade visual do revestimento, independentemente da movimentação das portas.',
       media: [
         {
           src: 'img/curitiba/executivo/elevacao.svg',
@@ -827,8 +821,8 @@ window.DECK = {
       label: 'Curitiba — o corte da trama',
       notes: 'O desenho em 1:5, que é onde o muxarabi deixa de ser desenho e vira peça. O número para falar: 3,5 de peça, 3 de vão, 3,5 de peça — é esse ritmo que faz a trama filtrar sem fechar. O segundo corte mostra o encontro das três coisas: trama, ACM e vidro.',
       eyebrow: 'Curitiba · detalhe 1:5',
-      title: '3,5 de peça,\n3 de vão',
-      text: 'A trama não é um padrão desenhado na superfície: é peça e vazio, alternados, com a espessura cotada. O corte do batente mostra os três materiais se encontrando — o muxarabi vazado por fora, o painel de ACM no miolo e o vidro.',
+      title: 'Detalhamento e\nintegração dos\nmateriais',
+      text: 'O detalhamento da esquadria considera a modulação do muxarabi, os espaçamentos entre os elementos e a integração com os painéis de ACM e vidro. A compatibilização entre esses materiais é fundamental para assegurar a correta instalação, o funcionamento das portas pivotantes e a continuidade do padrão visual em toda a composição.',
       media: [
         {
           src: 'img/curitiba/executivo/trama.svg',
@@ -890,19 +884,7 @@ window.DECK = {
       ]
     },
 
-    {
-      layout: 'duo',
-      label: 'Curitiba — pátio e deck',
-      notes: 'A segunda aplicação. O deck Red Cedar encontra o muxarabi da mesma cor: a casa inteira trabalha num tom só, variando textura em vez de cor. Se alguém perguntar sobre manutenção do deck externo, é aqui que entra a garantia de 10 anos.',
-      eyebrow: 'Residencial · Curitiba',
-      title: 'Mesma cor,\noutra textura',
-      media: [
-        { src: 'img/curitiba/patio.webp', alt: 'Pátio da casa com piscina, deck e o muxarabi ao fundo', focal: '50% 50%' },
-        { src: 'img/curitiba/deck.webp', alt: 'Deck em madeira ecológica na cor Red Cedar', focal: '50% 55%' }
-      ]
-    },
-
-    {
+{
       layout: 'panorama',
       label: 'Curitiba — 360 · Pátio',
       notes: 'Visita 360 do pátio. Girar até o muxarabi e parar. Esta é a melhor demonstração da live: de dentro do pátio dá para ver a fachada inteira e perceber que o muxarabi não é um painel decorativo, é o fechamento da casa.',
@@ -912,7 +894,7 @@ window.DECK = {
       ambiente: 'Pátio · Curitiba, PR · Arquitetare',
       yaw: -50,
       eyebrow: 'Visita 360',
-      title: 'Por fora da casa'
+      title: 'Área externa'
     },
 
     {
@@ -925,7 +907,7 @@ window.DECK = {
       ambiente: 'Sala principal · Curitiba, PR · Arquitetare',
       yaw: -20,
       eyebrow: 'Visita 360',
-      title: 'E por dentro'
+      title: 'Área interna'
     },
 
     {
@@ -997,7 +979,7 @@ window.DECK = {
       alt: 'Casa em Maringá vista da rua, com o volume em madeira ecológica fechado',
       focal: '50% 50%',
       eyebrow: 'Residencial · Maringá',
-      title: 'Um volume\nfechado para a rua',
+      title: 'Volumetria e\ncontinuidade visual',
       drift: true
     },
 
@@ -1015,10 +997,10 @@ window.DECK = {
     {
       layout: 'half',
       label: 'Maringá — o brise abre, de fora',
-      notes: 'O filme tem 23 s e fica em laço. Ponto da fala: a fachada do slide anterior não é uma parede, é um brise fechado. Cada peça gira no próprio eixo e o mesmo plano vira ripado. Se perguntarem o acionamento, ainda está com a Engenharia.',
+      notes: 'O filme tem 23 s e fica em laço. Ponto da fala: a fachada do slide anterior não é uma parede, é um brise fechado. Cada peça gira no próprio eixo e o mesmo plano vira ripado. O acionamento é automatizado — foi o que a revisão confirmou, e é o que o texto do slide diz.',
       eyebrow: 'Residencial · Maringá',
-      title: 'A parede\nque gira',
-      text: 'Cada peça do 100 × 35 pivota no próprio eixo. Fechada, a fachada é um plano contínuo de madeira; aberta, ela vira ripado e deixa passar luz, ar e vista. É a mesma fachada, em duas posições.',
+      title: 'Brises pivotantes\nautomatizados',
+      text: 'A fachada incorpora perfis de 100 × 35 mm em um sistema pivotante automatizado, permitindo ajustar a abertura dos brises conforme a necessidade dos usuários. A solução proporciona controle da iluminação natural, ventilação e privacidade, integrando tecnologia e funcionalidade à composição arquitetônica.',
       media: {
         video: 'video/maringa-brise-abre.mp4',
         poster: 'img/maringa/brise-abre-video.webp',
@@ -1045,9 +1027,9 @@ window.DECK = {
     {
       layout: 'slideshow',
       label: 'Maringá — fechado e aberto',
-      notes: 'Deixar rodando e esperar duas voltas antes de falar — a audiência precisa de uma volta para perceber que é a mesma foto. Ponto: é o mesmo ponto de câmera nos dois quadros, e a única coisa que muda é o ângulo das peças. Fechado vira parede, aberto vira ripado, e nada mais na casa se mexe. Se perguntarem o acionamento, ainda está com a Engenharia.',
+      notes: 'Deixar rodando e esperar duas voltas antes de falar — a audiência precisa de uma volta para perceber que é a mesma foto. Ponto: é o mesmo ponto de câmera nos dois quadros, e a única coisa que muda é o ângulo das peças. Fechado vira parede, aberto vira ripado, e nada mais na casa se mexe. O acionamento é automatizado.',
       eyebrow: 'Residencial · Maringá',
-      title: 'Dois estados,\num só plano',
+      title: 'Uniformidade entre\ndiferentes aplicações',
       tempo: 1.5,
       /* Corte seco: as duas são a mesma vista, e um cruzamento borraria o
          brise girando, que é a única coisa que este slide tem a mostrar. */
@@ -1063,8 +1045,8 @@ window.DECK = {
       label: 'Maringá — o brise abre, de dentro',
       notes: 'Mesmo movimento, outro lado. Aqui o argumento muda: aberto o brise não some, ele emoldura. Quem decide quanto a casa abre é o morador, e não o projeto — é o que separa brise pivotante de brise fixo.',
       eyebrow: 'Residencial · Maringá',
-      title: 'O mesmo giro,\nvisto de dentro',
-      text: 'Do pátio, o brise aberto não desaparece: ele vira moldura. A casa continua fechada para quem passa na rua e aberta para quem está dentro — e o quanto ela abre é escolha de quem mora, não do projeto.',
+      title: 'Controle da\npermeabilidade\nvisual',
+      text: 'A abertura dos brises automatizados permite estabelecer diferentes níveis de conexão entre a área de lazer e o espaço externo. A solução possibilita adaptar a entrada de luz natural, a ventilação e a privacidade de acordo com as necessidades dos moradores, tornando a arquitetura mais dinâmica e funcional.',
       media: {
         video: 'video/maringa-brise-dentro.mp4',
         poster: 'img/maringa/brise-dentro-video.webp',
@@ -1072,25 +1054,13 @@ window.DECK = {
       }
     },
 
-    {
-      layout: 'duo',
-      label: 'Maringá — o outro lado',
-      notes: 'O oposto da fachada: nos fundos a casa abre inteira para a piscina. Mesma madeira, mesma linguagem, função invertida — fechar na rua, abrir no pátio. É a leitura que amarra a obra.',
-      eyebrow: 'Residencial · Maringá',
-      title: 'Fecha na rua,\nabre no pátio',
-      media: [
-        { src: 'img/maringa/piscina.webp', alt: 'Área da piscina da casa em Maringá, com a parede em madeira', focal: '50% 50%' },
-        { src: 'img/maringa/estar.webp', alt: 'Estar da casa em Maringá aberto para o pátio', focal: '50% 50%' }
-      ]
-    },
-
-    {
+{
       layout: 'half',
       label: 'Maringá — o revestimento',
       notes: 'O segundo produto da obra, e o que explica por que a casa lê como peça única. Fora do brise é tudo Shield 124 × 15,5: fachada, paredes do pátio e forro, na mesma cor. O filme veio da câmera 360, reenquadrado — por isso a linha do teto curva um pouco.',
       eyebrow: 'Residencial · Maringá',
-      title: 'O que não gira\né revestimento',
-      text: 'Fora do brise, a casa inteira é Shield 124 × 15,5 — a mesma peça na fachada, nas paredes do pátio e no forro. É por isso que o volume lê como uma coisa só: o que muda de um plano para o outro é a função, não o material.',
+      title: 'Continuidade\nentre paredes\ne forros',
+      text: 'O revestimento Green Shield de 124 × 15,5 mm foi aplicado nas fachadas, nas paredes do pátio e nos forros da residência. A utilização do mesmo perfil em diferentes superfícies proporciona unidade visual ao projeto, valorizando a volumetria e a integração entre os ambientes internos e externos.',
       media: {
         video: 'video/maringa-shield.mp4',
         poster: 'img/maringa/shield-video.webp',
@@ -1108,20 +1078,20 @@ window.DECK = {
       ambiente: 'Fachada · Maringá, PR · Ao Cubo Arquitetura',
       yaw: -50,
       eyebrow: 'Visita 360',
-      title: 'Da calçada'
+      title: 'Vista externa\nda fachada'
     },
 
     {
       layout: 'panorama',
       label: 'Maringá — 360 · Pátio interno',
-      notes: 'Agora dentro do pátio, com a casa aberta. Aqui dá para ver o brise pivotante na posição em que ele estava no dia da visita. Se a pergunta sobre o giro vier, é neste slide que ela aparece — e a resposta de acionamento ainda está com a Engenharia.',
+      notes: 'Agora dentro do pátio, com a casa aberta. Aqui dá para ver o brise pivotante na posição em que ele estava no dia da visita. Se a pergunta sobre o giro vier, é neste slide que ela aparece — e a resposta é que o acionamento é automatizado.',
       src: 'img/maringa/pano-patio.webp',
       poster: 'img/maringa/pano-patio-poster.webp',
       alt: 'Visita 360 do pátio interno da casa em Maringá',
       ambiente: 'Pátio interno · Maringá, PR · Ao Cubo Arquitetura',
       yaw: -70,
       eyebrow: 'Visita 360',
-      title: 'Dentro do pátio'
+      title: 'Brises automatizados'
     },
 
     {
