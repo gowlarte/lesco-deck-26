@@ -86,15 +86,16 @@
      · Arquivo do cartão do drone na Leben, em 4K — o filme da abertura
        hoje vem do cache do app do DJI, 720 de largura, e sobe 2,7 ×
      · Texto final do slide "A curva orgânica pediu peça feita", da Leben
-     · Desenho do perfil na ficha de Maringá — é a única que ainda não
-       tem, e só porque o perfil dela não está definido. As outras quatro
-       já usam os wireframes da biblioteca (ver desenhos.js)
      · Desenho do sistema da Leben, que vai ser construído à parte
+     · Desenho do sistema de Maringá — as cinco fichas agora têm o perfil,
+       e o sistema falta na Leben e em Maringá
 
    Esperando a Engenharia:
 
-     · Perfil e cor da casa de Maringá — o caminho da pasta diz "material a
-       confirmar" e não se deduz produto por foto
+     · Cor da casa de Maringá — o perfil fechou (brise 100 × 35 pivotante e
+       Shield 124 × 15,5), a cor não. O caminho da pasta diz "material a
+       confirmar" e não se deduz produto por foto: as duas medidas vieram
+       do Matheus, por escrito, em 10/12/2026
 
    Valor escrito como 'a confirmar' numa ficha aparece marcado no slide, de
    propósito: é o lembrete do que falta fechar.
@@ -882,7 +883,7 @@ window.DECK = {
       num: 5,
       title: 'Residencial',
       local: 'Maringá / PR',
-      ficha: 'Brise pivotante · material a confirmar',
+      ficha: 'Brise pivotante e revestimento · 100×35 e 124×15,5',
       src: 'img/maringa/fachada.webp',
       focal: '50% 50%',
       alt: 'Fachada da casa em Maringá, revestida em madeira ecológica'
@@ -891,7 +892,7 @@ window.DECK = {
     {
       layout: 'ficha',
       label: 'Maringá — ficha técnica',
-      notes: 'Ficha com pendência assumida: perfil e cor estão como a confirmar porque o caminho da pasta diz "material a confirmar". Antes da live, fechar isso com a Engenharia — é a única ficha incompleta da apresentação e alguém vai perguntar.',
+      notes: 'Dois produtos na mesma casa, e é esse o ponto da ficha: o 100 × 35 é o brise que pivota, o 124 × 15,5 é o Shield que reveste todo o resto — fachada, paredes do pátio e forro. A cor continua a confirmar e aparece marcada no slide, de propósito.',
       num: 5,
       title: 'Residencial',
       uf: 'PR',
@@ -899,13 +900,20 @@ window.DECK = {
         ['Local', 'Maringá, PR'],
         ['Ano', '2026'],
         ['Arquitetura', 'Ao Cubo Arquitetura'],
-        ['Aplicação', 'Brise pivotante'],
-        ['Perfil', 'a confirmar'],
+        ['Aplicação', 'Brise pivotante e revestimento'],
+        ['Perfil', '100×35 e 124×15,5'],
         ['Cor', 'a confirmar']
       ],
-      foto: 'img/maringa/parede.webp',
-      fotoAlt: 'Parede externa revestida em madeira ecológica',
-      /* perfis: [{ src, alt }, { src, alt }] — desenhos técnicos do perfil */
+      foto: 'img/maringa/patio.webp',
+      fotoAlt: 'Pátio da casa em Maringá: o brise pivotante 100 × 35 de um lado, o revestimento Shield do outro',
+      /* As duas peças da obra, lado a lado. O caminho da pasta do Drive não
+         diz nenhuma das duas — ele para em "material a confirmar" —, então
+         elas vieram do Matheus, por escrito. Quem for conferir depois:
+         não é dedução por foto. */
+      perfis: [
+        { svg: 'brise-100x35',  rotulo: '100 × 35',   alt: 'Perfil 100 × 35 do brise pivotante em perspectiva' },
+        { svg: 'shield-124x15', rotulo: '124 × 15,5', alt: 'Perfil Shield 124 × 15,5 do revestimento em perspectiva' }
+      ]
     },
 
     {
@@ -920,6 +928,77 @@ window.DECK = {
       drift: true
     },
 
+    /* ---------------------------------------------------------------------
+       O BRISE QUE PIVOTA, EM DOIS FILMES
+
+       Os dois saíram da mesma visita de 15/10/2026, gravados de pé no
+       celular. O de fora é o movimento inteiro, da parede fechada ao
+       ripado; o de dentro é o mesmo giro visto do pátio.
+
+       FICARAM DE FORA, e estão na pasta: `brise abrindo por fora 2` (o
+       fechamento, que é o de fora ao contrário) e `IMG_5436` (uma
+       panorâmica do pátio e da piscina, sem o brise se mexendo).
+       --------------------------------------------------------------------- */
+    {
+      layout: 'half',
+      label: 'Maringá — o brise abre, de fora',
+      notes: 'O filme tem 23 s e fica em laço. Ponto da fala: a fachada do slide anterior não é uma parede, é um brise fechado. Cada peça gira no próprio eixo e o mesmo plano vira ripado. Se perguntarem o acionamento, ainda está com a Engenharia.',
+      eyebrow: 'Residencial · Maringá',
+      title: 'A parede\nque gira',
+      text: 'Cada peça do 100 × 35 pivota no próprio eixo. Fechada, a fachada é um plano contínuo de madeira; aberta, ela vira ripado e deixa passar luz, ar e vista. É a mesma fachada, em duas posições.',
+      media: {
+        video: 'video/maringa-brise-abre.mp4',
+        poster: 'img/maringa/brise-abre-video.webp',
+        alt: 'Brise pivotante 100 × 35 girando e abrindo a fachada, visto da rua'
+      }
+    },
+
+    /* ---------------------------------------------------------------------
+       FECHADO E ABERTO, NO MESMO QUADRO
+
+       O par veio da câmera no tripé, do pátio: dois PNGs de 4000 × 2250 em
+       que só os brises mudam de posição. Conferi o registro por correlação
+       em duas regiões que não se mexem — a parede de vidro da direita e o
+       canto da piscina —, e o deslocamento é zero nas duas. É isso que faz
+       o corte seco funcionar: se as fotos tremessem um pixel, o tremor
+       roubaria a cena, porque num laço assim o olho vai no que se move.
+
+       Mesma receita do muxarabi de Curitiba. A diferença é que lá são
+       quatro posições de um painel correndo no trilho, e aqui são dois
+       estados de uma peça que gira: não há meio-termo para mostrar.
+
+       Os PNGs originais ficam em video/residencial maringá/, fora do Git.
+       --------------------------------------------------------------------- */
+    {
+      layout: 'slideshow',
+      label: 'Maringá — fechado e aberto',
+      notes: 'Deixar rodando e esperar duas voltas antes de falar — a audiência precisa de uma volta para perceber que é a mesma foto. Ponto: é o mesmo ponto de câmera nos dois quadros, e a única coisa que muda é o ângulo das peças. Fechado vira parede, aberto vira ripado, e nada mais na casa se mexe. Se perguntarem o acionamento, ainda está com a Engenharia.',
+      eyebrow: 'Residencial · Maringá',
+      title: 'Dois estados,\num só plano',
+      tempo: 1.5,
+      /* Corte seco: as duas são a mesma vista, e um cruzamento borraria o
+         brise girando, que é a única coisa que este slide tem a mostrar. */
+      fusao: 0,
+      fotos: [
+        { src: 'img/maringa/brise-fechado.webp', alt: 'Pátio da casa em Maringá com o brise pivotante fechado, formando uma parede contínua de madeira' },
+        { src: 'img/maringa/brise-aberto.webp',  alt: 'O mesmo pátio com o brise pivotante aberto, deixando ver a rua e o gramado através das peças' }
+      ]
+    },
+
+    {
+      layout: 'half',
+      label: 'Maringá — o brise abre, de dentro',
+      notes: 'Mesmo movimento, outro lado. Aqui o argumento muda: aberto o brise não some, ele emoldura. Quem decide quanto a casa abre é o morador, e não o projeto — é o que separa brise pivotante de brise fixo.',
+      eyebrow: 'Residencial · Maringá',
+      title: 'O mesmo giro,\nvisto de dentro',
+      text: 'Do pátio, o brise aberto não desaparece: ele vira moldura. A casa continua fechada para quem passa na rua e aberta para quem está dentro — e o quanto ela abre é escolha de quem mora, não do projeto.',
+      media: {
+        video: 'video/maringa-brise-dentro.mp4',
+        poster: 'img/maringa/brise-dentro-video.webp',
+        alt: 'Brise pivotante 100 × 35 visto do pátio interno, com as peças em ângulo'
+      }
+    },
+
     {
       layout: 'duo',
       label: 'Maringá — o outro lado',
@@ -930,6 +1009,20 @@ window.DECK = {
         { src: 'img/maringa/piscina.webp', alt: 'Área da piscina da casa em Maringá, com a parede em madeira', focal: '50% 50%' },
         { src: 'img/maringa/estar.webp', alt: 'Estar da casa em Maringá aberto para o pátio', focal: '50% 50%' }
       ]
+    },
+
+    {
+      layout: 'half',
+      label: 'Maringá — o revestimento',
+      notes: 'O segundo produto da obra, e o que explica por que a casa lê como peça única. Fora do brise é tudo Shield 124 × 15,5: fachada, paredes do pátio e forro, na mesma cor. O filme veio da câmera 360, reenquadrado — por isso a linha do teto curva um pouco.',
+      eyebrow: 'Residencial · Maringá',
+      title: 'O que não gira\né revestimento',
+      text: 'Fora do brise, a casa inteira é Shield 124 × 15,5 — a mesma peça na fachada, nas paredes do pátio e no forro. É por isso que o volume lê como uma coisa só: o que muda de um plano para o outro é a função, não o material.',
+      media: {
+        video: 'video/maringa-shield.mp4',
+        poster: 'img/maringa/shield-video.webp',
+        alt: 'Revestimento Shield 124 × 15,5 nas paredes e no forro do pátio'
+      }
     },
 
     {

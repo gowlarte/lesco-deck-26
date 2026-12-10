@@ -32,6 +32,12 @@ export/
 *.MOV
 *.mov
 
+# Quadros de origem em PNG, do mesmo material: o par fechado/aberto do brise
+# de Maringa sai da camera com 10 MB cada, e o deck usa os .webp de 2560 de
+# largura que vivem em decks/<deck>/img/. Os originais ficam ao lado dos
+# filmes, em video/<obra>/.
+decks/*/video/**/*.png
+
 # Copia de seguranca que o editor do portfolio grava antes de salvar.
 # E a versao anterior de projetos.js, para o caso de um salvamento errado —
 # o historico de verdade e o do Git.
