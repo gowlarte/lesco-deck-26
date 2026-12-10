@@ -1,0 +1,258 @@
+/* ===========================================================================
+   prancheta.css — o desenho das três pranchetas do template
+
+   Cada número solto aqui saiu de "template slides diagramação.pdf", lido
+   dos vetores da página e não medido a olho. O palco tem 1920 × 1080 e é
+   escalado inteiro (engine/stage.css), então tudo fala em pixels.
+
+   As medidas que valem para as três páginas:
+
+     margem esquerda   79,4      (a terceira abre em 66,4: o "U" de UMA COR
+                                  é alinhado opticamente, não pela caixa)
+     margem direita    70        (o símbolo termina em 1858, de 1920)
+     cabeço            79,4 / 77      Machina Ultrabold 21 px, #7F7F7F
+     título            72 px          Machina Regular, caixa alta, sem
+                                      tracking, entrelinha 1,2 — o passo
+                                      entre as linhas da prancheta é 86,4
+     corpo             35 px          Object Sans Thin, entrelinha 1,2143
+                                      (passo de 42,5 na prancheta)
+     tinta do título   #1E1E1E
+     tinta do corpo    #000000
+
+   O tracking é o ponto que mais destoa do resto da apresentação: o
+   MOTION.md §2 manda abrir 0,04 a 0,08em numa manchete de 48 a 80 px, e a
+   prancheta vem com zero. Aqui mandou a prancheta — é a diagramação que o
+   design entregou para estes slides, e abrir o tracking mudaria a largura
+   de cada linha, que é o que segura o encaixe com as fotos.
+   ======================================================================== */
+
+/* ---------------------------------------------------------------------
+   Base comum às três pranchetas
+   --------------------------------------------------------------------- */
+
+[data-prancheta] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+}
+
+/* O nome da obra já está no cabeço, no alto à esquerda. O eyebrow dizia a
+   mesma coisa a 26 px logo abaixo — era a repetição que a revisão pediu
+   para tirar. O dado continua no slide, em `eyebrow`; só não se desenha. */
+[data-prancheta] .eyebrow { display: none; }
+
+[data-prancheta] .title {
+  position: absolute;
+  margin: 0;
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #1e1e1e;
+}
+
+[data-prancheta] .sub,
+[data-prancheta] .lead {
+  position: absolute;
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-text);
+  font-weight: 200;
+  font-size: 35px;
+  line-height: 1.2143;
+  color: #000;
+}
+
+/* Foto é bloco, não moldura: sem canto arredondado e sem chão por baixo.
+   Onde a imagem não preenche o bloco — um filme em pé, um desenho — é o
+   cinza da página que aparece, e não uma tarja escura. */
+[data-prancheta] .frame {
+  position: absolute;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-prancheta] .frame video {
+  object-fit: cover;
+}
+
+/* O símbolo das quatro barras, no canto. 35 × 38 em 1823 / 47, como nas
+   três páginas do template. */
+.prancheta__simbolo {
+  position: absolute;
+  left: 1823px;
+  top: 47px;
+  width: 35px;
+  height: 38px;
+  color: #1e1e1e;
+  pointer-events: none;
+}
+
+.prancheta__simbolo path { fill: currentColor; }
+
+/* ---------------------------------------------------------------------
+   Prancheta 1 — título à esquerda, duas fotos em degrau
+   --------------------------------------------------------------------- */
+
+[data-prancheta="duo"] .l-duo__grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  gap: 0;
+  margin: 0;
+}
+
+[data-prancheta="duo"] .title { margin-bottom: 0; }
+[data-prancheta="duo"] .sub   { margin-bottom: 0; }
+
+[data-arranjo="a"] .title { left: 79.4px; top: 195.7px; }
+[data-arranjo="a"] .l-duo__grid > .frame:nth-child(1) { left: 1140px; top: 172px; width: 648px; height: 548px; }
+[data-arranjo="a"] .l-duo__grid > .frame:nth-child(2) { left: 408px;  top: 476px; width: 652px; height: 544px; }
+
+/* ---------------------------------------------------------------------
+   Prancheta 2 — espelhada, com o corpo de texto embaixo da primeira foto
+   --------------------------------------------------------------------- */
+
+[data-arranjo="b"] .title { left: 1041px; top: 195.7px; }
+[data-arranjo="b"] .sub   { left: 274px;  top: 739px; width: 500px; }
+[data-arranjo="b"] .l-duo__grid > .frame:nth-child(1) { left: 80px;  top: 172px; width: 692px; height: 484px; }
+[data-arranjo="b"] .l-duo__grid > .frame:nth-child(2) { left: 856px; top: 480px; width: 552px; height: 480px; }
+
+/* ---------------------------------------------------------------------
+   Três fotos — não há prancheta para este caso
+
+   A Leben traz três fotos no mesmo slide. O template não tem uma página
+   de três, então vale a regra dele e não um desenho inventado: blocos com
+   margem, em alturas diferentes, subindo da esquerda para a direita. O
+   título fica no alto, como na primeira prancheta.
+   --------------------------------------------------------------------- */
+
+[data-arranjo="tres"] .title { left: 79.4px; top: 195.7px; }
+[data-arranjo="tres"] .l-duo__grid > .frame:nth-child(1) { left: 79.4px; top: 500px; width: 540px; height: 500px; }
+[data-arranjo="tres"] .l-duo__grid > .frame:nth-child(2) { left: 672px;  top: 392px; width: 540px; height: 560px; }
+[data-arranjo="tres"] .l-duo__grid > .frame:nth-child(3) { left: 1264px; top: 200px; width: 586px; height: 700px; }
+
+/* ---------------------------------------------------------------------
+   Prancheta 3 — o mosaico
+
+   No template são cinco fotos em quatro colunas (164, 588, 1016 e 1436,
+   com 396 de largura e 32 de calha), cada uma com o seu topo e a sua
+   altura. Aqui são três, e as três primeiras colunas ficam com elas; a
+   quarta recebe o texto, que no template dividia a coluna 3 com a foto.
+   O título desce para o pé à esquerda, que é onde a prancheta o põe.
+   --------------------------------------------------------------------- */
+
+[data-prancheta="cards"] .l-cards__grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  gap: 0;
+  margin: 0;
+}
+
+[data-arranjo="c"] .title { left: 66.4px; top: 719.6px; }
+[data-arranjo="c"] .sub   { left: 1436px; top: 300px; width: 384px; }
+
+[data-prancheta="cards"] .card {
+  position: absolute;
+  padding: 0;
+  display: block;
+  overflow: visible;
+  background: transparent;
+}
+
+/* O véu do card existe para sustentar o rótulo escrito POR CIMA da foto.
+   Na prancheta o rótulo sai de cima da imagem e desce para o cinza, então
+   o véu perde a função e some junto. */
+[data-prancheta="cards"] .card::after { display: none; }
+
+[data-prancheta="cards"] .card__figure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 40px;
+}
+
+[data-prancheta="cards"] .card__label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0;
+  z-index: 2;
+  font-family: var(--font-text);
+  font-weight: 200;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7f7f7f;
+  white-space: nowrap;
+}
+
+[data-prancheta="cards"] .card__text { display: none; }
+
+[data-arranjo="c"] .l-cards__grid > .card:nth-child(1) { left: 164px;  top: 148px; width: 396px; height: 492px; }
+[data-arranjo="c"] .l-cards__grid > .card:nth-child(2) { left: 588px;  top: 256px; width: 396px; height: 460px; }
+[data-arranjo="c"] .l-cards__grid > .card:nth-child(3) { left: 1016px; top: 100px; width: 396px; height: 600px; }
+
+/* ---------------------------------------------------------------------
+   Meia página — texto de um lado, uma peça do outro
+   --------------------------------------------------------------------- */
+
+[data-prancheta="half"] { display: block; }
+[data-prancheta="half"] .l-half__text,
+[data-prancheta="half"] .l-half__media { position: static; display: contents; }
+
+[data-prancheta="half"] .title { left: 79.4px; top: 195.7px; }
+[data-prancheta="half"] .lead  { left: 79.4px; top: 470px; width: 620px; }
+
+[data-prancheta="half"] .destaques {
+  position: absolute;
+  left: 79.4px;
+  top: 812px;
+  width: 620px;
+  margin: 0;
+  padding-top: 34px;
+  gap: 14px 44px;
+}
+
+[data-prancheta="half"] .destaques__item { font-size: 44px; }
+
+/* Uma foto ocupa o bloco largo da direita, encostada na margem de 70. */
+[data-arranjo="foto"] .l-half__media > .frame {
+  left: 1070px;
+  top: 160px;
+  width: 780px;
+  height: 760px;
+}
+
+/* O filme do processo foi gravado em pé, 9 : 16. O bloco tem a mesma
+   proporção — 473 × 840 — para o filme preencher sem tarja e sem corte.
+   É o contrário do que o motor faz no `half` comum, onde o filme entra
+   contido num painel escuro; aqui não há painel, há o cinza da página. */
+[data-arranjo="filme"] .l-half__media > .frame {
+  left: 1377px;
+  top: 120px;
+  width: 473px;
+  height: 840px;
+}
+
+/* ---------------------------------------------------------------------
+   A prancha técnica — desenho de um lado, texto do outro
+   --------------------------------------------------------------------- */
+
+[data-prancheta="detail"] { display: block; }
+[data-prancheta="detail"] .l-detail__text { position: static; display: contents; }
+
+[data-prancheta="detail"] > .frame {
+  left: 79.4px;
+  top: 150px;
+  width: 800px;
+  height: 820px;
+  background: var(--paper-soft);
+}
+
+[data-arranjo="prancha"] .title { left: 1000px; top: 195.7px; }
+[data-arranjo="prancha"] .lead  { left: 1000px; top: 470px; width: 720px; }

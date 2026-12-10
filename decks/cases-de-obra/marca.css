@@ -206,7 +206,7 @@
    linhas · o portfólio
    ===================================================================== */
 
-.l-linhas { background: #edf2ed; color: #4b534b; }
+.l-linhas { background: #efefef; color: #4b534b; }   /* chão cinza; ver identidade.css */
 
 .linhas__cabeca { left: 92px; top: 92px; }
 .linhas__eyebrow { color: #76726c; }
@@ -274,7 +274,7 @@
    inteligencia · do projeto à obra
    ===================================================================== */
 
-.l-intel { background: #edf2ed; color: #4b534b; }
+.l-intel { background: #efefef; color: #4b534b; }   /* chão cinza; ver identidade.css */
 
 .intel__cabeca { left: 92px; top: 92px; width: 820px; }
 .intel__eyebrow { color: #76726c; }

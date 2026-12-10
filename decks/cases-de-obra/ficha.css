@@ -6,7 +6,7 @@
    --------------------------------------------------------------------------- */
 
 .l-ficha {
-  --ficha-chao: #edf2ed;
+  --ficha-chao: #efefef;   /* era o sage #EDF2ED; ver identidade.css */
   --ficha-tinta: #4b534b;
 
   position: absolute;

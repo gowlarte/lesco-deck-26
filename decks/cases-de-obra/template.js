@@ -112,6 +112,12 @@
     return svg;
   }
 
+  /* O símbolo serve a mais de um arquivo: as aberturas o põem no canto e
+     prancheta.js o repete no alto das páginas de conteúdo, como as três
+     pranchetas do template fazem. Exposto aqui para não haver uma segunda
+     cópia dos quatro caminhos vetoriais rodando por aí. */
+  global.SIMBOLO_LESCO = simbolo;
+
   /* ---------------------------------------------------------------------
      Capa
      --------------------------------------------------------------------- */

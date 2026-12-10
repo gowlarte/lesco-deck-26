@@ -76,9 +76,13 @@
       if (s.fechamento) { capitulo = null; return; }
 
       if (s.layout === 'abertura') {
+        /* Só o nome da obra, como nas três pranchetas do template
+           ("DECATHLON", "BIOTIQUE"). O "02 · " que vinha antes era
+           invenção daqui: o número já está em corpo grande na abertura
+           do capítulo e na ficha, e no cabeço ele só fazia a linha
+           competir com o título do slide. */
         capitulo = {
-          esquerda: (s.num != null ? ('0' + s.num).slice(-2) + ' · ' : '') +
-                    nomeDoCapitulo(s).toUpperCase(),
+          esquerda: nomeDoCapitulo(s).toUpperCase(),
           direita: String(s.ficha || s.local || '').toUpperCase()
         };
         return;                       /* a própria abertura fica limpa */

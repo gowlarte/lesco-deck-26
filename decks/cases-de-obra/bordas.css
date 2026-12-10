@@ -8,11 +8,15 @@
    para ser lido de longe e pequeno demais para competir com o título.
    ===================================================================== */
 
+/* As pranchetas de diagramação do template põem o nome da obra em
+   79,4 / 77, em Neue Machina Ultrabold 21 px na cor #7F7F7F. Era Object
+   Sans 200 a 18 px com 0,3em de tracking, em 120 / 52 — invenção daqui,
+   da semana passada. Onde o design entregou uma medida, vale a dele. */
 .bordas {
   position: absolute;
-  top: 52px;
-  left: var(--pad-x);
-  right: var(--pad-x);
+  top: 78px;
+  left: 79.4px;
+  right: 70px;
   z-index: 3;
   display: flex;
   justify-content: space-between;
@@ -21,19 +25,34 @@
 }
 
 .bordas__marca {
-  font-family: var(--font-text);
-  font-weight: 200;
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
   line-height: 1;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #7f7f7f;
   white-space: nowrap;
+}
+
+/* A prancheta traz o nome em Ultrabold. O tema carrega Neue Machina até
+   Regular 400 e nada mais pesado (ver theme/fonts.css), então o peso vem
+   do próprio desenho do traço: a largura da linha da prancheta —
+   "DECATHLON" em 131 px — é o que este `-webkit-text-stroke` devolve,
+   sem trocar de arquivo de fonte. */
+.bordas__marca {
+  -webkit-text-stroke: 0.6px currentColor;
 }
 
 /* O tracking joga a última letra para fora da caixa; à direita isso
    desalinha a marca da margem. O recuo de uma medida devolve a borda. */
-.bordas__marca--dir { margin-right: -0.3em; }
+.bordas__marca--dir { margin-right: -0.02em; }
+
+/* Nas páginas diagramadas pelo template o canto de cima à direita é do
+   símbolo das quatro barras, como nas três pranchetas. A ficha do
+   produto, que ocupava esse lugar, sai dali — ela continua dita na
+   abertura do capítulo e na ficha técnica, nas duas em corpo de leitura. */
+[data-prancheta] .bordas__marca--dir { display: none; }
 
 [data-tone="ink"] .bordas__marca { color: var(--on-dark-muted); }
 
