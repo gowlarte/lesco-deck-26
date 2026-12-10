@@ -98,26 +98,31 @@
      obra inteira para sustentar 18 px de micro-texto.
 
      Cinco paradas em vez de duas porque um degradê de dois pontos deixa
-     uma banda visível na metade do caminho — o olho acha a emenda. ---- */
+     uma banda visível na metade do caminho — o olho acha a emenda.
+
+     A tinta não é o #303030 do texto: véu não é letra, é sombra, e sombra
+     que nasce cinza-médio fica leitosa sobre foto. Escurecida a tinta, a
+     mesma curva pesa mais sem subir mais alto. ------------------------ */
   --veu-pe: linear-gradient(to top,
-    rgba(48, 48, 48, 0.82)  0%,
-    rgba(48, 48, 48, 0.62) 14%,
-    rgba(48, 48, 48, 0.30) 28%,
-    rgba(48, 48, 48, 0.08) 39%,
-    rgba(48, 48, 48, 0)    46%);
+    rgba(22, 22, 22, 0.86)  0%,
+    rgba(22, 22, 22, 0.66) 14%,
+    rgba(22, 22, 22, 0.32) 28%,
+    rgba(22, 22, 22, 0.09) 39%,
+    rgba(22, 22, 22, 0)    46%);
 
   /* A abertura guarda o campo sage da prancheta, que não é escurecer: é
      puxar a foto para dentro da paleta. Mesma curva, outra tinta, e em
-     multiply — onde o degradê é transparente, a foto fica intacta. */
+     multiply — onde o degradê é transparente, a foto fica intacta.
+
      O pé é um pouco mais fechado que o do véu neutro porque a abertura
      põe três linhas lá embaixo — nome, cidade e a pastilha do produto —
      e duas delas estavam em 2,9 : 1 sobre piso de concreto claro. */
   --veu-pe-marca: linear-gradient(to top,
-    rgba(75, 83, 75, 1)     0%,
-    rgba(75, 83, 75, 0.86) 14%,
-    rgba(75, 83, 75, 0.50) 28%,
-    rgba(75, 83, 75, 0.14) 39%,
-    rgba(75, 83, 75, 0)    46%);
+    rgba(38, 43, 38, 1)     0%,
+    rgba(38, 43, 38, 0.88) 14%,
+    rgba(38, 43, 38, 0.52) 28%,
+    rgba(38, 43, 38, 0.15) 39%,
+    rgba(38, 43, 38, 0)    46%);
 
   /* ---- Tipografia, conforme MOTION.md §2 -------------------------------
      Tracking é dispositivo de declaração, não padrão: quanto maior e mais
