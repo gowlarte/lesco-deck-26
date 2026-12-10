@@ -80,12 +80,6 @@
 
    Esperando arquivo de quem pediu:
 
-     · Foto nova da Decathlon, para o slide que fecha o capítulo. A
-       revisão de 10/12/2026 anotou "ALTERAR FOTO, OU ANGULO TA IGUAL":
-       `fachada.webp` (abertura) e `entregue.webp` (fecho) são a mesma
-       vista, do mesmo ponto. O Matheus mandou a foto frontal no chat,
-       mas ela não está em disco nem no Drive — quando chegar, entra em
-       img/decathlon/ e substitui `entregue.webp` no slide "pronta"
      · Vídeo e fotos a mais no capítulo da Decathlon, com a Casa Valéria
        como referência
      · Vídeo no capítulo de Curitiba (o muxarabi)
@@ -353,13 +347,16 @@ window.DECK = {
       layout: 'photo',
       label: 'Decathlon — pronta',
       notes: 'Fecha a primeira obra com a loja funcionando, no dia da inauguração: quadra ocupada, bandeiras, gente dentro. Ponte para a próxima: na Decathlon a fachada é plana e o desafio era repetição; na Leben a fachada é curva e o desafio é outro.',
-      /* Foto trocada na revisão de 8 de dezembro. A anterior tinha 854 px
-         de largura e amassava na projeção; esta tem 1440 e é 4:3, então o
-         slide 16:9 corta altura — o `focal` sobe um pouco para ficar com a
-         loja e a quadra, e ceder o céu. */
-      src: 'img/decathlon/entregue.webp',
-      alt: 'Loja Decathlon Tietê em operação, vista do alto, com a quadra ocupada e a marginal em primeiro plano',
-      focal: '50% 55%',
+      /* Foto trocada na revisão de 10 de dezembro. A anterior era a MESMA
+         vista de drone da abertura do capítulo — `fachada.webp` e
+         `entregue.webp` saíram do mesmo ponto, e era isso que a revisão
+         marcou com "ângulo tá igual". Esta é frontal, da calçada de
+         frente: a fachada inteira de uma vez, sem perspectiva de drone.
+         Tem 1774 × 887 (2:1) e o slide é 16:9, então o `cover` corta
+         largura, 120 px de cada lado — a loja e a quadra ficam inteiras. */
+      src: 'img/decathlon/frontal.webp',
+      alt: 'Fachada frontal da loja Decathlon Tietê no dia da inauguração, com o volume em brise de madeira sobre a faixa de vidro e a quadra ao lado',
+      focal: '50% 50%',
       eyebrow: 'Entregue',
       title: 'Decathlon'
     },
