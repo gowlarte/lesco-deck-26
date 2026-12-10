@@ -1222,8 +1222,13 @@ conteúdo declara `tintaDeTopo: 'escura'` — hoje em 12 slides.
 
 Sobre o céu da marginal, o cabeço claro dava 2,0 : 1, que some; a grafite dá
 6,3 : 1. Na fachada da Leben, na sombra, é o inverso: 17 : 1 contra 1,3 : 1.
-O número do capítulo só desce um degrau na rampa da terracota, que é o acento
-da abertura (`MOTION.md` §6.4, uma por quadro), em vez de virar neutro.
+O número do capítulo continua na família da terracota, que é o acento da
+abertura (`MOTION.md` §6.4, uma por quadro), em vez de virar neutro — mas o
+`--terra-escuro` da rampa não bastou: sobre parede bege e céu claro ele lê
+como barro. Desce até um breu que ainda é marrom (`--terra-breu`, só do
+`bordas.css`): de perto a tinta é quente, de longe é quase preta. Nas quatro
+aberturas de alto claro, 7,7 / 8,3 / 4,5 / 8,7 : 1. A Leben, que tem o alto
+na sombra, fica com a terracota de sempre.
 
 Resultado: de oito marcas abaixo de 2,5 : 1 para duas em 2,8 e 2,9, as duas
 em texto grande.
