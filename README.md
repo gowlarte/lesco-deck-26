@@ -1213,29 +1213,16 @@ O `photo` vem do motor. O véu dele é trocado **nesta folha**, não lá:
 `identidade.css` carrega depois de `engine/layouts.css`, e o motor serve os
 outros decks.
 
-**A tinta do alto foi medida, não escolhida.** Sem véu lá em cima, a cor da
-letra é o único contraste que resta — e nenhuma cor única serve, porque em
-quatro das cinco aberturas o alto da foto é céu claro e numa é fachada na
-sombra. Então foi medida a luminância da foto exatamente atrás de cada marca
-e comparada com a de cada degrau da paleta. Onde o fundo passa de claro, o
-conteúdo declara `tintaDeTopo: 'escura'` — hoje em 12 slides.
+**A cor da letra do alto não muda com a foto.** Chegou a mudar: cheguei a
+medir a luminância da foto atrás de cada marca e a escolher tinta clara ou
+escura slide a slide. Está desfeito, por decisão do Matheus, e a razão vale
+mais que a medida — o que mora no alto é cabeço e número de capítulo, e é
+número de página, não informação. O slide já diz a obra em corpo grande no
+pé. O cabeço fica claro e translúcido sempre, e sobre céu aberto ele é fraco
+mesmo: 1,5 a 2,3 : 1 em seis slides. É de propósito.
 
-Sobre o céu da marginal, o cabeço claro dava 2,0 : 1, que some; a grafite dá
-6,3 : 1. Na fachada da Leben, na sombra, é o inverso: 17 : 1 contra 1,3 : 1.
-O número do capítulo continua na família da terracota, que é o acento da
-abertura (`MOTION.md` §6.4, uma por quadro), em vez de virar neutro — mas o
-`--terra-escuro` da rampa não bastou: sobre parede bege e céu claro ele lê
-como barro. Desce até um breu que ainda é marrom (`--terra-breu`, só do
-`bordas.css`): de perto a tinta é quente, de longe é quase preta. Nas quatro
-aberturas de alto claro, 7,7 / 8,3 / 4,5 / 8,7 : 1. A Leben, que tem o alto
-na sombra, fica com a terracota de sempre.
-
-Resultado: de oito marcas abaixo de 2,5 : 1 para duas em 2,8 e 2,9, as duas
-em texto grande.
-
-**Trocou uma foto?** A medida envelhece junto. O `tintaDeTopo` daquele slide
-precisa ser conferido — é um campo por slide, no `deck.js`, e o padrão
-(ausente) é tinta clara.
+O número do capítulo fica na terracota de sempre, que é o acento da abertura
+(`MOTION.md` §6.4, uma por quadro).
 
 ### O campo que segue o cursor
 
