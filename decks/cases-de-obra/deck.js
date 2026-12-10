@@ -737,6 +737,24 @@ window.DECK = {
       ],
       foto: 'img/curitiba/muxarabi.webp',
       fotoAlt: 'Muxarabi 30×60 em madeira ecológica, visto de perto',
+
+      /* Os dois desenhos saíram do mesmo executivo da porta frontal
+         (VALÉRIA - ALPHAVILLE - PORTA FRENTE, 10/10/2025), recortado por
+         tools/desenho-valeria.py: a elevação vai na banda verde, como a
+         fachada da Decathlon, e a planta ocupa o quadro do sistema.
+
+         A planta é o desenho que explica o muxarabi: vista de cima, dá
+         para ver a profundidade de cada peça da trama e o ângulo das duas
+         folhas de vidro entre os dois painéis. */
+      sistema: 'img/curitiba/ficha/sistema.svg',
+      sistemaAlt: 'Planta da porta frontal: a profundidade dos painéis de muxarabi e o ângulo das folhas de vidro, vistos de cima',
+      fachada: 'img/curitiba/ficha/fachada.svg',
+      fachadaAlt: 'Elevação da porta frontal: dois painéis de muxarabi 30×60 ladeando duas folhas de vidro, 4790 × 3116 mm',
+      /* A elevação é quase quadrada (1,54 : 1), e não a fita de 5,45 : 1
+         que a banda recebe na Decathlon. Sem este aviso ela entraria
+         deitada na caixa comprida e sairia do tamanho de um selo. */
+      fachadaBloco: true,
+
       /* Um desenho só: a obra tem um perfil e nada mais. O quadro abre na
          largura inteira em vez de deixar metade vazio — mesma regra da
          Leben. O arquivo veio da pasta `wireframe/` do deck. */

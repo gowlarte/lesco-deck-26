@@ -219,8 +219,19 @@
       /* O filete terracota que sai do pé dos perfis e encontra a fachada. */
       caixa.appendChild(h('div', { class: 'ficha__filete', 'aria-hidden': 'true' }));
 
+      /* A banda recebe a elevação da obra. A caixa da prancheta é uma
+         fita de 5,45 : 1, do tamanho de uma fachada de loja; onde a
+         elevação é um bloco — uma porta, um portão — `fachadaBloco`
+         troca a caixa por uma mais alta, encostada na mesma margem
+         direita. Sem isso o desenho entra contido na fita e encolhe
+         até a altura dela. */
       if (d.fachada) {
-        caixa.appendChild(h('img', { class: 'ficha__fachada', src: d.fachada, alt: d.fachadaAlt || '', anim: true }));
+        caixa.appendChild(h('img', {
+          class: 'ficha__fachada' + (d.fachadaBloco ? ' ficha__fachada--bloco' : ''),
+          src: d.fachada,
+          alt: d.fachadaAlt || '',
+          anim: true
+        }));
       }
 
       var linhaMapa = ligacao(d.uf);

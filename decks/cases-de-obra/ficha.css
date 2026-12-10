@@ -228,3 +228,17 @@
   width: 756.5px;
   height: 138.73px;
 }
+
+/* Elevação em bloco, e não em fita. A banda tem 225 px de altura útil no
+   trecho reto (de x 1208,8 para a direita, o topo dela é 854,5), e é essa
+   altura que manda: um desenho de 1,54 : 1 cresce até 190 px de alto e
+   para ali. Fica encostado na mesma margem direita da fita — 1849,95 — e
+   com o mesmo pé, para os dois desenhos assentarem na mesma linha. */
+.ficha__fachada--bloco {
+  left: auto;
+  right: 70.05px;               /* 1920 − 1849,95 */
+  top: auto;
+  bottom: 36px;
+  width: 287px;                 /* 186 × 1,5414, a proporção do desenho */
+  height: 186px;                /* topo em 858: 3,5 px abaixo da banda */
+}
