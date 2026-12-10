@@ -777,6 +777,67 @@ window.DECK = {
       drift: true
     },
 
+    /* ===================================================================
+       O EXECUTIVO DA PORTA
+
+       Dois slides de desenho no meio do capítulo, entre a foto da porta e
+       o movimento dela. A ordem é: vê a porta, vê como ela é feita, vê ela
+       andar.
+
+       Os quatro desenhos saem da prancha PE17-9 R-17, da Arquitetare, de
+       novembro de 2024 — a mesma obra do executivo que já dá a elevação e
+       a planta da ficha, mas outra prancha, mais detalhada. Recorte em
+       tools/prancha-pe17.py.
+
+       O que ficou de fora do recorte, e por quê, está escrito no cabeçalho
+       do script: o carimbo, com o nome dos proprietários da casa, o
+       endereço do lote e os registros dos profissionais, não entra numa
+       live. As chamadas de texto do CAD também não: em 6 pt reduzidas ao
+       quadro do slide ninguém leria, e o que elas dizem está aqui no
+       texto, em corpo de leitura.
+       =================================================================== */
+    {
+      layout: 'detail',
+      label: 'Curitiba — o executivo da porta',
+      notes: 'A prancha que a obra recebe. O ponto: a porta inteira é um desenho antes de ser uma peça — os quatro painéis, quem gira e quem é fixo, e a cota de cada um. Se perguntarem o puxador, é um Zen Minimalist niquelado, especificado pela arquitetura; não é Lesco e não está no desenho de propósito.',
+      eyebrow: 'Curitiba · projeto executivo',
+      title: 'Quatro painéis,\ndois que giram',
+      text: 'O vão tem 480 × 315 cm. Nas pontas, dois painéis fixos de 110; no meio, duas folhas de giro de 120 cada. A planta mostra o que a elevação não diz: por dentro o muxarabi encontra painel de ACM na cor da esquadria e vidro incolor.',
+      media: [
+        {
+          src: 'img/curitiba/executivo/elevacao.svg',
+          draw: true,
+          alt: 'Elevação externa da porta principal: dois painéis fixos de muxarabi ladeando duas folhas de giro, cotadas 110, 120, 120 e 110 num vão de 480'
+        },
+        {
+          src: 'img/curitiba/executivo/planta.svg',
+          draw: true,
+          alt: 'Planta da porta principal: a espessura dos painéis e o arco das duas folhas de giro, vistos de cima'
+        }
+      ]
+    },
+
+    {
+      layout: 'detail',
+      label: 'Curitiba — o corte da trama',
+      notes: 'O desenho em 1:5, que é onde o muxarabi deixa de ser desenho e vira peça. O número para falar: 3,5 de peça, 3 de vão, 3,5 de peça — é esse ritmo que faz a trama filtrar sem fechar. O segundo corte mostra o encontro das três coisas: trama, ACM e vidro.',
+      eyebrow: 'Curitiba · detalhe 1:5',
+      title: '3,5 de peça,\n3 de vão',
+      text: 'A trama não é um padrão desenhado na superfície: é peça e vazio, alternados, com a espessura cotada. O corte do batente mostra os três materiais se encontrando — o muxarabi vazado por fora, o painel de ACM no miolo e o vidro.',
+      media: [
+        {
+          src: 'img/curitiba/executivo/trama.svg',
+          draw: true,
+          alt: 'Detalhe 1:5 da trama do muxarabi, cotado 3,5 de peça, 3 de vão e 3,5 de peça'
+        },
+        {
+          src: 'img/curitiba/executivo/batente.svg',
+          draw: true,
+          alt: 'Detalhe 1:5 do batente: o muxarabi vazado, o painel de ACM e o vidro se encontrando'
+        }
+      ]
+    },
+
     /* ---------------------------------------------------------------------
        O MUXARABI ANDANDO
 
@@ -1098,14 +1159,22 @@ window.DECK = {
     {
       layout: 'half',
       label: 'Chamada — visita 360',
-      notes: 'Chamada da live, depois da conclusão e antes do encerramento. O link do portfólio vai na descrição — conferir antes de entrar ao vivo que as três obras de hoje estão publicadas. Quem assiste pode abrir no celular enquanto a live ainda está rolando.',
+      notes: 'Chamada da live, depois da conclusão e antes do encerramento. O link do portfólio vai na descrição — conferir antes de entrar ao vivo que as obras de hoje estão publicadas. A caixa da direita é uma visita de verdade: arrastar nela ao vivo é a demonstração do que se está pedindo para a sala fazer depois. E é o Artesano, obra que NÃO apareceu na live — serve para dizer que o portfólio tem mais do que isto aqui.',
       eyebrow: 'Para ver depois',
       title: 'Entre nas obras\npelo site',
       text: 'As visitas 360 que você viu hoje estão publicadas no portfólio, junto com outras obras. Dá para andar por elas pelo celular, girar e aproximar — são fotografias da obra entregue, não render.',
       destaques: ['lesco.com.br/portfolio', 'Link na descrição'],
+      /* A única caixa de mídia da apresentação que é uma visita 360 sem ser
+         um slide 360. A foto plana fica por baixo: é ela que aparece
+         enquanto a panorâmica de 4096 px carrega, e é ela, sozinha, que vai
+         para o PDF. Quem monta o canvas por cima é a prancheta — ver
+         `montarEm` em panorama.js. */
       media: {
-        src: 'img/curitiba/corredor.webp',
-        alt: 'Corredor envidraçado da casa em Curitiba, com deck em madeira ecológica',
+        src: 'img/artesano/pano-fachada-poster.webp',
+        pano: 'img/artesano/pano-fachada.webp',
+        panoLargura: 1560,
+        panoAltura: 1520,
+        alt: 'Visita 360 da entrada do Artesano, em Londrina: o letreiro na parede e o brise ao lado',
         focal: '50% 50%'
       }
     },

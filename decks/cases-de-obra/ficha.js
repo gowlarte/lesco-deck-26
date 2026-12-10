@@ -215,8 +215,17 @@
         return caixa;
       }
 
-      /* Os desenhos: o sistema, à esquerda, e os dois perfis. */
-      caixa.appendChild(quadro('ficha__sistema', d.sistema ? { src: d.sistema, alt: d.sistemaAlt } : null, 'Desenho do sistema'));
+      /* Os desenhos: o sistema, à esquerda, e os dois perfis.
+
+         Quadro vazio não entra. A prancheta do designer deixava o nome do
+         desenho que falta como lembrete do que pedir antes da live, e isso
+         valia enquanto faltava muita coisa; agora falta só o sistema da
+         Leben, e um retângulo vazio do tamanho de um quarto da página lê
+         como erro de montagem, não como pendência. A lista de pendências
+         no cabeçalho do deck.js continua cobrando. */
+      if (d.sistema) {
+        caixa.appendChild(quadro('ficha__sistema', { src: d.sistema, alt: d.sistemaAlt }, 'Desenho do sistema'));
+      }
 
       /* São dois quadros na prancheta, porque a Decathlon tem dois perfis
          na mesma fachada. Obra de um perfil só — a Leben — fica com um

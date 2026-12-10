@@ -263,5 +263,33 @@
   background: var(--paper-soft);
 }
 
+/* Duas pranchas no mesmo slide: o motor as empilha num invólucro, e é ele
+   que ocupa a caixa de 800 × 820, não os quadros soltos. Sem esta regra o
+   invólucro fica sem posição nenhuma e desaba numa linha de 24 px.
+
+   As alturas não são iguais: a elevação da porta é quase quadrada e a
+   planta é uma fita de 5 : 1. Dividir ao meio daria à fita uma caixa três
+   vezes mais alta do que ela precisa, e deixaria a elevação apertada. */
+[data-prancheta="detail"] > .l-detail__pranchas {
+  position: absolute;
+  left: 79.4px;
+  top: 150px;
+  width: 800px;
+  height: 820px;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Sem o painel claro que a prancha sozinha tem. Com duas, as proporções
+   não batem — a elevação é quase quadrada, a planta é uma fita de 5 : 1 —
+   e cada desenho, contido na metade que lhe cabe, deixa sobra em volta. Um
+   painel atrás dessa sobra vira um retângulo vazio na página. Sem painel,
+   os dois desenhos pousam no papel e a sobra some. */
+[data-prancheta="detail"] > .l-detail__pranchas > .frame {
+  position: relative;
+  background: none;
+}
+
 [data-arranjo="prancha"] .title { left: 1000px; top: 195.7px; }
 [data-arranjo="prancha"] .lead  { left: 1000px; top: 470px; width: 720px; }

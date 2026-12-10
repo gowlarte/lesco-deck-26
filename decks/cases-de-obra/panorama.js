@@ -460,4 +460,51 @@
     }
   };
 
+  /* ---------------------------------------------------------------------
+     A visita fora do slide de visita
+
+     O layout `half` do template tem uma caixa de mídia, e às vezes o que
+     cabe ali não é uma foto: é uma visita. Em vez de uma segunda projeção,
+     o motor daqui fica exposto e quem monta é a prancheta, dentro da caixa
+     que o motor já desenhou. Nada disso mexe em engine/.
+     --------------------------------------------------------------------- */
+  global.Pano360 = {
+    FOV_PADRAO: FOV_PADRAO,
+    exportando: exportando,
+
+    /* `caixa` é o quadro já montado pelo layout. A foto plana que estiver
+       dentro dele continua ali, por baixo: é ela que aparece enquanto a
+       panorâmica carrega e é ela, sozinha, que vai para o PDF. */
+    montarEm: function (caixa, dados) {
+      if (exportando()) return null;
+
+      var larg = Math.round(dados.largura || 1560);
+      var alt = Math.round(dados.altura || 1520);
+
+      var canvas = h('canvas', {
+        class: 'pano__tela',
+        width: larg,
+        height: alt,
+        'aria-label': dados.alt || 'Visita 360'
+      });
+      caixa.appendChild(canvas);
+
+      var foto = h('img', { class: 'pano__fonte', src: dados.pano, alt: '' });
+      caixa.appendChild(foto);
+
+      caixa.appendChild(h('div', { class: 'pano__dica pano__dica--miudo', anim: true }, [
+        h('span', { class: 'pano__dica-icone', 'aria-hidden': 'true' }),
+        h('span', { text: dados.dica || 'arraste para girar' })
+      ]));
+
+      var vivo = montar(canvas, foto, {
+        yaw: typeof dados.yaw === 'number' ? dados.yaw : 0,
+        fov: typeof dados.fov === 'number' ? dados.fov : FOV_PADRAO
+      });
+
+      global.requestAnimationFrame(function () { seguirSlide(canvas, vivo); });
+      return vivo;
+    }
+  };
+
 })(window);

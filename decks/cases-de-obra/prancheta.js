@@ -98,6 +98,25 @@
       var marca = simbolo();
       if (marca) el.appendChild(marca);
 
+      /* Uma visita 360 na caixa de mídia. O motor já desenhou o quadro com
+         a foto plana dentro; aqui o canvas entra por cima dela. Na
+         exportação em PDF `montarEm` não faz nada e fica a foto plana, que
+         é o que o papel aguenta. */
+      if (dados.media && dados.media.pano && global.Pano360) {
+        var quadro = el.querySelector('.frame');
+        if (quadro) {
+          global.Pano360.montarEm(quadro, {
+            pano: dados.media.pano,
+            alt: dados.media.alt,
+            yaw: dados.media.yaw,
+            fov: dados.media.fov,
+            dica: dados.media.dica,
+            largura: dados.media.panoLargura,
+            altura: dados.media.panoAltura
+          });
+        }
+      }
+
       return el;
     };
     layout.__prancheta = true;

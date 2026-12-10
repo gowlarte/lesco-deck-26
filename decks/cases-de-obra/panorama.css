@@ -79,6 +79,19 @@
 
 /* Um disco que respira, no lugar de um ícone desenhado: diz "isto se
    mexe" sem acrescentar um arquivo ao projeto. */
+/* Dentro do quadro de um `half` a pílula não pode usar a margem do palco:
+   ela ficaria fora da caixa. Encosta no canto do próprio quadro, e encolhe,
+   porque o quadro tem menos da metade da largura do palco. */
+.pano__dica--miudo {
+  top: 20px;
+  right: 20px;
+  padding: 9px 16px;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.pano__dica--miudo .pano__dica-icone { width: 10px; height: 10px; }
+
 .pano__dica-icone {
   width: 14px;
   height: 14px;
