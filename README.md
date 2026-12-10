@@ -1600,6 +1600,86 @@ reta. As fotos planas de Maringá são recortes retificados das panorâmicas da
 vistoria, pelo mesmo `v360` acima. Não é truque de edição: é a mesma foto, sem
 a curvatura da esfera.
 
+### A diagramação do template (`prancheta.js` / `prancheta.css`)
+
+O design entregou três pranchetas em `template slides diagramação.pdf`, no
+palco de 1920 × 1080. Elas **não são um layout novo**: são o jeito de
+diagramar os slides que a apresentação já tem. Duas são, ao pé da letra, os
+dois `duo` da Decathlon; a terceira é o `cards` do Biotique.
+
+Quatro regras saem delas:
+
+| o quê | medida |
+|---|---|
+| chão | `#EFEFEF` — vale para **toda** página clara |
+| cabeço | nome da obra em 79,4 / 77, Machina 21 px, `#7F7F7F` |
+| símbolo | quatro barras em 1823 / 47, 35 × 38 |
+| título | Machina Regular 72 px, caixa alta, **sem tracking**, entrelinha 1,2 |
+| corpo | Object Sans Thin 35 px, entrelinha 1,2143 |
+| foto | bloco com margem, nunca sangrada, em alturas diferentes |
+
+Não há eyebrow na prancheta: o nome da obra aparece uma vez só, no cabeço. Era
+o eyebrow que repetia o nome em corpo grande logo abaixo.
+
+`prancheta.js` embrulha o `render` de **duo, cards, half e detail** — como o
+`bordas.js` faz — e marca o nó com `data-prancheta` e `data-arranjo`. Quem
+desenha é `prancheta.css`. O motor não é tocado.
+
+Os arranjos:
+
+| `data-arranjo` | quando | de onde |
+|---|---|---|
+| `a` | `duo` com duas fotos | prancheta 1 |
+| `b` | `duo` com `sub` | prancheta 2 |
+| `tres` | `duo` com três fotos | não há prancheta; vale a regra dela |
+| `c` | `cards` | prancheta 3 |
+| `foto` / `filme` | `half`, conforme a mídia | derivado da prancheta 2 |
+| `prancha` | `detail` | derivado da prancheta 2 |
+
+**O que fica de fora, e por quê.** `photo`, `panorama`, `triptico` e
+`slideshow` não entram. São a outra família: a obra na tela inteira, com o
+texto por cima. O template não tem nenhuma página assim, e misturar as duas
+tiraria o contraste que faz a foto sangrada valer. A ficha, a capa, o sumário
+e as aberturas também ficam — são pranchetas do próprio designer.
+
+**Para mudar um bloco de lugar**, mexa no `prancheta.css`: cada arranjo é um
+punhado de `left` / `top` / `width` / `height` em pixels de palco. O conteúdo
+não muda de lugar, só o desenho.
+
+### Recortar um executivo do AutoCAD em desenho de ficha
+
+`tools/desenho-valeria.py` é a receita, feita para o executivo da porta
+frontal de Curitiba:
+
+```powershell
+python -I tools/desenho-valeria.py "C:\caminho\executivo.pdf" decks/cases-de-obra/img/curitiba/ficha
+```
+
+O que ele resolve, e que vale para o próximo:
+
+- **A página vem girada.** `page.rotation` é 270 e `get_drawings()` devolve
+  coordenadas da página **não** girada. O SVG do `get_svg_image()` já sai na
+  orientação de leitura — é nele que o corte é feito.
+- **Está tudo numa camada só.** Elevação, planta e carimbo dividem o mesmo
+  fluxo. Separar por faixa de papel é o único corte que o arquivo permite, e
+  dá certo porque entre elas há mais de 20 pt de folga.
+- **A caixa de um `path` não se mede parelhando números.** `H` e `V` levam UM
+  número, e o pareamento cego inventa pontos fora do desenho — foi assim que a
+  primeira versão perdeu metade do hachurado de um painel. O script percorre o
+  `d` comando a comando.
+- **Um número de cota é um `<use>` sem `x`/`y`.** Quem posiciona é a
+  translação da matriz. Sem ler isso, as cotas somem.
+- **A tinta vai assada no arquivo.** Os dois desenhos entram por `<img>`, e um
+  `<img>` é um documento à parte: `currentColor` ali não enxerga a cor da
+  ficha, resolve em preto.
+- **O traço é reescalado.** O CAD entrega 2; o quadro reduz o desenho, e sem
+  reescalar o traço junto a planta chega em meio pixel e some na projeção.
+
+Na ficha, a banda verde recebe a **elevação** e o quadro do sistema recebe a
+**planta**. A caixa da banda é uma fita de 5,45 : 1, do tamanho de uma fachada
+de loja; onde a elevação é um bloco — uma porta, um portão — `fachadaBloco: true`
+no slide troca a caixa por uma mais alta, encostada na mesma margem direita.
+
 ---
 
 ## Criar uma apresentação nova
