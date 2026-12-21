@@ -1,0 +1,279 @@
+/* ===========================================================================
+   A NOVA IDENTIDADE — cores, tipografia e o desenho de cada tela.
+
+   Os hex são os da página 7 do LESCO-ID-VISUAL-2027.pdf de 09/12/2026, lidos
+   do vetor. Regras de linguagem em MOTION-STATION/projetos/lesco/MOTION.md:
+   cor chapada, canto vivo nas fotos, Neue Machina até Regular, terracota
+   como acento. Vale só para este deck.
+   ======================================================================== */
+:root {
+  --verde-escuro: #4b534b;  --verde: #96a595;  --verde-claro: #c0c9bf;  --verde-palido: #d8e2d7;
+  --terra-escuro: #5d392a;  --terra: #ba7154;  --terra-claro: #d6aa98;  --terra-palido: #efbeaa;
+  --azul-escuro:  #2c516a;  --azul:  #728ea0;  --azul-claro:  #aabbc6;  --azul-palido:  #c0d3df;
+  --areia-escuro: #5d4f3e;  --areia: #ba9e7b;  --areia-claro: #d6c5b0;  --areia-palido: #efdcc5;
+  --luna: #d7d7d7;
+  --tinta: #303030;
+
+  --accent: var(--terra);  --accent-soft: var(--terra-claro);
+  --accent-deep: var(--terra-escuro);  --accent-wash: var(--terra-palido);
+  --on-dark-muted: #b9b4ac;
+}
+
+.ni { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-text); color: var(--tinta); }
+.ni h2, .ni h3, .ni p, .ni ul, .ni figure { margin: 0; padding: 0; }
+.ni ul { list-style: none; }
+
+.ni-cabeco {
+  position: absolute; left: 96px; top: 72px;
+  font-size: 26px; line-height: 1.2;
+}
+.ni-titulo {
+  position: absolute; left: 96px; top: 124px;
+  font-family: var(--font-display); font-weight: 200;
+  font-size: 72px; line-height: 1.12;
+}
+.ni-titulo--g { font-size: 104px; line-height: 1.06; }
+.ni h3 { font-family: var(--font-display); font-weight: 400; font-size: 36px; line-height: 1.2; }
+
+/* Foto abre a partir da borda de baixo, sem fade (MOTION.md §4). */
+.slide.is-current [data-anim="abre"] { animation-name: niAbre; animation-duration: 800ms; }
+@keyframes niAbre { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+.ni-foto { overflow: hidden; }
+.ni-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ni-linhas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ni-linhas path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* ---- O logo em partes ---------------------------------------------------- */
+.lg { display: block; overflow: visible; }
+/* O fio de contorno fecha a emenda entre as metades do O e do C, que no
+   arquivo do logo são peças separadas e deixam um risco em tamanho grande. */
+.lg path { fill: currentColor; stroke: currentColor; stroke-width: 0.35; }
+.lg-barra { transform-box: fill-box; }
+.lg-barra--dir { transform-origin: 100% 50%; }
+.lg-barra--esq { transform-origin: 0 50%; }
+.slide.is-current .lg-barra { animation: niEstende 700ms var(--ease-out) both; animation-delay: calc(300ms + var(--n) * 90ms); }
+.slide.is-current .lg-letra { animation: niSobe 600ms var(--ease-out) both; animation-delay: calc(760ms + var(--n) * 80ms); }
+.slide.is-current .lg-r { animation: niSobe 400ms var(--ease-out) both; animation-delay: 1300ms; }
+@keyframes niEstende { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes niSobe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* ---- Capa ------------------------------------------------------------------ */
+.ni-capa { background: var(--verde-escuro); }
+.ni-capa__grafismo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ni-capa__grafismo path { fill: var(--verde); }
+/* As colunas crescem pelo próprio eixo: as de cima descem, as de baixo sobem. */
+.ni-capa__modulo { transform-box: fill-box; }
+.ni-capa__modulo--cima { transform-origin: 50% 0; }
+.ni-capa__modulo--baixo { transform-origin: 50% 100%; }
+.slide.is-current .ni-capa__modulo { animation: niCresce 900ms var(--ease-out) both; animation-delay: calc(150ms + var(--n) * 110ms); }
+@keyframes niCresce { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.ni-capa .lg { position: absolute; left: 1234px; top: 274px; width: 488px; color: var(--terra); }
+.ni-capa__ano {
+  position: absolute; left: 1447px; top: 762px; margin: 0;
+  font-family: var(--font-display); font-weight: 300; font-size: 93px; line-height: 1; color: var(--terra);
+}
+.ni-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- Mudar é necessário ----------------------------------------------------- */
+.ni-mudar { background: #2f2f2f; color: #fff; }
+.ni-mudar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ni-mudar__texto { position: absolute; left: 96px; bottom: 92px; width: 800px; font-size: 34px; line-height: 1.45; color: var(--luna); }
+.ni-mudar__texto p + p { margin-top: 26px; }
+
+/* ---- Duas metades ------------------------------------------------------------- */
+.ni-metade { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; display: flex; flex-direction: column; }
+.ni-metade--2 { left: 50%; }
+.ni-metade img { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; }
+.ni-metade p { padding: 52px 96px 72px; font-family: var(--font-display); font-weight: 300; font-size: 72px; line-height: 1.1; }
+.ni-metade--1 p { background: var(--areia-escuro); color: var(--areia-palido); padding: 52px 96px 72px; }
+.ni-metade--2 p { background: var(--azul-claro); color: var(--tinta); padding: 52px 96px 72px; }
+
+/* ---- É / não é ------------------------------------------------------------------ */
+.ni-ser__lado { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--verde-escuro); color: var(--verde-palido); }
+.ni-ser__lado--2 { left: 50%; background: var(--luna); color: var(--tinta); }
+.ni-ser .ni-titulo { top: 92px; font-size: 92px; }
+.ni-ser ul { position: absolute; left: 96px; right: 96px; top: 296px; }
+.ni-ser li { font-size: 36px; line-height: 1.25; padding: 18px 0 17px; border-top: 1px solid rgba(216, 226, 215, 0.3); }
+.ni-ser__lado--2 li { border-color: rgba(48, 48, 48, 0.25); }
+
+/* ---- Para quem é ------------------------------------------------------------------ */
+.ni-publico { background: var(--verde-claro); }
+.ni-publico ul { position: absolute; left: 820px; right: 96px; top: 138px; }
+.ni-publico li { font-family: var(--font-display); font-weight: 300; font-size: 46px; line-height: 1.2; padding: 30px 0 28px; border-top: 1px solid rgba(48, 48, 48, 0.3); }
+
+/* ---- Conceito ------------------------------------------------------------------------ */
+.ni-ripas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---- Manifesto ------------------------------------------------------------------------- */
+.ni-manifesto { background: var(--tinta); color: var(--luna); }
+.ni-manifesto__frases { position: absolute; left: 96px; top: 190px; width: 1728px; }
+.ni-manifesto__frases p { font-family: var(--font-display); font-weight: 300; font-size: 88px; line-height: 1.14; color: var(--terra-palido); }
+.ni-manifesto__frases p + p { margin-top: 60px; }
+.ni-manifesto__frases span { color: #a9a9a9; }
+.ni-manifesto__texto { position: absolute; left: 96px; right: 96px; bottom: 88px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px; padding-top: 34px; border-top: 1px solid rgba(215, 215, 215, 0.3); font-size: 32px; line-height: 1.45; }
+
+/* ---- O logo ------------------------------------------------------------------------------ */
+.ni-logo { background: var(--verde-escuro); color: var(--terra); }
+.ni-logo .lg { position: absolute; width: 1180px; left: 370px; top: 441px; }
+
+/* ---- Antes e depois ------------------------------------------------------------------------ */
+.ni-antes__lado { position: absolute; inset: 0 50% 0 0; background: #fff; display: grid; place-items: center; }
+.ni-antes__lado--novo { inset: 0 0 0 50%; background: var(--azul-claro); color: var(--terra); }
+.ni-antes__lado .ni-cabeco { font-size: 34px; color: var(--tinta); }
+.ni-antes__lado > img { width: 600px; height: auto; }
+.ni-antes__lado > .lg { width: 680px; }
+
+/* ---- O símbolo -------------------------------------------------------------------------------- */
+.ni-simbolo { background: var(--luna); }
+.ni-simbolo .lg { position: absolute; left: 96px; top: 330px; width: 1728px; }
+.ni-simbolo .lg-simbolo { color: var(--terra); }
+.ni-tres { position: absolute; left: 96px; right: 96px; top: 742px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px; }
+.ni-tres p, .ni-duas p { margin-top: 14px; font-size: 30px; line-height: 1.42; }
+
+/* ---- As letras ----------------------------------------------------------------------------------- */
+.ni-letras { background: var(--areia-escuro); color: var(--areia-palido); }
+.ni-letras > svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: translateY(-50px) scale(1.2); }
+.ni-duas { position: absolute; left: 96px; right: 96px; top: 798px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px; }
+.ni-duas > div { max-width: 740px; }
+
+/* ---- Versões ------------------------------------------------------------------------------------------ */
+.ni-versoes { background: #fff; }
+.ni-versoes__grade {
+  position: absolute; left: 96px; right: 96px; top: 284px; bottom: 72px;
+  display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: 1fr 1.5fr; gap: 24px 40px;
+}
+.ni-versoes figure { grid-column: span 2; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid rgba(48, 48, 48, 0.3); }
+.ni-versoes figure { padding-top: 14px; }
+.ni-versoes figure.larga { grid-column: span 5; }
+.ni-versoes figcaption { order: -1; font-size: 24px; }
+.ni-versoes figure > div { flex: 1; min-height: 0; display: flex; align-items: center; color: var(--terra); }
+.ni-versoes img { max-width: 100%; height: 182px; object-fit: contain; object-position: 0 50%; display: block; }
+.ni-versoes .lg { height: 168px; }
+.ni-versoes .larga img { width: 600px; height: auto; }
+.ni-versoes .larga.comtag img { width: 840px; }
+.ni-versoes .alta img, .ni-versoes .alta .lg { width: auto; height: 300px; }
+
+/* ---- Paleta ---------------------------------------------------------------------------------------------- */
+.ni-paleta { background: var(--tinta); color: var(--luna); }
+.ni-paleta__grade { position: absolute; right: 96px; top: 66px; width: 1010px; display: grid; gap: 22px; }
+.ni-paleta__linha { display: grid; grid-template-columns: 200px repeat(4, 1fr); align-items: center; }
+.ni-paleta__nome { font-family: var(--font-display); font-weight: 300; font-size: 34px; }
+.ni-cor { text-align: center; }
+.ni-cor svg { width: 168px; height: 168px; display: block; margin: 0 auto; }
+.ni-cor span { display: block; margin-top: 8px; font-size: 24px; }
+.ni-apoio { position: absolute; left: 96px; bottom: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; width: 640px; }
+.ni-apoio i { display: block; height: 72px; margin-bottom: 20px; border-radius: 6px; }
+.ni-apoio b { font-family: var(--font-display); font-weight: 400; font-size: 34px; margin-right: 14px; }
+.ni-apoio span { font-size: 24px; }
+.ni-apoio p { margin-top: 10px; font-size: 26px; line-height: 1.4; }
+
+/* ---- Tipografia --------------------------------------------------------------------------------------------- */
+.ni-tipo__lado { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; padding: 56px 96px 80px; display: flex; flex-direction: column; background: var(--luna); }
+.ni-tipo__lado--2 { left: 50%; background: var(--tinta); color: var(--luna); }
+.ni-tipo__aa { font-size: 420px; line-height: 1.05; margin: 0 0 auto -14px; }
+.ni-tipo__lado--1 * { font-family: var(--font-display); font-weight: 300; }
+.ni-tipo__lado--2 * { font-family: var(--font-text); font-weight: 400; }
+.ni-tipo .ni-tipo__aa { font-weight: 200; }
+.ni-tipo__lado--2 .ni-tipo__aa { padding-top: 27px; }
+.ni-tipo h3 { font-size: 72px; line-height: 1.1; }
+.ni-tipo p { font-size: 34px; margin-top: 16px; }
+.ni-tipo .ni-tipo__alfabeto { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(128, 128, 128, 0.6); font-size: 32px; line-height: 1.5; }
+
+/* ---- Grafismo --------------------------------------------------------------------------------------------------- */
+.ni-grafismo { background: var(--azul-claro); }
+.ni-bandas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ni-bandas path { fill: var(--terra); transform-origin: 100% 50%; }
+.slide.is-current .ni-bandas path { animation: niEstende 900ms var(--ease-out) both; animation-delay: calc(160ms + var(--n) * 90ms); }
+.ni-grafismo__texto { position: absolute; left: 1060px; top: 142px; width: 764px; font-size: 34px; line-height: 1.45; }
+
+/* ---- A família --------------------------------------------------------------------------------------------------- */
+.ni-familia { display: grid; grid-template-columns: repeat(3, 1fr); }
+.ni-marca { position: relative; }
+.ni-marca--geo { background: var(--terra-claro); color: var(--terra-escuro); }
+.ni-marca--zhu { background: var(--verde-escuro); color: var(--verde-palido); }
+.ni-marca--echo { background: var(--azul-claro); color: var(--tinta); }
+.ni-marca h3 { position: absolute; left: 64px; top: 72px; font-weight: 300; font-size: 42px; }
+.ni-marca__logo { position: absolute; left: 64px; top: 190px; width: 440px; height: 220px; }
+.ni-marca__logo img { width: 100%; height: 100%; object-fit: contain; object-position: 0 100%; }
+.ni-marca__textura { position: absolute; left: 64px; top: 486px; width: 204px; height: 310px; }
+.ni-marca__textura img { width: 100%; height: 100%; display: block; }
+.ni-marca p { position: absolute; left: 64px; right: 56px; top: 850px; font-size: 31px; line-height: 1.42; }
+
+/* ---- As linhas em obra -------------------------------------------------------------------------------------------- */
+.ni-obra { display: grid; grid-template-columns: repeat(4, 1fr); }
+.ni-obra__col { position: relative; }
+.ni-obra__col--wpc { background: var(--areia); }
+.ni-obra__col--zhu { background: var(--verde); }
+.ni-obra__col--geo { background: var(--terra-claro); }
+.ni-obra__col--echo { background: var(--azul-claro); }
+.ni-obra__foto { position: absolute; left: 0; right: 0; height: 760px; overflow: hidden; }
+.ni-obra__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ni-obra__col:nth-child(odd) .ni-obra__foto { top: 0; }
+.ni-obra__col:nth-child(even) .ni-obra__foto { bottom: 0; }
+.ni-obra__rotulo { position: absolute; left: 48px; right: 32px; }
+.ni-obra__col:nth-child(odd) .ni-obra__rotulo { top: 806px; }
+.ni-obra__col:nth-child(even) .ni-obra__rotulo { top: 72px; }
+.ni-obra__rotulo b { display: block; font-family: var(--font-display); font-weight: 300; font-size: 60px; line-height: 1.12; }
+.ni-obra__rotulo span { display: block; margin-top: 14px; font-size: 31px; line-height: 1.4; }
+
+/* ---- Mosaicos -------------------------------------------------------------------------------------------------------- */
+.ni-mosaico { display: grid; gap: 16px; padding: 16px; background: #fff; }
+.ni-mosaico__texto { position: relative; }
+.ni-mosaico__texto .ni-cabeco { left: 80px; top: 56px; }
+.ni-mosaico__texto .ni-titulo { left: 80px; top: 106px; }
+.ni-mosaico .ni-foto { min-width: 0; min-height: 0; }
+.ni-mosaico > :nth-child(1) { grid-area: t; }
+.ni-mosaico > :nth-child(2) { grid-area: a; }
+.ni-mosaico > :nth-child(3) { grid-area: b; }
+.ni-mosaico > :nth-child(4) { grid-area: c; }
+.ni-mosaico > :nth-child(5) { grid-area: d; }
+.ni-mosaico > :nth-child(6) { grid-area: e; }
+.ni-mosaico--papel { grid-template: "t t a a" 280fr "b b a a" 370fr "b b c d" 366fr / 1fr 1fr 1fr 1fr; }
+.ni-mosaico--caixa { grid-template: "a a t" 330fr "a a b" 260fr "c d d" 426fr / 1fr 0.9fr 1.1fr; }
+.ni-mosaico--show  { grid-template: "t a a" 430fr "b c c" 586fr / 1fr 1fr 1fr; }
+.ni-mosaico--uso   { grid-template: "a a t t" 260fr "a a b c" 360fr "d e b c" 396fr / 1fr 1fr 1fr 1fr; }
+
+/* ---- Dress code ------------------------------------------------------------------------------------------------------- */
+.ni-roupa { background: var(--areia-palido); }
+.ni-roupa .ni-titulo { top: 76px; }
+.ni-roupa__nota { position: absolute; right: 96px; top: 84px; width: 760px; font-size: 31px; line-height: 1.42; }
+.ni-roupa__fila { position: absolute; left: 0; right: 0; bottom: 0; top: 248px; display: grid; grid-template-columns: repeat(6, 1fr); }
+
+/* ---- Abertura de seção ---------------------------------------------------- */
+.ni-abre > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ni-abre__bloco { position: absolute; left: 0; bottom: 0; width: 880px; height: 620px; background: var(--terra-escuro); color: var(--terra-palido); }
+.ni-abre__bloco .ni-cabeco { top: 64px; }
+.ni-abre__bloco .ni-titulo { top: 116px; }
+.ni-abre__bloco p { position: absolute; left: 96px; right: 72px; bottom: 72px; font-size: 32px; line-height: 1.42; color: var(--luna); }
+
+/* ---- A planta ---------------------------------------------------------------- */
+/* O fundo é o papel do próprio desenho, para a planta não virar um retângulo. */
+.ni-planta { background: #f7f2ee; }
+.ni-planta__lista { position: absolute; left: 96px; top: 330px; width: 760px; }
+.ni-planta__lista > div { border-top: 1px solid rgba(48, 48, 48, 0.25); padding: 24px 0 30px; }
+.ni-planta__lista h3 { font-weight: 300; font-size: 40px; }
+.ni-planta__lista p { margin-top: 8px; font-size: 30px; line-height: 1.42; }
+.ni-planta__desenho { position: absolute; right: 72px; top: 0; bottom: 0; width: 988px; }
+.ni-planta__desenho img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ---- O que muda ------------------------------------------------------------------------------------------------------------ */
+.ni-muda { background: var(--verde-escuro); color: var(--verde-palido); }
+.ni-muda--terra { background: var(--terra-escuro); color: var(--terra-palido); }
+.ni-muda--terra .ni-muda__lista h3 { color: var(--luna); }
+.ni-muda--tinta { background: var(--tinta); color: var(--luna); }
+.ni-muda__lista { position: absolute; left: 900px; right: 96px; top: 138px; }
+.ni-muda__lista > div { border-top: 1px solid rgba(216, 226, 215, 0.32); padding: 28px 0 34px; }
+.ni-muda__lista h3 { font-weight: 300; font-size: 46px; color: var(--terra-palido); }
+.ni-muda__lista p { margin-top: 10px; font-size: 32px; line-height: 1.42; }
+
+/* ---- Filme: o convite desce para não encostar na arte do quadro de abertura -- */
+.l-revelacao .revelacao__convite { bottom: 44px; }
+
+/* No PDF nada anima. */
+.is-export .ni * { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ni .lg-barra, .ni .lg-letra, .ni .lg-r, .ni .ni-bandas path, .ni .ni-capa__modulo { animation: none !important; }
+}

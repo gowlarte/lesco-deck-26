@@ -962,6 +962,24 @@ técnicas — é o lembrete do que falta preencher.
 
 ---
 
+## A apresentação da marca nova (`nova-identidade`)
+
+Apresentação interna para a equipe, 29 slides, sobre a identidade que entra em
+vigor em janeiro de 2027. O texto se edita em `deck.js`; os layouts `ni-*` são
+só dela e ficam em `telas.js`, com o visual em `estilo.css`.
+
+- **`vetores.js` é gerado**, com os traçados tirados do
+  `LESCO-ID-VISUAL-2027.pdf` de 09/12/2026. Não se edita à mão.
+- **As cores são as da página 7 do manual**, declaradas no topo do `estilo.css`
+  e válidas só ali. O texto com os hex do slide da paleta está em `deck.js`.
+- **O filme mora em `cases-de-obra/video/institucional.mp4`.** O slide aponta
+  para lá para não guardar 17 MB duas vezes. Para mandar só esta pasta a alguém,
+  copie o filme junto e ajuste o `src`.
+- **`revelacao.js` e `revelacao.css` são cópias** das de `cases-de-obra`. O filme
+  só começa com clique, para sair com som.
+
+---
+
 ## A live de cases (`cases-de-obra`)
 
 Cinco obras entregues — Decathlon Tietê, Leben 225, Biotique, Residencial

@@ -23,6 +23,7 @@
    --------------------------------------------------------------------------- */
 
 window.DECKS = [
+  'nova-identidade',
   'instalacao-de-estruturas',
   'cases-de-obra',
   'obras-decathlon',
